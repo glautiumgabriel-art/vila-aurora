@@ -1,5 +1,5 @@
 /* Pintura e geometria da Vila Aurora. Todas as posições usam as unidades do mapa. */
-function criarPaisagem(scene, renderer, rnd, RUAS, nav) {
+function criarPaisagem(scene, renderer, rnd, nav) {
   const tempo = {value: 0}, dia = {value: 1};
   const corCeu = {value: new THREE.Color(0x92c8d5)};
   const dirSol = {value: new THREE.Vector3(.5,.7,.4)}, corNevoa = {value: new THREE.Color(0xc9d5cd)}, faixaNevoa = {value: new THREE.Vector2(60,220)};
@@ -101,7 +101,7 @@ function criarPaisagem(scene, renderer, rnd, RUAS, nav) {
     nav.trilha(pontos,tipo);
     const g=geometria(p,uv,idx);
     g.setAttribute("beira",new THREE.Float32BufferAttribute(beiras,2));
-    const m=new THREE.Mesh(g,terra); m.receiveShadow=true; m.renderOrder=-6; m.userData.trilhaAurora=true; parent.add(m);
+    const m=new THREE.Mesh(g,terra); m.receiveShadow=true; m.renderOrder=-6; m.userData.trilhaAurora=true; parent.add(m); return m;
   }
   const vertex = 'varying vec3 lugar; varying vec2 coord; void main(){ lugar=(modelMatrix*vec4(position,1.)).xyz; coord=uv; gl_Position=projectionMatrix*viewMatrix*vec4(lugar,1.); }';
   const espelhos=[];
@@ -212,7 +212,7 @@ function criarPaisagem(scene, renderer, rnd, RUAS, nav) {
       const x=V.cx+(r()-.5)*107,z=V.cz+(r()-.5)*99;
       if(rio&&Math.abs(x-centroRio(z))<larguraRio(z)+.7)continue;
       if(!rio&&Math.hypot((x-L.x)/1.2,z-L.z)<5.8)continue;
-      if(V.i===0 ? (nav.emTrilha(x,z)||Math.hypot(x-V.cx,z-V.cz)<6) : Math.abs(x-V.cx)<36&&Math.abs(z-V.cz)<36&&(RUAS.some(a=>Math.abs(x-V.cx-a)<1.1||Math.abs(z-V.cz-a)<1.1)||Math.hypot(x-V.cx,z-V.cz)<6))continue;
+      if(nav.emTrilha(x,z)||Math.hypot(x-V.cx,z-V.cz)<6)continue;
       const jardim=i%7===0;
       for(let k=0;k<9;k++) {
         const xx=x+(r()-.5)*1.5,zz=z+(r()-.5)*1.5;

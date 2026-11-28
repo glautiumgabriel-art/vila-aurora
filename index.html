@@ -1208,11 +1208,10 @@ function instModelo(nome,lista,opts){ opts=opts||{}; const md=KAYKIT.modelo(nome
 // ---------- chão: tapete de hexágonos KayKit (grama com variação de tom) ----------
 
 const caminhos=criarCaminhosDosBichos(), passeio=criarPasseioDosBichos(caminhos,rnd);
-const paisagem=criarPaisagem(scene,renderer,rnd,RUAS,caminhos); const lutaNoMapa=criarLutaNoMapa(scene,camera,passeio);
+const paisagem=criarPaisagem(scene,renderer,rnd,caminhos); const lutaNoMapa=criarLutaNoMapa(scene,camera,passeio);
  const ruasAurora=criarRuasAurora(2,paisagem,caminhos);
  const rotinaMoradores=criarRotinaDosMoradores(caminhos,vila,nVilas,casaDe,LUGAR_DE,rotaEntreVilas);
 const rBase=rnd("chao");
-function faixa(w,d,x,z,m,parent){return paisagem.caminho(w,d,x,z,parent||scene);}
 function casa(x,z,w,d,h,m,mTelhado,rot,chamine,parent){ const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=rot||0; box(w,h,d,m,0,h/2,0,g); (parent||scene).add(g); return g; }
 function rotulo(texto,x,y,z,escala,cor){ const c=document.createElement("canvas"); c.width=512; c.height=128; const g=c.getContext("2d"); g.font="700 "+(texto.length>14?Math.max(30,Math.floor(880/texto.length)):62)+"px Fredoka, Nunito, sans-serif"; g.textAlign="center"; g.textBaseline="middle";
   const tw=Math.min(500,g.measureText(texto).width+44); g.fillStyle="rgba(10,14,20,.62)"; g.beginPath(); g.moveTo(256-tw/2+22,20); g.arcTo(256+tw/2,20,256+tw/2,108,22); g.arcTo(256+tw/2,108,256-tw/2,108,22); g.arcTo(256-tw/2,108,256-tw/2,20,22); g.arcTo(256-tw/2,20,256+tw/2,20,22); g.closePath(); g.fill();
@@ -1309,10 +1308,19 @@ function ligacaoDaVila(V){
 function construirVila(V){ if(vilasConstruidas.has(V.i)) return; vilasConstruidas.add(V.i); const L=V.L, cx=V.cx, cz=V.cz; const P=V.pred={}; const corVila=[0xd94040,0x3b7dd8,0x3fa34d,0xf0c030,0x8a4fd6,0xf08a2a,0x2fb5b0,0xe35c99][V.i%8];
   function grupo(k){ const g=new THREE.Group(); scene.add(g); P[k]=g; return g; }
   construirExploracao(V,grupo("exploracao"));
-  // ruas em grade (terra batida sobre a grama)
-  const ruas=grupo("ruas"); const mRua=mat(0xb49466,{roughness:1}); if(V.i===0) ruasAurora.construir(ruas); else { RUAS.forEach(r0=>{ faixa(72,1.7,cx,cz+r0,mRua,ruas); faixa(1.7,72,cx+r0,cz,mRua,ruas); }); faixa(90,3.2,cx+9,cz,M.terra,ruas); faixa(3.2,88,cx,cz,M.terra,ruas); }
+  const ruas=grupo("ruas");
+  V.ruasAurora=V.i===0 ? ruasAurora : criarRuasAurora(2,paisagem,caminhos,V);
+  V.ruasAurora.construir(ruas);
   const liga=ligacaoDaVila(V);
-  if(liga) V.estrada={destino:liga.destino,malha:faixa(liga.w,liga.d,liga.x,liga.z,M.terra,ruas)};
+  if(liga){
+    const A=vila(liga.destino), dx=V.cx-A.cx, dz=V.cz-A.cz, d=Math.hypot(dx,dz);
+    const trecho=d-79, n=Math.ceil(trecho/.62);
+    const pontos=Array.from({length:n+1},(_,i)=>{
+      const t=(39.5+trecho*i/n)/d;
+      return {x:A.cx+dx*t,z:A.cz+dz*t,r:1.35};
+    });
+    V.estrada={destino:A.i,malha:paisagem.trilhaLivre(pontos,ruas,{tipo:"estrada"})};
+  }
   // praça + fogueira (estágio 0: sempre)
   caminhos.pracadas.push({x:cx,z:cz}); const pr=grupo("praca"); const praca=new THREE.Mesh(new THREE.CircleGeometry(5.8,40),mat(0x7c6642,{roughness:1})); praca.rotation.x=-Math.PI/2; praca.position.set(cx,0.04,cz); praca.receiveShadow=true; pr.add(praca);
   const fg=new THREE.Group(); fg.position.set(cx,0,cz); pr.add(fg);
@@ -1326,9 +1334,10 @@ function construirVila(V){ if(vilasConstruidas.has(V.i)) return; vilasConstruida
   }
   { const rv=rotuloEm(pr,V.nome,cx,9,cz-6,9,"#ffe9b0"); rv.userData.prioridade=1; rv.userData.vilaNome=V.i; }
   const r=rnd("decorV"+V.i);
-  predio("well",cx+4.4,cz-4.4,3.0,0.4,pr); for(let i=0;i<3;i++) predio("sack",cx-4.6+i*0.5,cz+4.8+(i%2)*0.4,3.5,r()*6,pr);
+  const recuo=V.i===0?0:1.65;
+  predio("well",cx+4.4-(V.i===0?0:1.85),cz-4.4+(V.i===0?0:2.25),3.0,0.4,pr); for(let i=0;i<3;i++) predio("sack",cx-4.6+recuo+i*0.5,cz+4.8-recuo+(i%2)*0.4,3.5,r()*6,pr);
   // pilha de material da vila (cresce com a madeira juntada)
-  const pil=grupo("pilha"); V.pilhaLogs=[]; for(let i=0;i<6;i++){ const l=predio("lumber",cx+6.6+(i%3)*1.4,cz-6.2+Math.floor(i/3)*1.1,3.2,0,pil); l.position.y=Math.floor(i/3)*0.7; V.pilhaLogs.push(l); } for(let i=0;i<4;i++){ const p2=predio("stone",cx+11+(i%2)*1.3,cz-6.2+Math.floor(i/2)*1.1,3.2,r()*6,pil); V.pilhaLogs.push(p2); }
+  const pil=grupo("pilha"); V.pilhaLogs=[]; for(let i=0;i<6;i++){ const l=predio("lumber",cx+6.6+(V.i===0?0:1.1)+(i%3)*1.4,cz-6.2+Math.floor(i/3)*1.1,3.2,0,pil); l.position.y=Math.floor(i/3)*0.7; V.pilhaLogs.push(l); } for(let i=0;i<4;i++){ const p2=predio("stone",cx+11+(i%2)*1.3,cz-6.2+Math.floor(i/2)*1.1,3.2,r()*6,pil); V.pilhaLogs.push(p2); }
   // campo: lavoura de trigo (grain KayKit), moinho, cerca e fardos
   (function(){ const g=grupo("campo"); const Lx=L.campo; // lavoura: tiles de trigo KayKit encaixados na grade hexagonal do chão
     paisagem.cultivar(g,Lx);
@@ -1352,7 +1361,7 @@ function construirVila(V){ if(vilasConstruidas.has(V.i)) return; vilasConstruida
   // casa de cura
   (function(){ const g=grupo("capela"); const Lx=L.capela; predio("church",Lx.x,Lx.z,4.2,Math.PI,g);
     for(let i=0;i<6;i++){ const x=Lx.x-2.5+i*1, z=Lx.z-Lx.h/2-2.4-(i%2)*1.2; box(0.5,0.9,0.15,M.pedra,x,0.45,z,g); box(0.5,0.25,0.15,M.pedra,x,0.95,z,g); box(0.8,0.1,1.2,mat(0x6b5a3a),x,0.05,z+0.7,g); }
-    const cerc=[]; for(let i=0;i<4;i++) cerc.push({x:Lx.x-3.4+i*2.3,z:Lx.z-Lx.h/2-4.4-2.0,ry:Math.PI/2,s:2}); instModelo("fence",cerc,{parent:g}); rotuloEm(g,"Casa de Cura",Lx.x,8,Lx.z,6.5); })();
+    const cerc=[]; for(let i=0;i<4;i++) cerc.push({x:Lx.x-3.4-(V.i===0?0:.85)+i*2.3,z:Lx.z-Lx.h/2-4.4-2.0,ry:Math.PI/2,s:2}); instModelo("fence",cerc,{parent:g}); rotuloEm(g,"Casa de Cura",Lx.x,8,Lx.z,6.5); })();
   // mercado (+ caixas e carroça)
   (function(){ const g=grupo("mercado"); const Lx=L.mercado; predio("market",Lx.x,Lx.z,3.1,Math.PI,g); rotuloEm(g,"Mercado",Lx.x,5.2,Lx.z,5.5);
     for(let i=0;i<3;i++) predio(i%2?"crate":"crate_s",Lx.x+Lx.w/2+1.4,Lx.z-1.5+i*0.9,3.3,r()*6,g); predio("barrel",Lx.x-Lx.w/2-1.3,Lx.z+1.4,3.4,0,g); predio("sack",Lx.x-Lx.w/2-1.2,Lx.z-0.6,3.5,0.5,g);
@@ -1373,19 +1382,10 @@ function construirVila(V){ if(vilasConstruidas.has(V.i)) return; vilasConstruida
       box(1.2,.25,3.5,M.madeira,Lx.x-2.6,.35,-6);rotulo("Rio Claro",Lx.x,3.6,-13,5.5,"#dff3ff");
     }else{box(1.2,.25,2.5,M.madeira,Lx.x-3.2,.35,Lx.z);rotulo("Lagoa",Lx.x,3,Lx.z,5,"#dff3ff");}
   }
-  if(V.i>0){
-    // A estrada entre vilas começa na muralha de Aurora. Dentro, vale o traçado da opção.
-    const inicio=39.5/Math.max(Math.abs(cx),Math.abs(cz)), n=Math.ceil(Math.hypot(cx,cz)*(1-inicio)/.62);
-    const pontos=Array.from({length:n+1},(_,i)=>{
-      const t=inicio+(1-inicio)*i/n;
-      return {x:cx*t,z:cz*t,r:1.35};
-    });
-    paisagem.trilhaLivre(pontos,scene,{tipo:"estrada"});
-  }
   // floresta desta vila (natureza) + serraria do lenhador + ossos
   const r3=rnd("arv"+V.i); const F=L.floresta; V.arvores=[]; for(let i=0;i<18;i++){
     const x=F.x+(r3()-.5)*F.w;let z=F.z+(r3()-.5)*F.h;
-    if(V.i===0&&Math.abs(z)<2.5)z+=z<0?-2.5:2.5;
+    if(Math.abs(z-cz)<2.5)z+=z<cz?-2.5:2.5;
     V.arvores.push(arvore(x,z,r3()<.7?"pinho":"redonda",.9+r3()*.6));}
   predio("lumbermill",F.x+F.w/2+4.5,F.z+F.h/2+1,3.2,-Math.PI/2).position.y=0.8; predio("tent",F.x+F.w/2+3,F.z-F.h/2-1,3.6,r3()*6);
   for(let i=0;i<5;i++){ const x=F.x+F.w/2+1+r3()*3, z=F.z-F.h/2+r3()*8; const o=cyl(0.06,0.08,0.9,M.branco,x,0.06,z,null,5); o.rotation.z=Math.PI/2; o.rotation.y=r3()*6; } caveira(F.x+F.w/2+2,0.22,F.z+1,null,1);
@@ -1927,8 +1927,12 @@ function reconstroiCasas(){ caminhos.limparCasas(); const lista=todos(); for(let
   lista.forEach((m,i)=>{ const c=casaDe(i); const h=(hash(m.nome)%360)/360; if((niveis[i]<2&&!m.fundador)||!temCasa(c.vila,c.slot)){ tendas.push({x:c.x,z:c.z+0.2,ry:0.5,s:4.2,c:col.setHSL(h,0.5,0.75).getHex(),idx:i}); return; }
     const tom=col.setHSL(.04+.12*h,.31,.86+.08*h).getHex(); if(niveis[i]>=6) pedra.push({x:c.x,z:c.z,ry:CASA_RY,s:3.0,c:tom,idx:i}); else madeira.push({x:c.x,z:c.z,ry:CASA_RY,s:3.2,c:tom,idx:i}); });
   [["home_A",madeira],["home_B",pedra],["tent",tendas]].forEach(([nome,lst])=>{ if(nome!=="tent")lst.forEach(p=>casaDe(p.idx).vila.portasBichos.push({x:p.x,z:p.z})); instModelo(nome,lst,{casas:true}).forEach(im=>{ im.userData.moradores=lst.map(p=>lista[p.idx].id); casasInst.push(im); }); });
-  const aurora=vila(0);
-  ruasAurora.ligarPortas(aurora,madeira.concat(pedra).filter(p=>lista[p.idx].vi===0),aurora.pred.ruas);
+  const porVila=Array.from({length:nVilas()},()=>[]);
+  for(const p of madeira.concat(pedra)) porVila[lista[p.idx].vi].push(p);
+  for(const [i,casas] of porVila.entries()){
+    const V=vila(i);
+    V.ruasAurora.ligarPortas(V,casas,V.pred.ruas);
+  }
   cabRot.forEach(s=>scene.remove(s)); cabRot.clear(); }
 function rotuloCabana(m,i){ let s=cabRot.get(m.id); if(!s){ const c=casaDe(i); s=rotulo(m.nome,c.x,3.9,c.z,3.4); if(m.discreto){ s.visible=false; s.userData.prioridade=-9; } cabRot.set(m.id,s); } return s; }
 const marcador=cone(0.45,0.9,M.fogo2,0,0,0); marcador.rotation.x=Math.PI; marcador.visible=false; marcador.castShadow=false;
