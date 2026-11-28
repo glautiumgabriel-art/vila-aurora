@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-28T14:51",
+ "geradoEm": "2026-11-28T15:52",
  "relogioVila": {
   "dia": 26,
-  "hora": 14
+  "hora": 15
  },
  "moradores": 53,
  "novosDoDia": [
@@ -14,67 +14,67 @@
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 55,
-   "xp": 150580,
+   "xp": 150830,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabsl_",
    "nivel": 55,
-   "xp": 150380,
+   "xp": 150630,
    "titulo": "Lenda"
   },
   {
    "nome": "@laryssapsouza",
    "nivel": 55,
-   "xp": 149795,
+   "xp": 150045,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 55,
-   "xp": 149624,
+   "xp": 149874,
    "titulo": "Lenda"
   },
   {
    "nome": "@adriana.g.santana",
    "nivel": 55,
-   "xp": 149615,
+   "xp": 149865,
    "titulo": "Lenda"
   }
  ],
  "maioresAfinidades": [
   {
    "entre": [
-    "@_williamg10",
-    "@eu.brandao__"
+    "@_rai.la.ne_",
+    "@diegokallel"
    ],
    "forca": 2
   },
   {
    "entre": [
-    "@diegokallel",
-    "@felipz_xz"
+    "@arthur594938",
+    "@dz.pzz"
    ],
    "forca": 2
   },
   {
    "entre": [
-    "@gods.samuka",
-    "@sampaiojaiane"
+    "@dz.pzz",
+    "@leolindo6.7"
    ],
    "forca": 2
   },
   {
    "entre": [
-    "@kaiobentopereira",
-    "@livia.maria31"
+    "@ea_millyyxz.1",
+    "@itrapped_____"
    ],
    "forca": 2
   },
   {
    "entre": [
-    "@kauedomingues894",
-    "@rafael.strauch"
+    "@ea_millyyxz.1",
+    "@nankhumwaemmanuel"
    ],
    "forca": 2
   }
@@ -82,36 +82,36 @@
  "maioresDesafetos": [
   {
    "entre": [
-    "@__niedison",
-    "Brás"
+    "@dudabsl_",
+    "@kaiobentopereira"
    ],
-   "forca": 1
+   "forca": 2
+  },
+  {
+   "entre": [
+    "@felipz_xz",
+    "@menor.k01_de_itz"
+   ],
+   "forca": 2
+  },
+  {
+   "entre": [
+    "@luizin_hz0",
+    "@manuellax7x"
+   ],
+   "forca": 2
   },
   {
    "entre": [
     "@__niedison",
-    "Nina"
+    "@danielaugustobiesso"
    ],
    "forca": 1
   },
   {
    "entre": [
     "@__niedison",
-    "Teo"
-   ],
-   "forca": 1
-  },
-  {
-   "entre": [
-    "@_rai.la.ne_",
-    "Brás"
-   ],
-   "forca": 1
-  },
-  {
-   "entre": [
-    "@_rai.la.ne_",
-    "Dona Zefa"
+    "@dz.pzz"
    ],
    "forca": 1
   }
@@ -186,7 +186,7 @@
   "arqueiro": 1,
   "lenhador": 1
  },
- "vilas": 2,
+ "vilas": 3,
  "ultimoMorador": {
   "nome": "@kaio_a0",
   "nomeCompleto": "",
@@ -751,11 +751,11 @@
   "@luizin_hz0": {
    "nome": "@luizin_hz0",
    "profissao": "soldado",
-   "nivel": 50,
-   "hp": 540,
-   "hpMax": 540,
-   "atq": 108,
-   "def": 59,
+   "nivel": 51,
+   "hp": 550,
+   "hpMax": 550,
+   "atq": 110,
+   "def": 61,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -783,11 +783,11 @@
   "@__niedison": {
    "nome": "@__niedison",
    "profissao": "bardo",
-   "nivel": 50,
-   "hp": 540,
-   "hpMax": 540,
-   "atq": 109,
-   "def": 54,
+   "nivel": 51,
+   "hp": 550,
+   "hpMax": 550,
+   "atq": 111,
+   "def": 55,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -815,11 +815,11 @@
   "@kaiobentopereira": {
    "nome": "@kaiobentopereira",
    "profissao": "pescador",
-   "nivel": 50,
-   "hp": 540,
-   "hpMax": 540,
-   "atq": 109,
-   "def": 52,
+   "nivel": 51,
+   "hp": 550,
+   "hpMax": 550,
+   "atq": 111,
+   "def": 53,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -1023,12 +1023,12 @@
   "@aloha.midia": {
    "nome": "@aloha.midia",
    "profissao": "cacador",
-   "nivel": 1,
-   "hp": 50,
-   "hpMax": 50,
-   "atq": 8,
-   "def": 1,
-   "bArma": 0,
+   "nivel": 3,
+   "hp": 70,
+   "hpMax": 70,
+   "atq": 19,
+   "def": 3,
+   "bArma": 7,
    "bSec": 0,
    "bEsc": 0,
    "bCapa": 0,
@@ -1036,9 +1036,30 @@
    "guerreiro": false,
    "mana": null
   },
-  "@kaio_a0": null
+  "@kaio_a0": {
+   "nome": "@kaio_a0",
+   "profissao": "padeiro",
+   "nivel": 3,
+   "hp": 70,
+   "hpMax": 70,
+   "atq": 14,
+   "def": 3,
+   "bArma": 2,
+   "bSec": 0,
+   "bEsc": 0,
+   "bCapa": 0,
+   "longe": false,
+   "guerreiro": false,
+   "mana": null
+  }
  },
  "eventosUltimas24h": [
+  {
+   "quando": 1795890850900,
+   "quem": "@kaio_a0",
+   "tipo": "queda",
+   "texto": "@kaio_a0 escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
+  },
   {
    "quando": 1795851966620,
    "quem": "@itrapped_____",
@@ -1104,12 +1125,6 @@
    "quem": "@itrapped_____",
    "tipo": "vitoria",
    "texto": "@itrapped_____ venceram um goblin da estrada e ganharam uma bolsa de moedas."
-  },
-  {
-   "quando": 1795804446620,
-   "quem": "@itrapped_____",
-   "tipo": "doma",
-   "texto": "@itrapped_____ e os amigos cercaram um cavalo selvagem e domaram! Agora @itrapped_____ anda montado."
   }
  ]
 }
