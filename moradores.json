@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizadoEm": "2026-11-27T13:51",
+ "atualizadoEm": "2026-11-28T14:51",
  "observacao": "Seguidores reais do @vilaauroraoficial. Atualizado pelo robô de seguidores.",
  "moradores": [
   {
@@ -814,7 +814,7 @@
    "sexo": "?",
    "profissao": "pescador",
    "joinedAt": 1794718867722,
-   "faltas": 0,
+   "faltas": 1,
    "presentes": [
     {
      "item": "Anel do Rei Aurélio",
@@ -894,6 +894,24 @@
    "sexo": "?",
    "profissao": "padeiro",
    "joinedAt": 1795722726620,
+   "faltas": 0
+  },
+  {
+   "id": "ig-aloha.midia",
+   "nome": "@aloha.midia",
+   "nomeCompleto": "",
+   "sexo": "?",
+   "profissao": "cacador",
+   "joinedAt": 1795888306900,
+   "faltas": 0
+  },
+  {
+   "id": "ig-kaio_a0",
+   "nome": "@kaio_a0",
+   "nomeCompleto": "",
+   "sexo": "?",
+   "profissao": "padeiro",
+   "joinedAt": 1795888330900,
    "faltas": 0
   }
  ]
