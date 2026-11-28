@@ -526,6 +526,56 @@ def _conferir():
           "| moradores:", len(ms), "| relógio EPOCH", EPOCH, "HORA_MS", HORA_MS)
     return ok
 
+
+# Cortejo real da capital. A paridade com jogo/cortejo-real.js é coberta pelo pedido N.
+_CORTEJO_SEMANA = 7 * 86400000
+_CORTEJO_MARCO = 1794160800000  # 08/11/2026 às 15h em Brasília (18h UTC)
+_CORTEJO_TRECHO = 120000
+_CORTEJO_ATORES = (
+    ("guarda-frente", "Guarda da frente", 27.5, (4.8, -1.85), None),
+    ("rei", "Rei Aurélio", 29.1, (5.4, -.85), (260, 170)),
+    ("rainha", "Rainha Isolda", 30.9, (5.4, .85), (240, 190)),
+    ("guarda-retaguarda", "Guarda da retaguarda", 32.5, (7.6, .75), None),
+)
+
+
+def _rota_cortejo(x, destino):
+    pontos = ((x, 15.6), (23, 15.6), (23, .2), (10, .2), destino)
+    return [(a, b, math.dist(a, b)) for a, b in zip(pontos, pontos[1:])]
+
+
+_CORTEJO_ROTAS = tuple(_rota_cortejo(x, destino) for _, _, x, destino, _ in _CORTEJO_ATORES)
+
+
+def datas_cortejo(now_ms, quantidade=3):
+    """Próximos inícios, em milissegundos UTC. Domingo às 15h de Brasília."""
+    semanas = (now_ms - _CORTEJO_MARCO) // _CORTEJO_SEMANA + 1
+    primeiro = _CORTEJO_MARCO + semanas * _CORTEJO_SEMANA
+    return [int(primeiro + i * _CORTEJO_SEMANA) for i in range(quantidade)]
+
+
+def estado_cortejo(now_ms):
+    """Posição e ficha dos soberanos e da escolta, independentes dos moradores."""
+    ms = (now_ms - _CORTEJO_MARCO) % _CORTEJO_SEMANA
+    trecho = _CORTEJO_TRECHO
+    fase = ("ida", "praca", "volta")[int(ms // trecho)] if ms < 3 * trecho else "castelo"
+    progresso = {"castelo": 0, "ida": ms / trecho, "praca": 1, "volta": (3 * trecho - ms) / trecho}[fase]
+    atores = []
+    distancia_maxima = max(sum(segmento[2] for segmento in trajeto) for trajeto in _CORTEJO_ROTAS)
+    for dados, segmentos in zip(_CORTEJO_ATORES, _CORTEJO_ROTAS):
+        chave, nome, _, _, poder = dados
+        d = min(sum(segmento[2] for segmento in segmentos), distancia_maxima * progresso)
+        for i, (a, b, ln) in enumerate(segmentos):
+            if d < ln or i == len(segmentos) - 1:
+                x, z = (v + (w-v)*d/ln for v, w in zip(a, b))
+                break
+            d -= ln
+        ator = {"id": chave, "nome": nome, "x": x, "z": z, "visivel": bool(poder) or fase != "castelo"}
+        if poder:
+            ator.update(lugar="Castelo", hp=2500, nivel=100, atq=poder[0], def_=poder[1])
+        atores.append(ator)
+    return {"fase": fase, "atores": atores}
+
 if __name__ == "__main__":
     NOW = int(time.time() * 1000)
     if "--conferir" in sys.argv: sys.exit(0 if _conferir() else 1)

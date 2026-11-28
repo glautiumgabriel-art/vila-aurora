@@ -4,13 +4,13 @@ function criarDiretor(ctx) {
   const episodio=criarEpisodioVila(ctx);
   const forja = s => s === "argola" || s === "suporte";
   const eventos=["luta","festa","mutirao","chuva","visita"], duracao=9;
-  const nomes={argola:"argola-da-forja",suporte:"suporte-do-pomar",luta:"lobo-e-javali",festa:"festa-das-lanternas",mutirao:"mutirao-do-jardim",chuva:"chuva-no-rio-claro",visita:"visita-ao-pomar"};
+  const nomes={argola:"argola-da-forja",suporte:"suporte-do-pomar",luta:"lobo-e-javali",cortejo:"cortejo-real",festa:"festa-das-lanternas",mutirao:"mutirao-do-jardim",chuva:"chuva-no-rio-claro",visita:"visita-ao-pomar"};
   const btn=document.querySelector("#btnDiretor"), painel=document.querySelector("#painelDiretor");
   const status=document.querySelector("#estadoDiretor"), escolha=document.querySelector("#eventoDiretor");
   const palco=new THREE.Group(), notas=new Map(), atores=[], guardados=[];
   palco.visible=false;scene.add(palco);
   const props=new THREE.Group();palco.add(props);
-  const locais={argola:[51.6,-99.2,1.57],suporte:[51.6,-99.2,1.57],luta:[51.1,-98.5,1.45],festa:[51.6,-99.2,1.57],mutirao:[51.7,-97.7,1.49],chuva:[52.4,6.8,1.17],visita:[51.5,-97.7,1.52]};
+  const locais={cortejo:[0,0,0],argola:[51.6,-99.2,1.57],suporte:[51.6,-99.2,1.57],luta:[51.1,-98.5,1.45],festa:[51.6,-99.2,1.57],mutirao:[51.7,-97.7,1.49],chuva:[52.4,6.8,1.17],visita:[51.5,-97.7,1.52]};
   let tipo=null, inicio=0,ultimoT=0,ultimoFrame=-1,captura=false,abortado=false,congelado=false,salvo,voz,ctxAudio;
   const matCache=new Map();
   function mat(color){if(!matCache.has(color))matCache.set(color,new THREE.MeshLambertMaterial({color}));return matCache.get(color);}
@@ -133,10 +133,10 @@ function criarDiretor(ctx) {
     o.traverse(ch=>{if(ch.userData.cullOculto){ch.visible=true;guardados.push(()=>ch.visible=false);}});
     if(o.userData.vis)esconder(o.userData.vis);if(o.userData.cavalo)esconder(o.userData.cavalo);
   }
-  function resolve(s){if(s==="aleatorio")return eventos[Math.floor(Math.random()*eventos.length)];if(!eventos.includes(s) && !forja(s))throw Error("Evento desconhecido.");return s;}
+  function resolve(s){if(s==="aleatorio")return eventos[Math.floor(Math.random()*eventos.length)];if(!eventos.includes(s) && !forja(s) && s!=="cortejo")throw Error("Evento desconhecido.");return s;}
   function preparar(s){
     if(tipo) restaurar();
-    const elenco=ctx.elenco(s);if(elenco.length<(s==="chuva" || forja(s)?1:2)||elenco.some(o=>!o))throw Error("Aguarde o carregamento dos personagens.");
+    const elenco=ctx.elenco(s);if(elenco.length<(s==="cortejo"?4:s==="chuva" || forja(s)?1:2)||elenco.some(o=>!o))throw Error("Aguarde o carregamento dos personagens.");
     tipo=s;const [x,z,ang]=locais[tipo];palco.position.set(x,0,z);palco.rotation.y=ang;palco.visible=true;
     salvo={ratio:renderer.getPixelRatio(),fov:camera.fov,near:camera.near,sol:sol.position.clone(),alvo:sol.target.position.clone(),
       hemi:hemi.color.clone(),base:hemi.groundColor.clone(),lua:lua.color.clone(),solCor:sol.color.clone(),fog:scene.fog.color.clone(),sn:sol.shadow.camera.left};
@@ -172,7 +172,7 @@ function criarDiretor(ctx) {
   function dimensionar(){
     if(episodio.ativo)return true;
     if(!tipo)return false;
-    const altura=captura?1920:Math.min(1152,Math.max(480,innerHeight)),largura=captura?1080:Math.round(altura*9/16);
+    const altura=captura||tipo==="cortejo"?1920:Math.min(1152,Math.max(480,innerHeight)),largura=captura||tipo==="cortejo"?1080:Math.round(altura*9/16);
     renderer.setSize(largura,altura,false);camera.aspect=9/16;camera.fov=37;camera.updateProjectionMatrix();return true;
   }
   function restaurar(){
@@ -186,8 +186,30 @@ function criarDiretor(ctx) {
     ctx.redimensionar();ctx.voltarMusica();
   }
   const mira=new THREE.Vector3(),olho=new THREE.Vector3();
+  function desenharCortejo(t,dt) {
+    // A montagem encurta os deslocamentos com cortes, preservando caminhada e direção nos planos.
+    const ms=t<3 ? t*3400 : t<6 ? 115000+(t-3)*2600 : 350000+(t-6)*3333;
+    atores.forEach((o,i)=>{ctx.posaCortejo(o,i,ms);o.userData.mixer?.update(dt);});
+    const a=atores[1].position, b=atores[2].position;
+    mira.copy(a).lerp(b,.5);mira.y=1.8;
+    if(t<3) olho.set(mira.x-7.8,3.5,23.7);
+    else if(t<6) {
+      olho.set(mira.x-9.1,4.8,mira.z+2.8);
+      mira.z-=.36;
+    }
+    else olho.set(mira.x-5.4,6.6,24.2);
+    camera.fov=t>=3 && t<6 ? 52 : 49;
+    camera.near=.2;camera.updateProjectionMatrix();
+    camera.position.copy(olho);camera.lookAt(mira);camera.updateMatrixWorld();
+    sol.position.set(mira.x-8,13,mira.z+8);
+    sol.target.position.set(mira.x,0,mira.z);
+    renderer.shadowMap.needsUpdate=true;
+    renderer.render(scene,camera);
+  }
   function desenhar(t){
-    const dt=Math.min(.10,Math.max(0,t-ultimoT));ultimoT=t;const luta=tipo==="luta";
+    const dt=Math.min(.10,Math.max(0,t-ultimoT));ultimoT=t;
+    if(tipo==="cortejo"){desenharCortejo(t,dt);return;}
+    const luta=tipo==="luta";
     for(let i=0;i<atores.length;i++){
       const o=atores[i],u=o.userData;
       if(luta){
