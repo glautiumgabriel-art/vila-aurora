@@ -441,9 +441,6 @@
      "para": "soldado",
      "em": "2026-11-07T23:23"
     }
-   ],
-   "titulos": [
-    "Voz da Vila"
    ]
   },
   {
@@ -629,7 +626,19 @@
    "sexo": "?",
    "profissao": "pastor",
    "joinedAt": 1794065090014,
-   "faltas": 0
+   "faltas": 0,
+   "presentes": [
+    {
+     "item": "Pedra de Amolar",
+     "tipo": "ferramenta",
+     "raridade": "comum",
+     "post": "DgKQ3yphIma",
+     "em": "2026-11-28T14:49"
+    }
+   ],
+   "titulos": [
+    "Voz da Vila"
+   ]
   },
   {
    "id": "ig-kauedomingues894",
@@ -821,9 +830,6 @@
      "post": "Dffra0ghmly",
      "em": "2026-11-21T07:19"
     }
-   ],
-   "titulos": [
-    "Voz da Vila"
    ]
   },
   {
@@ -842,7 +848,26 @@
    "sexo": "?",
    "profissao": "ferreiro",
    "joinedAt": 1795583186772,
-   "faltas": 0
+   "faltas": 0,
+   "presentes": [
+    {
+     "item": "Poção de Cura",
+     "tipo": "poção",
+     "raridade": "comum",
+     "post": "DgKQ3yphIma",
+     "em": "2026-11-28T14:49"
+    },
+    {
+     "item": "Mapa Rasgado",
+     "tipo": "pista",
+     "raridade": "comum",
+     "post": "DgCPgOcPIxN",
+     "em": "2026-11-28T14:49"
+    }
+   ],
+   "titulos": [
+    "Voz da Vila"
+   ]
   },
   {
    "id": "ig-gta6gamersbr",

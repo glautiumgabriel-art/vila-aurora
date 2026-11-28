@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizadoEm": "2026-11-21T16:22",
+ "atualizadoEm": "2026-11-28T14:49",
  "observacao": "Pedidos de profissão feitos nos comentários do @vilaauroraoficial. Gravado pelo robô de comentários; status: aplicado / aguarda_seguir / duvida / respondido.",
  "pedidos": [
   {
@@ -1492,6 +1492,121 @@
    "statusResposta": "respondido",
    "respondidoEm": "2026-11-21T16:22",
    "respostaId": "18017624819970180"
+  },
+  {
+   "id": "api:17920545948495277",
+   "usuario": "@kaio_a0",
+   "comentario": "Porque eu sou um pescador eu era um mago",
+   "em": "2026-11-28T14:49",
+   "tipo": "profissao",
+   "profissao": "mago",
+   "confianca": "duvida",
+   "status": "revisao_identidade",
+   "resposta": "",
+   "post": "https://www.instagram.com/reel/DgQt6ZQvZut/",
+   "via": "api",
+   "statusResposta": "revisao_identidade"
+  },
+  {
+   "id": "api:18113842253265920",
+   "usuario": "@kaio_a0",
+   "comentario": "Ebaaa",
+   "em": "2026-11-28T14:49",
+   "tipo": "comentario",
+   "status": "novo",
+   "resposta": "",
+   "post": "https://www.instagram.com/reel/DgNDtTgN0Df/",
+   "via": "api",
+   "statusResposta": "retida_local"
+  },
+  {
+   "id": "api:18116001125600777",
+   "usuario": "@kaio_a0",
+   "comentario": "Mais eu nao era um mago?",
+   "em": "2026-11-28T14:49",
+   "tipo": "profissao",
+   "profissao": "mago",
+   "confianca": "duvida",
+   "status": "revisao_identidade",
+   "resposta": "",
+   "post": "https://www.instagram.com/reel/DgNDtTgN0Df/",
+   "via": "api",
+   "statusResposta": "revisao_identidade"
+  },
+  {
+   "id": "api:18038335661889444",
+   "usuario": "@felipz_xz",
+   "comentario": "cavalheiro",
+   "em": "2026-11-28T14:49",
+   "tipo": "comentario",
+   "status": "novo",
+   "resposta": "",
+   "presente": {
+    "item": "Poção de Cura",
+    "tipo": "poção",
+    "raridade": "comum",
+    "post": "DgKQ3yphIma",
+    "em": "2026-11-28T14:49"
+   },
+   "post": "https://www.instagram.com/reel/DgKQ3yphIma/",
+   "via": "api",
+   "statusResposta": "ja_respondido_pela_pagina",
+   "respostaId": "17906181324371260"
+  },
+  {
+   "id": "api:18132458974867525",
+   "usuario": "@muryvieira_",
+   "comentario": "Pastor",
+   "em": "2026-11-28T14:49",
+   "tipo": "profissao",
+   "profissao": "pastor",
+   "confianca": "claro",
+   "status": "aplicado",
+   "era": null,
+   "resposta": "",
+   "presente": {
+    "item": "Pedra de Amolar",
+    "tipo": "ferramenta",
+    "raridade": "comum",
+    "post": "DgKQ3yphIma",
+    "em": "2026-11-28T14:49"
+   },
+   "post": "https://www.instagram.com/reel/DgKQ3yphIma/",
+   "via": "api",
+   "statusResposta": "ja_respondido_pela_pagina",
+   "respostaId": "17909987340599286"
+  },
+  {
+   "id": "api:17924044428459629",
+   "usuario": "@muryvieira_",
+   "comentario": "@vilaauroraoficial do personagem mesmo",
+   "em": "2026-11-28T14:49",
+   "tipo": "comentario",
+   "status": "novo",
+   "resposta": "",
+   "post": "https://www.instagram.com/reel/DgKQ3yphIma/",
+   "via": "api",
+   "statusResposta": "retida_local"
+  },
+  {
+   "id": "api:18500659546129369",
+   "usuario": "@felipz_xz",
+   "comentario": "Quero participar",
+   "em": "2026-11-28T14:49",
+   "tipo": "comentario",
+   "status": "novo",
+   "resposta": "",
+   "presente": {
+    "item": "Mapa Rasgado",
+    "tipo": "pista",
+    "raridade": "comum",
+    "post": "DgCPgOcPIxN",
+    "em": "2026-11-28T14:49"
+   },
+   "post": "https://www.instagram.com/reel/DgCPgOcPIxN/",
+   "via": "api",
+   "statusResposta": "ja_respondido_pela_pagina",
+   "respostaId": "18143368978533548"
   }
  ]
 }
