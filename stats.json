@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-11-28T18:22",
+ "geradoEm": "2026-11-28T18:54",
  "relogioVila": {
   "dia": 26,
   "hora": 18
@@ -14,31 +14,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 55,
-   "xp": 150404,
+   "xp": 150535,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 55,
-   "xp": 150252,
+   "xp": 150382,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 55,
-   "xp": 150219,
+   "xp": 150349,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 55,
-   "xp": 150217,
+   "xp": 150347,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 55,
-   "xp": 150191,
+   "xp": 150321,
    "titulo": "Lenda"
   }
  ],
@@ -479,11 +479,11 @@
   "@thayl_ermatheus": {
    "nome": "@thayl_ermatheus",
    "profissao": "cavaleiro",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 116,
-   "def": 64,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 118,
+   "def": 65,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -602,11 +602,11 @@
   "@eu.brandao__": {
    "nome": "@eu.brandao__",
    "profissao": "cacador",
-   "nivel": 52,
-   "hp": 560,
-   "hpMax": 560,
-   "atq": 113,
-   "def": 60,
+   "nivel": 53,
+   "hp": 570,
+   "hpMax": 570,
+   "atq": 115,
+   "def": 61,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1339,7 +1339,7 @@
    "nome": "@aloha.midia",
    "profissao": "cacador",
    "nivel": 5,
-   "hp": 90,
+   "hp": 49,
    "hpMax": 90,
    "atq": 24,
    "def": 7,
@@ -1373,6 +1373,12 @@
   }
  },
  "eventosUltimas24h": [
+  {
+   "quando": 1795902346900,
+   "quem": "@aloha.midia",
+   "tipo": "briga_derrota",
+   "texto": "@aloha.midia foi encarar outra vila, perdeu a briga e voltou correndo para casa."
+  },
   {
    "quando": 1795898050900,
    "quem": "@kaio_a0",
@@ -1438,12 +1444,6 @@
    "quem": "@itrapped_____",
    "tipo": "vitoria",
    "texto": "@itrapped_____ e os amigos venceram um javali teimoso e ganharam uma presa de javali."
-  },
-  {
-   "quando": 1795815966620,
-   "quem": "@itrapped_____",
-   "tipo": "queda",
-   "texto": "@itrapped_____ escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
   }
  ]
 }
