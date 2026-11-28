@@ -7,6 +7,8 @@ Se a página mudar essas funções, a dona do código (conversa MUNDO DOS BONEQU
 Conferência contra a página: python vila_sim.py --conferir   (roda as mesmas funções em Node e compara).
 """
 import json, math, os, io, time, re, sys
+from datetime import datetime
+from unicodedata import normalize
 
 EPOCH = 1793714880000          # dia 1 começa em 3/11/2026 às 07h da vila
 HORA_MS = 60000
@@ -138,8 +140,10 @@ def carregar_moradores(caminho):
         if m.get("npc"): continue
         chegada = chegada_morador(m)
         out.append({"id": m["id"], "nome": m["nome"], "nomeCompleto": m.get("nomeCompleto") or "", "sexo": m.get("sexo") or "?",
-                    "profissao": m["profissao"], "joinedAt": chegada, "npc": False,
-                    "missoes": m.get("missoes") or [], "discreto": bool(m.get("discreto"))})
+                    "profissao": "cabeleireiro" if m["nome"] == "@oi56382" else m["profissao"],
+                    "joinedAt": chegada, "npc": False,
+                    "missoes": m.get("missoes") or [], "discreto": bool(m.get("discreto")),
+                    "semRivalidade": bool(m.get("semRivalidade"))})
     return out
 
 def todos(moradores, now_ms=None):
@@ -159,26 +163,108 @@ def todos(moradores, now_ms=None):
 def n_vilas(moradores, now_ms=None):
     return todos(moradores, now_ms)[-1]["vi"] + 1
 
+PESOS_ACHADOS = (("comum", 45), ("incomum", 28), ("raro", 17), ("epico", 8), ("lendario", 2))
+
+
+def inventarios_achados(moradores, catalogo, now_ms=None):
+    """Mesmo sorteio do ba? do jogo, com o cat?logo que acompanha a p?gina."""
+    now = time.time() * 1000 if now_ms is None else now_ms
+    faixas = {k: [] for k, _ in PESOS_ACHADOS}
+    for item in catalogo:
+        faixas[item["rar"]["k"]].append(item)
+    reais = sorted(
+        (m for m in moradores if not m.get("discreto") and not m.get("npc")),
+        key=ordem_chegada,
+    )
+    inventarios = {m["id"]: [] for m in moradores if not m.get("npc")}
+    for dia in range(4, mundo(now)["dia"] + 1):
+        r = rnd("bau:catalogo:" + str(dia))
+        faixa = r() * 100
+        for raridade, peso in PESOS_ACHADOS:
+            faixa -= peso
+            if faixa < 0:
+                break
+        opcoes = faixas[raridade]
+        if not opcoes:
+            continue
+        item = opcoes[int(r() * len(opcoes))]
+        hora = 10 + int(r() * 10)
+        achado = REAL_EPOCH + ((dia - 1) * 1440 + hora * 60 + int(r() * 60)) * 60000
+        if achado > now:
+            break
+        elegiveis = [m for m in reais if m["joinedAt"] <= achado - 3 * 60000]
+        if elegiveis:
+            m = elegiveis[int(r() * len(elegiveis))]
+            inventarios[m["id"]].append(
+                {"dia": dia, "zona": item["onde"], "id": item["id"], "bonus": item["bonus"]}
+            )
+    return inventarios
+
+
+COMBATE_BICHO = dict(zip((c["n"] for c in CRIATURAS), (
+    (10, 2, 0), (100, 22, 4), (90, 25, 8), (80, 18, 0), (150, 25, 5), (260, 45, 12),
+)))
+
+
+def inteiro_js(x):
+    return math.floor(x + 0.5)
+
+
+def venceu_criatura(m, nivel, criatura, r, grupo, alc):
+    hp_base, atq_bicho, def_bicho = COMBATE_BICHO[criatura["n"]]
+    escala = min(1.6, 0.45 + 0.07 * nivel)
+    hp_base = inteiro_js(hp_base * escala)
+    atq_bicho = inteiro_js(atq_bicho * escala)
+    atq = 6 + 2 * nivel + (2 if nivel >= 2 else 0)
+    if grupo:
+        atq = inteiro_js(atq * 2.2)
+    fator = 0.8 if alc == "longe" else 1.1 if m["profissao"] in ("soldado", "cavaleiro") else 1
+    defesa = inteiro_js((nivel + (2 if nivel >= 6 else 0)) * fator)
+    hp_bicho = hp_base
+    hp = hp_max = 40 + 10 * nivel
+    for _ in range(40):
+        hp_bicho -= max(1, inteiro_js(max(1, atq - def_bicho) * (0.9 + r() * 0.2)))
+        if hp_bicho <= 0:
+            return True
+        hp -= max(1, inteiro_js(max(1, atq_bicho - defesa) * (0.9 + r() * 0.2)))
+        if hp <= 0:
+            return False
+    return hp_bicho / hp_base < hp / hp_max
+
+
 def eventos_de(m, now_ms=None):
     now = time.time() * 1000 if now_ms is None else now_ms
     dias = min(90, int(math.floor((now - m["joinedAt"]) / (24 * HORA_MS))))
     lista, delta, respeito, montaria, quedas, vitorias = [], 0, 0, None, 0, 0
     forca_cl, alc = CLASSE.get(m["profissao"], (1, "perto"))
     nome = m["nome"]
+    ultimo_ruim = None
     for d in range(1, dias + 1):
         r = rnd(m["id"] + ":dia" + str(d))
         ts = m["joinedAt"] + (d * 24 - 6) * HORA_MS
-        nivel_atual = int(math.floor(math.sqrt(max(0, math.floor((d * 24 - 6) * 10 / 24 * 10) + delta) / 50))) + 1
-        forca = nivel_atual + forca_cl
+        nivel_atual = math.isqrt(max(0, math.floor((d * 24 - 6) * 10 / 24 * 10) + delta) // 50) + 1
         v = r()
+        if d <= 5 and not m.get("npc"):
+            if v < 0.30:
+                delta += 12
+                texto = ("fez amizade com a vizinhança e aprendeu o caminho da praça." if d <= 2
+                         else "cumpriu a primeira tarefa da profissão e ganhou um tapinha nas costas do bardo." if d == 3
+                         else "espantou uma galinha fujona do campo. Pequena vitória, grande orgulho.")
+                lista.append({"ts": ts, "tipo": "tarefa", "texto": nome + " " + texto})
+            continue
+        if v < 0.07 and ultimo_ruim == "queda":
+            v = 0.15
+        if 0.22 <= v < 0.30 and ultimo_ruim == "briga":
+            v = 0.5
         if v < 0.07:
+            ultimo_ruim = "queda"
             quedas += 1; delta -= 25 * nivel_atual
             lista.append({"ts": ts, "tipo": "queda", "texto": nome + " escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível.", "ruim": True})
         elif v < 0.22:
             c = CRIATURAS[int(math.floor(r() * len(CRIATURAS)))]
             grupo = r() < 0.55
-            forca_total = forca + (int(math.floor(r() * 6)) + 2 if grupo else 0)
-            if forca_total > c["vida"]:
+            if venceu_criatura(m, nivel_atual, c, r, grupo, alc):
+                ultimo_ruim = None
                 vitorias += 1; delta += 20 * c["vida"]
                 if c.get("monta") and not montaria:
                     montaria = c["monta"]
@@ -189,11 +275,13 @@ def eventos_de(m, now_ms=None):
                                   "texto": nome + (" e os amigos" if grupo else "") + (" acertaram de longe " if alc == "longe" else " venceram ") + c["n"]
                                   + (" e ganharam " + c["drop"] + "." if c["drop"] else ".")})
             else:
+                ultimo_ruim = "luta"
                 delta -= 15 * nivel_atual
                 lista.append({"ts": ts, "tipo": "derrota", "criatura": c["n"], "ruim": True,
                               "texto": nome + " encostou sozinho em " + c["n"] + " e levou a pior. Reiniciou no último ponto seguro e perdeu um nível."})
         elif v < 0.30 and d > 2:
             ganhou = r() < 0.5
+            ultimo_ruim = None if ganhou else "briga"
             if ganhou:
                 respeito += 1; delta += 40
                 lista.append({"ts": ts, "tipo": "briga_vitoria", "texto": nome + " encarou um morador de outra vila na praça deles e venceu. Ganhou respeito."})
@@ -222,17 +310,78 @@ def aplicar_lutas_da_pagina(eventos, lutas):
             e["texto"] = "%s encarou %s e levou a pior. Reiniciou no último ponto seguro e perdeu um nível." % (nome, c)
     return eventos
 
-def xp_de(m, now_ms=None):
+def data_ms(texto):
+    if not texto:
+        return 0
+    try:
+        return int(datetime.fromisoformat(texto.replace("Z", "+00:00")).timestamp() * 1000)
+    except ValueError:
+        return 0
+
+
+def nome_normalizado(nome):
+    return "".join(c for c in normalize("NFD", nome.lower().strip()) if not "\u0300" <= c <= "\u036f")
+
+
+def duelos_concluidos(moradores, duelos, agora):
+    nomes = {nome_normalizado(m["nome"]): m for m in moradores}
+    resultados = {m["id"]: [] for m in moradores}
+    for duelo in duelos:
+        if duelo.get("aceito") is not True and not re.search("marcado|aceito", duelo.get("status") or "", re.I):
+            continue
+        a = nomes.get(nome_normalizado(duelo.get("desafiante") or ""))
+        b = nomes.get(nome_normalizado(duelo.get("desafiado") or ""))
+        if not a or not b or a == b or any(m.get("discreto") or m.get("semRivalidade") for m in (a, b)):
+            continue
+        inicio = data_ms(duelo.get("hora")) or data_ms(duelo.get("quando") or duelo.get("aceitoEm")) + 20 * 60000
+        fim = inicio + 6 * 60000
+        if fim > agora:
+            continue
+        na, nb = (nivel_base(max(0, (inicio - m["joinedAt"]) / HORA_MS)) for m in (a, b))
+        vence_a = hash32((duelo.get("post") or "") + a["id"] + b["id"]) % 1000 / 1000 < (na + 2) / (na + nb + 4)
+        resultados[a["id"]].append((fim, vence_a))
+        resultados[b["id"]].append((fim, not vence_a))
+    return resultados
+
+
+def nivel_base(horas):
+    return math.isqrt(math.floor(horas * 10 / 24 * 10) // 50) + 1
+
+
+def xp_de(m, now_ms=None, *, batalhas=()):
     now = time.time() * 1000 if now_ms is None else now_ms
     horas = max(0, (now - m["joinedAt"]) / HORA_MS)
     ev = {"delta": 0, "respeito": 9, "montaria": None, "forca": 3, "alc": "perto"} if m.get("npc") else eventos_de(m, now)
-    xp = max(0, int(math.floor(horas * 10 / 24 * 10)) + ev["delta"])
-    xp += sum(int(x.get("xp") or 0) for x in (m.get("missoes") or []))          # v44: missões somam XP (e respeito, abaixo)
-    nivel = int(math.floor(math.sqrt(xp / 50))) + 1
-    prox, ant = 50 * nivel * nivel, 50 * (nivel - 1) * (nivel - 1)
+    missoes = m.get("missoes") or []
+    vitorias = derrotas = 0
+    for fim, venceu in sorted(batalhas, key=lambda b: b[0]):
+        if venceu:
+            vitorias += 1
+            continue
+        hs = max(0, (fim - m["joinedAt"]) / HORA_MS)
+        mx = sum(int(q.get("xp") or 0) for q in missoes if data_ms(q.get("em")) <= fim)
+        xp_anterior = max(0, math.floor(hs * 10 / 24 * 10) + mx + 50 * vitorias)
+        if math.isqrt(xp_anterior // 50) + 1 - derrotas > 1:
+            derrotas += 1
+    xp = max(0, math.floor(horas * 10 / 24 * 10) + ev["delta"]
+             + sum(int(x.get("xp") or 0) for x in missoes) + 50 * vitorias)
+    base = math.isqrt(xp // 50) + 1
+    nivel = max(1, base - derrotas)
+    prox, ant = 50 * base * base, 50 * (base - 1) * (base - 1)
     titulo = "Aprendiz" if nivel < 3 else "Oficial" if nivel < 6 else "Mestre" if nivel < 10 else "Lenda"
-    return {"xp": xp, "nivel": nivel, "titulo": titulo, "prox": prox, "pct": min(1, (xp - ant) / (prox - ant)), "respeito": ev["respeito"] + sum(int(x.get("respeito") or 0) for x in (m.get("missoes") or [])),
+    return {"xp": xp, "nivel": nivel, "titulo": titulo, "prox": prox, "pct": min(1, (xp - ant) / (prox - ant)), "respeito": ev["respeito"] + vitorias + sum(int(x.get("respeito") or 0) for x in (m.get("missoes") or [])),
             "montaria": ev["montaria"], "forca": nivel + (ev["forca"] or 1), "alc": ev["alc"] or "perto"}
+
+def fichas_catalogo(moradores, catalogo, duelos, agora):
+    reais = [m for m in todos(moradores, agora) if not m.get("npc")]
+    inventarios = inventarios_achados(reais, catalogo, agora)
+    batalhas = duelos_concluidos(reais, duelos, agora)
+    return {m["id"]: {
+        "nivel": xp_de(m, agora, batalhas=batalhas[m["id"]])["nivel"],
+        "achados": inventarios[m["id"]],
+        "bonusAchado": inventarios[m["id"]][-1]["bonus"] if inventarios[m["id"]] else {},
+    } for m in reais}
+
 
 def lacos_de(m, moradores, now_ms=None):
     l = todos(moradores, now_ms)

@@ -17,6 +17,7 @@
 <script src="lib/three.min.js"></script>
 <script src="lib/meshopt_decoder.js"></script>
 <script src="lib/GLTFLoader.js"></script>
+<script src="achados-vila.js"></script>
 <script src="lib/SkeletonUtils.js"></script>
 <script src="lib/BufferGeometryUtils.js"></script>
 <script>
@@ -186,7 +187,7 @@ button.ghost{width:auto;padding:6px 12px;font-size:14px}
 #selConvite .premio{color:var(--lendario);font-weight:700;margin-top:4px}
 .equip b.bonus{margin-left:auto;font-family:var(--display);font-size:12px;color:var(--accent2);white-space:nowrap}
 .equip i{font-style:normal;font-family:var(--display);font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid currentColor;white-space:nowrap}
-.r-comum{color:var(--muted)} .r-raro{color:var(--raro)} .r-epico{color:var(--epico)} .r-lendario{color:var(--lendario)}
+.r-comum{color:var(--muted)} .r-incomum{color:var(--accent2)} .r-raro{color:var(--raro)} .r-epico{color:var(--epico)} .r-lendario{color:var(--lendario)}
 .meter{height:10px;background:var(--panel2);border:1px solid var(--line);border-radius:5px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--accent2);width:0}
 .barra{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-top:4px}
@@ -773,6 +774,8 @@ function estado(m, idx, w){
       acao="passeando "+destino.artigo+" "+destino.nome;
     }
   }
+  const achado=!MODO_SEGREDO&&passeioDoBau(m,V,w);
+  if(achado) return achado;
   const base={x,z,y,acao,lugar,chave,visita,dentro,modo,andando,ang,vila:V,emEvento,
     social:!dentro&&!m.discreto&&!emEvento&&(chave==="lazer"||chave==="fogueira"||chave==="passeio"||(chave==="trab"&&passeioPraca))};
   return MODO_SEGREDO?base:rotinaMoradores.estado(m,base,clockMoradores());
@@ -807,7 +810,12 @@ function statsDe(m){ const x=xpDe(m); const eq=equipamentoDe(m); const n=x.nivel
   const bArma=bonusItem(eq.principal), bSec=Math.floor(bonusItem(eq.secundario)/2), bEsc=bonusItem(eq.escudo), bCapa=eq.capa?2:0;
   let atq=6+2*n+bArma+bSec; let def=n+bEsc+bCapa; const longe=m.profissao==="mago"||m.profissao==="arqueiro"||m.profissao==="alquimista"; const guerreiro=m.profissao==="soldado"||m.profissao==="cavaleiro";
   if(longe) def=Math.round(def*0.8); if(guerreiro) def=Math.round(def*1.1); const hpMax=40+10*n; const vd=vidaDe(m); const hp=Math.round(hpMax*vd.hp/100);
-  return {nivel:n,hp,hpMax,atq,def,bArma,bSec,bEsc,bCapa,longe,guerreiro,mana:vd.mana}; }
+  const encontrados=achadosDe(m), achados=encontrados.map(({dia,zona,dado})=>({dia,zona,id:dado.id,bonus:dado.bonus}));
+  const bonusAchado=encontrados.at(-1)?.dado.bonus||{};
+  const vidaExtra=bonusAchado.hp||0;
+  return {nivel:n,hp:hp+Math.round(vidaExtra*vd.hp/100),hpMax:hpMax+vidaExtra,
+    atq:atq+(bonusAchado.atq||0),def:def+(bonusAchado.def||0),bArma,bSec,bEsc,bCapa,
+    longe,guerreiro,mana:vd.mana,achados,bonusAchado}; }
 function lacosDe(m){ const l=todos(); const me=l.find(z=>z.id===m.id); if(!me) return {amigos:[],desafetos:[]}; const r=rnd("lacos:"+m.id); const mesmaVila=l.filter(z=>z.vi===me.vi&&z.id!==m.id); const outras=l.filter(z=>z.vi!==me.vi&&!z.npc||(z.npc&&me.vi!==0&&z.vi===0));
   const amigos=[]; const na=Math.min(mesmaVila.length,2+Math.floor(r()*3)); const pool=mesmaVila.slice(); for(let i=0;i<na&&pool.length;i++){ amigos.push(pool.splice(Math.floor(r()*pool.length),1)[0]); }
   const ev=m.npc?{respeito:0,lista:[]}:eventosDe(m); const brigas=ev.lista.filter(e=>/outra vila/.test(e.texto)).length; const desafetos=[]; const pool2=outras.slice(); for(let i=0;i<Math.min(brigas,3)&&pool2.length;i++){ desafetos.push(pool2.splice(Math.floor(r()*pool2.length),1)[0]); }
@@ -943,15 +951,90 @@ function dueloAtivo(ts){ for(const d of duelosMontados()) if(ts>=d.ini&&ts<d.fim
 function resultadoDuelo(d){ const V=d.venceA?d.A:d.B, P=d.venceA?d.B:d.A; const tipo=(d.A.lado==="vilao"&&d.B.lado==="vilao")?"Duelo de vilões":(d.A.lado==="vilao"||d.B.lado==="vilao")?"Vilão × herói":"Duelo"; let pe=null; try{ pe=batalhasDe(P).lista.find(x=>x.ts===d.fim); }catch(e){}
   return "⚔️ "+tipo+" na praça: "+rotLado(d.A)+" × "+rotLado(d.B)+". "+V.nome+" venceu e ganhou 50 XP! "+P.nome+(pe&&!pe.perdeuNivel?" lutou bem e, no nível 1, não perde nível.":" lutou bem, perdeu 1 nível e pode recuperar na próxima batalha."); }
 // ---------- v49: ideias dos jogadores que viraram jogo ----------
-const IDEIAS_JOGO=[{autor:"@glautiumgabriel",ideia:"Eu quero achar um item raro!",virou:"Baú escondido do dia: todo dia um baú aparece num lugar do mapa e alguém acha um item raro",quando:"07/11"},{autor:"@kaio_a0",ideia:"Eu quero ser um vilão de magia negromante",virou:"Já dá: vilão liberado! @kaio_a0 agora é Necromante na ficha da vila. Para batalhar, comente DESAFIO e o @ do rival; quem perde cai 1 nível",quando:"07/11"},{autor:"@gutvy__",ideia:"Tem espadachim?",virou:"Já dá: Cavaleiro e Soldado levam espada e escudo. Comente \"quero ser cavaleiro\"",quando:"07/11"},{autor:"@naoya______zeninn",ideia:"Coloca eu ai",virou:"Já dá: comente o que você quer ser (ex.: mago, pescador) e seu personagem entra na vila",quando:"07/11"},{autor:"@oi56382",ideia:"Queria ser cabeleireiro de elite, nome Samuel Rios",virou:"Obra: nova classe Cabeleireiro de Elite! Samuel Rios corta e penteia a vila no mercado e na praça",quando:"08/11"},{autor:"@cf.ayshinha_",ideia:"Quero ter um dragão de estimação",virou:"Obra: o Mestre Olavo entregou um filhote de dragão, pequeno e manso, que acompanha seu personagem",quando:"08/11"},{autor:"@andrew_deko0.2",ideia:"Quero achar uma vila rival",virou:"Já dá: a Vila Sombria é a vila rival! Clique nela no mapa e vote ATACAR ou FUGIR nas decisões",quando:"08/11"},{autor:"@dudabsl_",ideia:"Eu quero ser a princesa",virou:"Obra: @dudabsl_ agora é Princesa da Vila Aurora, com coroa e título na ficha",quando:"08/11"}];
+const IDEIAS_JOGO=[{autor:"@glautiumgabriel",ideia:"Eu quero achar um item raro!",virou:"Baú escondido do dia: todo dia um baú aparece num lugar do mapa e alguém acha um item do catálogo",quando:"07/11"},{autor:"@kaio_a0",ideia:"Eu quero ser um vilão de magia negromante",virou:"Já dá: vilão liberado! @kaio_a0 agora é Necromante na ficha da vila. Para batalhar, comente DESAFIO e o @ do rival; quem perde cai 1 nível",quando:"07/11"},{autor:"@gutvy__",ideia:"Tem espadachim?",virou:"Já dá: Cavaleiro e Soldado levam espada e escudo. Comente \"quero ser cavaleiro\"",quando:"07/11"},{autor:"@naoya______zeninn",ideia:"Coloca eu ai",virou:"Já dá: comente o que você quer ser (ex.: mago, pescador) e seu personagem entra na vila",quando:"07/11"},{autor:"@oi56382",ideia:"Queria ser cabeleireiro de elite, nome Samuel Rios",virou:"Obra: nova classe Cabeleireiro de Elite! Samuel Rios corta e penteia a vila no mercado e na praça",quando:"08/11"},{autor:"@cf.ayshinha_",ideia:"Quero ter um dragão de estimação",virou:"Obra: o Mestre Olavo entregou um filhote de dragão, pequeno e manso, que acompanha seu personagem",quando:"08/11"},{autor:"@andrew_deko0.2",ideia:"Quero achar uma vila rival",virou:"Já dá: a Vila Sombria é a vila rival! Clique nela no mapa e vote ATACAR ou FUGIR nas decisões",quando:"08/11"},{autor:"@dudabsl_",ideia:"Eu quero ser a princesa",virou:"Obra: @dudabsl_ agora é Princesa da Vila Aurora, com coroa e título na ficha",quando:"08/11"}];
 const NOVIDADES=["💡 Ideias novas viraram jogo: Cabeleireiro de Elite (@oi56382), filhote de dragão (@cf.ayshinha_) e Princesa (@dudabsl_)","😈 Vilões liberados: quem pedir para si vira vilão na ficha. Batalha é com DESAFIO e o @ do rival: quem vence ganha 50 XP, quem perde cai 1 nível (nunca abaixo do 1)","💡 Ideias de @kaio_a0, @gutvy__ e @naoya______zeninn entraram no painel: caminho do Necromante, espadachim e como entrar na vila","👆 Toque num bicho do Bestiário: se estiver na vila, a câmera vai até ele","📖 Bestiário novo: todos os bichos da vila, os 👑 chefões e o placar da semana","🐟 Peixe raro vira notícia: quando um pescador fisga um Épico ou Lendário, sai na Crônica","🎣 Pesca nova: linha e boia nos pescadores, peixes nadando no rio, e Jacaré, Sapo Gigante e Polvo no Rio Claro","💡 A ideia do @glautiumgabriel virou jogo: todo dia um baú escondido aparece no mapa","🗺️ Territórios em disputa: Castelo × Floresta","🎥 A câmera não muda mais o zoom sozinha"];
-const ACHADOS_ITENS=["Anel de Prata Antiga","Amuleto de Âmbar","Pena de Grifo","Moeda do Rei Antigo","Lanterna Encantada","Mapa Rasgado do Tesouro","Bússola de Cristal","Medalhão da Lua","Adaga de Osso Polido","Cálice de Bronze Velho"];
-const BAU_LUGARES=["floresta","mina","lagoa","ponte","torre_velha","campo_norte"];
-function bauDoDia(dia){ if(dia<4) return null; const r=rnd("bau:"+dia); const k=BAU_LUGARES[Math.floor(r()*BAU_LUGARES.length)]; const T=TERR_BASE.find(t=>t.k===k); const P=posTerr(T); const ang=r()*Math.PI*2; const x=P.x+Math.cos(ang)*5, z=P.z+Math.sin(ang)*5;
-  let hora=10+Math.floor(r()*10); const min=Math.floor(r()*60); if(dia===4) hora=19; const achado=REAL_EPOCH+((dia-1)*24+hora)*HORA_REAL+min*60000; const lista=todos().filter(m=>!m.npc&&!m.discreto&&m.joinedAt<achado); if(!lista.length) return null; const quem=lista[Math.floor(r()*lista.length)];
-  const rr=r(); const rar=rr<0.05?{k:"lendario",n:"Lendário"}:rr<0.35?{k:"epico",n:"Épico"}:{k:"raro",n:"Raro"}; const item=ACHADOS_ITENS[Math.floor(r()*ACHADOS_ITENS.length)];
-  return {dia,k,lugar:T.n,x,z,achado,quem,item,rar,ideia:IDEIAS_JOGO[0]}; }
-function achadosDe(m){ const out=[]; const d0=mundo().dia; for(let d=Math.max(4,d0-13);d<=d0;d++){ const b=bauDoDia(d); if(b&&b.quem.id===m.id&&agoraMundo()>=b.achado) out.push(b); } return out; }
+// Pontos em terra firme, junto das referências que já existem no mapa.
+const ZONAS_ACHADOS={
+  vila:[0,6,1.5,"Praça da Fogueira"], prado:[0,-20,16,"Prado"],
+  pomar:[0,9,30,"Pomar"], rio:[0,42,-6,"Margem do Rio Claro"],
+  lagoa:[1,36,10,"Margem da Lagoa"], floresta:[0,-43,3,"Floresta Velha"],
+  ruina:[0,24,-35,"Ruína"], estrada:[0,0,-48,"Estrada do Norte"],
+  castelo:[0,30,17,"Pátio do Castelo"]
+};
+let sorteioCatalogo, catalogoAchados, cadastroAchados=[], revisaoAchados=0, bauCache=new Map();
+let inventarioAchados=new Map(), inventarioDia=3, expedicaoCache;
+async function carregarCatalogo(){
+  if(sorteioCatalogo) return;
+  const resposta=await fetch("itens.json");
+  if(!resposta.ok) return;
+  catalogoAchados=await resposta.json();
+  sorteioCatalogo=AchadosVila.criar(catalogoAchados,rnd,REAL_EPOCH);
+}
+function bauDoDia(dia){
+  if(!sorteioCatalogo||!cadastroAchados.length||dia<4) return null;
+  if(bauCache.has(dia)) return bauCache.get(dia);
+  const sorteio=sorteioCatalogo(dia,cadastroAchados);
+  if(!sorteio){ bauCache.set(dia,null); return null; }
+  const {item:dado,zona}=sorteio;
+  const [vi,dx,dz,lugar]=ZONAS_ACHADOS[zona], v=vila(vi);
+  const b={...sorteio,k:zona,lugar,x:v.cx+dx,z:v.cz+dz,vi,
+    dado,item:dado.nome,rar:dado.rar,ideia:IDEIAS_JOGO[0]};
+  bauCache.set(dia,b);
+  return b;
+}
+function achadosDe(m, agora=agoraMundo()){
+  if(m.npc||m.discreto||!sorteioCatalogo) return [];
+  const dia=Math.floor((agora-REAL_EPOCH)/(24*HORA_REAL))+1;
+  if(dia<=inventarioDia){ inventarioDia=3; inventarioAchados.clear(); }
+  while(inventarioDia<dia-1){
+    const b=bauDoDia(++inventarioDia);
+    if(!b) continue;
+    if(!inventarioAchados.has(b.quem.id)) inventarioAchados.set(b.quem.id,[]);
+    inventarioAchados.get(b.quem.id).push(b);
+  }
+  const anteriores=inventarioAchados.get(m.id)||[];
+  const hoje=bauDoDia(dia);
+  return hoje&&hoje.quem.id===m.id&&hoje.achado<=agora
+    ? anteriores.concat(hoje) : anteriores;
+}
+function trilhaDoBau(b, casa){
+  if(expedicaoCache?.bau===b&&expedicaoCache?.vila===casa.i) return expedicaoCache.rota;
+  const raio=.28;
+  const inicio=caminhos.ponto({r:raio},casa.cx+4,casa.cz);
+  const origem={...inicio,r:raio};
+  const destino=caminhos.ponto(origem,b.x,b.z+1.45);
+  let passos=destino?caminhos.rota(origem,destino.x,destino.z):[];
+  if(!passos.length&&destino&&casa.i!==b.vi){
+    const {pts}=rotaEntreVilas(casa,vila(b.vi));
+    let pos=origem;
+    for(const alvo of [...pts.slice(1,-1),destino]){
+      const trecho=caminhos.rota(pos,alvo.x,alvo.z);
+      if(!trecho.length){ passos=[]; break; }
+      passos.push(...trecho); pos={...trecho.at(-1),r:raio};
+    }
+  }
+  const pts=[origem,...passos];
+  const len=passos.reduce((s,p,i)=>s+Math.hypot(p.x-pts[i].x,p.z-pts[i].z),0);
+  const rota={pts,len};
+  expedicaoCache={bau:b,vila:casa.i,rota};
+  return rota;
+}
+function passeioDoBau(m,V,w){
+  if(m.npc||m.discreto) return null;
+  const b=bauDoDia(w.dia);
+  if(!b||b.quem.id!==m.id) return null;
+  const ts=REAL_EPOCH+minutoReal(w)*60000;
+  if(ts<b.saida||ts>=b.achado+5*60000) return null;
+  const rota=trilhaDoBau(b,V);
+  const f=ts<b.achado?THREE.MathUtils.clamp((ts-b.saida)/(b.achado-b.saida),0,1)
+    :THREE.MathUtils.clamp(1-(ts-b.achado-2*60000)/(3*60000),0,1);
+  const q=aoLongo(rota,f), andando=f<1&&rota.len>0;
+  const ang=f===1?Math.atan2(b.x-q.x,b.z-q.z):q.ang+(ts>b.achado?Math.PI:0);
+  return {...q,ang,y:caminhos.piso(q.x,q.z),chave:"achado",andando,
+    lugar:{x:b.x,z:b.z,nome:b.lugar,zona:b.zona},dentro:null,visita:null,vila:vila(b.vi),
+    modo:andando?"andar":"parado",social:false,emEvento:true,
+    acao:ts<b.achado?"explorando":"encontrou "+b.item};
+}
 const BAU_OBJ={dia:null,g:null,aberto:null}; let bauT=0;
 function bauEmCena(){ const w=mundo(); return bauDoDia(w.hora<6?w.dia-1:w.dia); }
 function modeloBau(aberto){
@@ -1749,6 +1832,60 @@ const MODELO_PROF={soldado:"Knight",cavaleiro:"Knight",construtor:"Knight",lenha
   comerciante:"Rogue",cabeleireiro:"Rogue",pescador:"Rogue",padeiro:"Rogue",cozinheiro:"Rogue",fazendeiro:"Rogue",arqueiro:"Rogue_Hooded",cacador:"Rogue_Hooded",explorador:"Rogue_Hooded",pastor:"Rogue_Hooded"};
 const ITEM_ARMA={espada:"it_sword",adaga:"it_dagger",arco:"it_crossbow",machado:"it_axe2",martelo:"it_axe",picareta:"it_axe",cajado:"it_staff",vara:"it_staff",rolo:"it_mug",alaude:null,enxada:null,saco:null};
 const ITEM_ESCUDO={comum:"it_shield_round",raro:"it_shield_square",epico:"it_shield_badge",lendario:"it_shield_spikes"};
+// A edição binária dos assets fica em az/. Quando não há uma versão
+// binária exata, usa-se a variante existente mais próxima do mesmo objeto.
+const VISUAIS_GLTF={
+  "arrow":"az/personagens_itens/quiver.glb",
+  "spellbook_closed":"az/personagens_itens/spellbook_open.glb",
+  "mug_empty":"az/personagens_itens/mug_full.glb",
+  "crossbow_1handed":"az/personagens_itens/crossbow_2handed.glb",
+  "shield_round":"az/personagens_itens/shield_round_color.glb",
+  "shield_round_barbarian":"az/personagens_itens/shield_round_color.glb",
+  "shield_square":"az/personagens_itens/shield_square_color.glb",
+  "shield_badge":"az/personagens_itens/shield_badge_color.glb",
+  "shield_spikes":"az/personagens_itens/shield_spikes_color.glb",
+  "bucket_empty":"az/hex/decoration_props/bucket_water.glb",
+  "crate_A_small":"az/hex/decoration_props/crate_B_small.glb",
+  "crate_long_A":"az/hex/decoration_props/crate_A_big.glb"
+};
+function visualAchado(dado){
+  const arquivo=dado.visual.arquivo;
+  return arquivo.endsWith(".glb")?arquivo:VISUAIS_GLTF[arquivo.split("/").pop().slice(0,-5)]
+    ||arquivo.replace(/^assets\//,"az/").replace(/\.gltf$/,".glb");
+}
+const modelosAchados=new Map(), formasAchados=new Map();
+function moldeAchado(dado){
+  const arquivo=visualAchado(dado);
+  if(!modelosAchados.has(arquivo)){
+    const loader=new THREE.GLTFLoader();
+    if(window.MeshoptDecoder) loader.setMeshoptDecoder(window.MeshoptDecoder);
+    modelosAchados.set(arquivo,new Promise((ok,erro)=>loader.load(arquivo,ok,undefined,erro)));
+  }
+  if(!formasAchados.has(dado.id)){
+    formasAchados.set(dado.id, modelosAchados.get(arquivo).then(({scene:origem})=>{
+      origem.updateMatrixWorld(true);
+      const forma=new THREE.Group(), cor=new THREE.Color(dado.visual.cor);
+      origem.traverse(o=>{
+        if(!o.isMesh||(dado.visual.no&&o.name!==dado.visual.no)) return;
+        const material=o.material.clone();
+        material.color.lerp(cor,.65);
+        const malha=new THREE.Mesh(o.geometry,material);
+        o.matrixWorld.decompose(malha.position,malha.quaternion,malha.scale);
+        forma.add(malha);
+      });
+      const caixa=new THREE.Box3().setFromObject(forma);
+      const centro=caixa.getCenter(new THREE.Vector3()), tam=caixa.getSize(new THREE.Vector3());
+      const dimensao=Math.max(tam.x,tam.y,tam.z);
+      if(!dimensao) throw new Error("Modelo vazio: "+arquivo);
+      forma.position.copy(centro.negate()); forma.position.y+=tam.y*.22;
+      const mao=new THREE.Group();
+      mao.add(forma); mao.scale.setScalar(1.15*dado.visual.escala/dimensao);
+      mao.userData={achado:dado.id,arquivo};
+      return mao;
+    }));
+  }
+  return formasAchados.get(dado.id);
+}
 const COR_RARIDADE={raro:0x6fb8ff,epico:0xc58cff,lendario:0xffd24a};
 const matCache=new Map(); const cinzaCache=new Map();
 // textura em tons de cinza (mantém costuras e sombras do KayKit) para a roupa receber a cor da capa de verdade
@@ -1791,7 +1928,7 @@ function boneco(m){ const p=PROF[m.profissao]||PROF.bardo; const r=rnd("look:"+m
   g.traverse(o=>{ if(o.isMesh){ o.userData.id=m.id; } });
   let magia=null; if(p.magia){ magia=new THREE.Group(); const mg=new THREE.MeshBasicMaterial({color:p.hat,transparent:true,opacity:0.9}); for(let k=0;k<7;k++){ const e=new THREE.Mesh(geo("Octahedron",[0.07,0]),mg); e.castShadow=false; e.userData.k=k; magia.add(e); } g.add(magia); magia.visible=false; }
   const vis=cone(0.22,0.4,mat(0xff4040),0,2.95,0,g,5); vis.rotation.x=Math.PI; vis.castShadow=false; vis.visible=false;
-  g.userData={provisorio,pernaE,pernaD,bracoE,bracoD,nome,magia,vis,cavalo:null,fase:r()*6,nivel:x.nivel,mixer,play,modelo,kv:KAYKIT.estado.versao,mao:{prin:gPrin,luta:gLuta,esc:gEsc,sec:gSec,ultimo:""}}; play("Idle"); mixer.update(r()*2); return g; }
+  g.userData={provisorio,pernaE,pernaD,bracoE,bracoD,nome,magia,vis,cavalo:null,fase:r()*6,nivel:x.nivel,mixer,play,modelo,kv:KAYKIT.estado.versao,mao:{prin:gPrin,luta:gLuta,esc:gEsc,sec:gSec,ultimo:"",slotD,slotE,achado:null,pedido:null}}; play("Idle"); mixer.update(r()*2); return g; }
 const bonecos=new Map();
 if(window.__V) Object.assign(window.__V,{bonecos,todos,estado,mundo,ocupado,vila,nVilas,
   avancaMinutos(minutos){ relogioBase+=minutos*60000; todosCacheT=-Infinity; }});
@@ -1848,8 +1985,34 @@ function atualizaEncontros(now, candidatos){
 const REALEZA=[];
 // v40: o que fica na mão segue a atividade
 function maoDe(e){ const desc=e.chave==="dorme"||e.chave==="abrigo"||e.chave==="almoco"||e.chave==="cafe"||/energia/.test(e.acao||"")||(e.dentro&&e.dentro.modo!=="trabalhar"); return desc?"vazia":e.chave==="luta"?"luta":"trabalho"; }
-function aplicaMao(u,e){ const M=u.mao; if(!M) return; const k=maoDe(e); if(M.ultimo===k) return; M.ultimo=k; const vis=(o,v)=>{ if(o) o.visible=v; };
-  vis(M.prin,k==="trabalho"||(k==="luta"&&!M.luta)); vis(M.luta,k==="luta"); vis(M.esc,k!=="vazia"); vis(M.sec,k!=="vazia"); }
+function aplicaMao(u,e){
+  const M=u.mao; if(!M) return;
+  const k=maoDe(e), exibe=k==="trabalho"&&!!M.achado;
+  const chave=k+":"+exibe;
+  if(M.ultimo===chave) return;
+  M.ultimo=chave;
+  const vis=(o,v)=>{ if(o) o.visible=v; };
+  const esquerda=exibe&&M.achado.parent===M.slotE;
+  vis(M.prin,(!exibe||esquerda)&&(k==="trabalho"||(k==="luta"&&!M.luta)));
+  vis(M.luta,k==="luta"); vis(M.esc,k!=="vazia"&&!esquerda); vis(M.sec,k!=="vazia"&&!esquerda);
+  vis(M.achado,exibe);
+}
+function atualizaAchadoNaMao(m,M,agora,relogio){
+  if(m.npc||m.discreto||M.relogio===relogio) return;
+  M.relogio=relogio;
+  const dado=achadosDe(m,agora).at(-1)?.dado;
+  if(M.pedido===dado) return;
+  M.pedido=dado;
+  if(M.achado){ M.achado.parent.remove(M.achado); M.achado=null; M.ultimo=""; }
+  const slot=dado?.visual.slot==="mao_esquerda"?M.slotE:M.slotD;
+  if(!dado||!slot) return;
+  moldeAchado(dado).then(molde=>{
+    if(M.pedido!==dado) return;
+    const item=molde.clone(true);
+    item.traverse(o=>{ if(o.isMesh) o.userData.id=m.id; });
+    item.visible=false; slot.add(item); M.achado=item; M.ultimo="";
+  }).catch(console.warn);
+}
 function garanteBoneco(m){ let b=bonecos.get(m.id); const x=xpDe(m); if(b&&(b.userData.nivel!==x.nivel||b.userData.kv!==KAYKIT.estado.versao)){ scene.remove(b); bonecos.delete(m.id); b=null; } if(!b){ b=boneco(m); bonecos.set(m.id,b); scene.add(b); } return b; }
 // qual animação KayKit para o estado do morador (determinístico: só depende do estado)
 function clipPara(e){ if(e.dentro){ return e.dentro.modo==="dormir"?"Lie_Idle":e.dentro.modo==="sentado"?"Sit_Chair_Idle":"Interact"; }
@@ -2124,8 +2287,10 @@ function anima(){
     const novo=new Set(arr.slice(0,MAX_VISIVEIS).map(o=>o.m.id)); if(selecionado) novo.add(selecionado); for(const id of lutaNoMapa.moradoresEmLuta())novo.add(id); if(MODO_SEGREDO) BATALHA.lutadores.forEach(id=>novo.add(id)); { const DDv=decisaoAtiva(agoraMundo()); if(DDv) DDv.ids.forEach(id=>novo.add(id)); const BTv=batalhaTerrAtiva(agoraMundo()); if(BTv) BTv.A.concat(BTv.D).forEach(id=>novo.add(id)); const DUv=dueloAtivo(agoraMundo()); if(DUv){ novo.add(DUv.A.id); novo.add(DUv.B.id); } } bonecos.forEach((b,id)=>{ if(!novo.has(id)){ scene.remove(b); bonecos.delete(id); } }); cabRot.forEach((s,id)=>{ if(!novo.has(id)){ scene.remove(s); cabRot.delete(id); } }); visiveis=novo; }
   const candidatos=!MODO_SEGREDO&&now>=proximoEncontro?[]:null;
   if(candidatos) proximoEncontro=now+500;
+  const agoraItens=agoraMundo(), bauAtual=bauDoDia(w.dia);
+  const relogioItens=revisaoAchados+":"+w.dia+":"+(bauAtual&&agoraItens>=bauAtual.achado?bauAtual.quem.id:"");
   posSel=null; let selDentro=null; let arvoreBalanca=null; let nomesMostrados=0;
-  lista.forEach((m,i)=>{ if(!visiveis.has(m.id)) return; rotuloCabana(m,i); const b=garanteBoneco(m); const e=estado(m,i,w); const u=b.userData; aplicaMao(u,e); const sel=m.id===selecionado;
+  lista.forEach((m,i)=>{ if(!visiveis.has(m.id)) return; rotuloCabana(m,i); const b=garanteBoneco(m); const e=estado(m,i,w); const u=b.userData; atualizaAchadoNaMao(m,u.mao,agoraItens,relogioItens); aplicaMao(u,e); const sel=m.id===selecionado;
     if(candidatos&&e.social) candidatos.push({id:m.id,b});
     const c0=casaDe(i); const perto=(orb.r<36 && (e.x-orb.target.x)**2+(e.z-orb.target.z)**2<340 && nomesMostrados<(MOBILE?8:14)) || sel; u.nome.visible=perto&&!e.dentro&&!m.discreto; if(u.nome.visible) nomesMostrados++; const rc=cabRot.get(m.id); if(rc) rc.visible=!m.discreto&&orb.r<24 && (c0.x-orb.target.x)**2+(c0.z-orb.target.z)**2<400;
     u.vis.visible=!!e.visita&&!e.dentro; if(u.vis.visible) u.vis.position.y=2.95+Math.sin(tsec*5)*0.1;
@@ -2278,6 +2443,19 @@ function atualizaCard(forca){
   const sl=$("selLacos"); sl.className="small lacos"; sl.innerHTML=""; const sA=document.createElement("div"); const amV=lc.amigos.filter(z=>!z.discreto); sA.textContent="❤ Afinidades: "+(amV.length?amV.map(z=>z.nome).join(", "):"ainda ninguém"); const sD=document.createElement("div"); { const rv=lc.desafetos.filter(z=>z.npc&&!z.discreto); sD.textContent=rv.length?"⚔️ Rivais de jogo: "+rv.map(z=>z.nome).join(", "):""; sD.hidden=!rv.length; } sl.appendChild(sA); sl.appendChild(sD); $("selXp").textContent=x.xp+" / "+x.prox+" XP"; $("selMeter").style.width=Math.round(x.pct*100)+"%";
   const Vx=vilaDe(i), ecoX=economiaDe(Vx), cX=casaDe(i); const moradia=(x.nivel<2&&!m.fundador)||!temCasa(Vx,cX.slot)?"tenda (a vila ainda está juntando madeira para a cabana)":x.nivel>=6?"casa de pedra":"cabana";
   $("selCasa").textContent=Vx.nome+(Vx.i===0?" (vila central)":"")+" · "+moradia+" · "+p.desc+(Vx.i>0?" · Vila: "+ecoX.n+" moradores, madeira "+ecoX.madeira+", "+comidaTxt(Vx,ecoX)+(ecoX.proxima?", construindo "+ecoX.proxima[2]+" ("+Math.round(ecoX.progresso*100)+"%)":", tudo construído"):"");
+  const achados=achadosDe(m);
+  const atributos={atq:"ATQ",def:"DEF",hp:"HP"};
+  for(const {dado,zona,lugar} of achados.slice().reverse()){
+    const linha=document.createElement("span");
+    linha.dataset.achado=dado.id;
+    linha.dataset.zona=zona;
+    linha.title=dado.descricao+" · "+lugar;
+    const rar=document.createElement("i"), nome=document.createElement("span"), bonus=document.createElement("b");
+    rar.className="r-"+dado.rar.k; rar.textContent=dado.rar.n;
+    nome.textContent=dado.nome;
+    bonus.className="bonus"; bonus.textContent=Object.entries(dado.bonus).map(([k,v])=>"+"+v+" "+atributos[k]).join(", ");
+    linha.append(rar,nome,bonus); eqEl.appendChild(linha);
+  }
   $("selDesde").textContent=m.npc?"Mora na Vila Aurora desde sempre":"Na vila desde o dia "+Math.max(1,Math.floor((m.joinedAt-REAL_EPOCH)/HORA_REAL/24)+1);
   { const sm=$("selMissoes"); if(sm){ const ms=m.missoes||[], ts=m.titulos||[], ps=m.presentes||[]; let h=m.faccao?(m.faccao==="CASTELO"?"<b>🏰 Facção do Castelo</b><br>":m.faccao==="FLORESTA"?"<b>🌲 Facção da Floresta</b><br>":"<b>⚑ Facção "+m.faccao.charAt(0)+m.faccao.slice(1).toLowerCase()+"</b><br>"):""; if(ms.length) h+="<b>🎯 Missões</b><br>"+ms.slice(-6).reverse().map(q=>"• "+(q.n||q.k)+(q.xp?" <b>+"+q.xp+" XP</b>":"")+(q.respeito?" <b>+"+q.respeito+" Respeito</b>":"")+(q.vila?" · "+q.vila:"")).join("<br>"); if(ts.length) h+=(h?"<br>":"")+"<b>🏅 Títulos:</b> "+ts.join(", "); { const pz=pescaDoDia(m); if(pz) h+=(h?"<br>":"")+"<b>🎣 Pesca de hoje:</b> "+pz; } if(m.nome==="@cf.ayshinha_"&&agoraMundo()>=PET_DRAGAO_TS) h+=(h?"<br>":"")+"<b>🐉 Estimação:</b> filhote de dragão (Mestre Olavo)"; { const ach=achadosDe(m); if(ach.length) h+=(h?"<br>":"")+"<b>💎 Achados:</b> "+ach.map(b=>b.item+" ("+b.rar.n+")").join(", "); } if(ps.length) h+=(h?"<br>":"")+"<b>🎁 Presentes:</b> "+ps.slice(-5).map(q=>(q.item||q.n)+(q.raridade&&q.raridade!=="comum"?" ("+q.raridade+")":"")).join(", "); if(!m.npc){ const bt=batalhasDe(m); const nd=bt.lista.length-bt.vit; if(bt.lista.length) h+=(h?"<br>":"")+"<b>⚔️ Batalhas:</b> "+bt.vit+(bt.vit===1?" vitória":" vitórias")+", "+nd+(nd===1?" derrota":" derrotas")+(bt.der?" (perdeu "+bt.der+(bt.der===1?" nível)":" níveis)"):""); } if(!m.npc&&!h) h="🎯 Missões: comente ATACAR ou FUGIR nas decisões do Instagram para ganhar XP e títulos."; sm.innerHTML=h; } }
   { const cv=$("selConvite"); cv.innerHTML=""; const conv=m.convidou||[]; const PRm=premiosDe(m); if(!m.npc){ const pr=document.createElement("div"); pr.className="small premio"; pr.textContent=PRm.prox?"🎁 Próximo prêmio: "+PRm.prox[1].replace("(a)",generoTxt(m,"","a"))+" · "+(PRm.faltam===1?"falta 1 amigo":"faltam "+PRm.faltam+" amigos")+" seguindo @vilaauroraoficial":"🏆 Ganhou todos os prêmios por convidar"; cv.appendChild(pr); } if(conv.length){ const b=document.createElement("button"); b.type="button"; b.className="ghost"; b.textContent="🤝 Trouxe "+conv.length+(conv.length>1?" moradores":" morador")+" (+"+(5*conv.length)+" respeito)"; b.addEventListener("click",()=>{ const ul=$("selConviteLista"); ul.hidden=!ul.hidden; }); cv.appendChild(b); const ul=document.createElement("div"); ul.className="results"; ul.id="selConviteLista"; ul.hidden=true; conv.forEach(nm=>{ const mm=lista.find(z=>String(z.nome).replace(/^@/,"").toLowerCase()===String(nm).replace(/^@/,"").toLowerCase()); if(mm) ul.appendChild(botaoMorador(mm)); else { const sp=document.createElement("span"); sp.className="small"; sp.textContent=nm; ul.appendChild(sp); } }); cv.appendChild(ul); }
@@ -2333,7 +2511,7 @@ window.vilaCam={ fps(){ return {fps:Math.round(QA_FPS),pixelRatio:QA_PR==null?re
         if(it.rar&&it.rar.k==="lendario"&&(emis<0.5||!ef.faiscas)) d.push(rot+": lendário sem brilho forte"); if(it.rar&&it.rar.k==="epico"&&emis<0.2) d.push(rot+": épico sem brilho");
         return {texto:it.nome,tipo:it.tipo,raridade:it.rar&&it.rar.n,cores:[...cs].slice(0,5).map(c=>"#"+c.toString(16).padStart(6,"0")),brilho:+emis.toFixed(2),faiscas:!!ef.faiscas}; };
       const prin=confere(eq.principal,"mão"), esc=confere(eq.escudo,"escudo"), sec=confere(eq.secundario,"secundária");
-      const mao=b&&b.userData.mao?maoDe(e):"?"; if(b&&eq.principal&&!(b.userData.mao&&b.userData.mao.prin&&b.userData.mao.prin.parent)) d.push("item da ficha NÃO está preso na mão do personagem"); if(b&&eq.escudo&&!(b.userData.mao&&b.userData.mao.esc&&b.userData.mao.esc.parent)) d.push("escudo da ficha NÃO está no braço"); if(b&&b.userData.mao){ const M=b.userData.mao; if(mao==="vazia"&&((M.prin&&M.prin.visible)||(M.luta&&M.luta.visible))) d.push("descansando com item na mão"); if(mao==="trabalho"&&M.prin&&!M.prin.visible) d.push("trabalhando sem a ferramenta"); }
+      const mao=b&&b.userData.mao?maoDe(e):"?"; if(b&&eq.principal&&!(b.userData.mao&&b.userData.mao.prin&&b.userData.mao.prin.parent)) d.push("item da ficha NÃO está preso na mão do personagem"); if(b&&eq.escudo&&!(b.userData.mao&&b.userData.mao.esc&&b.userData.mao.esc.parent)) d.push("escudo da ficha NÃO está no braço"); if(b&&b.userData.mao){ const M=b.userData.mao; if(mao==="vazia"&&((M.prin&&M.prin.visible)||(M.luta&&M.luta.visible))) d.push("descansando com item na mão"); if(mao==="trabalho"&&M.prin&&!M.prin.visible&&!M.achado?.visible) d.push("trabalhando sem a ferramenta"); }
       out.push({nome:m.nome,profissao:m.profissao,agora:e.acao,mao,principal:prin,escudo:esc,secundaria:sec,capa:eq.capa&&eq.capa.n,divergencias:d}); }); return {total:out.length,divergencias:out.reduce((a,o)=>a+o.divergencias.length,0),itens:out}; }, clicar(fx,fy){ const r=canvas.getBoundingClientRect(); clique({clientX:r.left+fx*r.width,clientY:r.top+fy*r.height}); return {trava:TRAVA?(TRAVA.obj?"objeto":"ponto"):null,seguindo,vila:VILA_ATUAL,cartao:$("lugarBox").hidden?null:$("lugarTitulo").textContent}; }, irVila(i){ irParaVila(i); return vila(i).nome; }, invasoes(d){ const dia=d||mundo().dia; return invasoesDoDia(dia).map(iv=>({inicio:hhmm(iv.ts),fim:hhmm(iv.fim),ts:iv.ts,minutos:iv.durMin,tipo:iv.tipo,monstro:INV_TIPOS[iv.tipo].n,vila:iv.vila,resultado:iv.venceu?"vitória":"derrota",drop:iv.drop,defensores:iv.nomes,nDefensores:iv.n})); }, invasaoAgora(){ const iv=invasaoEm(agoraMundo()); return iv?{tipo:iv.tipo,vila:iv.vila,inicio:hhmm(iv.ts),fim:hhmm(iv.fim),vida:vidaInvasao(iv)}:null; }, rotina(h){ const w0=mundo(); const w={t:w0.t,hora:h==null?w0.hora:h,dia:w0.dia,frac:0.5}; return todos().map((m,i)=>{ const e=estado(m,i,w); return {nome:m.nome,profissao:m.profissao,chave:e.chave,acao:e.acao,energia:energiaDe(m,minutoReal(w)).energia}; }); }, peregrinacao(id){ const l=todos(); const i=l.findIndex(x=>x.id===id||String(x.nome||"").replace(/^@/,"").toLowerCase()===String(id).replace(/^@/,"").toLowerCase()); return i>=0?peregrinacaoDe(l[i],i):null; }, fichaBicho(tipo){ const b=BICHOS.find(x=>x.userData.tipo===tipo&&x.visible)||BICHOS.find(x=>x.userData.tipo===tipo); if(b){ fichaBicho(b); orb.alvo.set(b.position.x,0.5,b.position.z); orb.target.copy(orb.alvo); orb.r=Math.min(orb.r,14); } return !!b; }, stats(id){ if(id==null) return {versao:"v43",mobile:MOBILE,leve:LEVE,limiteFps:LIMITE_FPS,fps:PERF.fps,pixelRatio:renderer.getPixelRatio(),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,chuva:NUM_CHUVA,neve:NUM_NEVE,nevoa:{near:scene.fog.near,far:scene.fog.far},relogio:relogioFonte,dados:dadosVersao}; const k=String(id).replace(/^@/,"").toLowerCase(); const m=todos().find(x=>String(x.nome||"").replace(/^@/,"").toLowerCase()===k||x.id===id); return m?Object.assign({nome:m.nome,profissao:m.profissao},statsDe(m)):null; }, testeItens(n){ const l=todos().filter(m=>!m.npc).slice(-(n||30)); return l.map(m=>{ const eq=equipamentoDe(m); const cores=it=>{ if(!it) return null; const cs=new Set(); it.g.traverse(o=>{ if(o.isMesh&&o.material&&o.material.color) cs.add('#'+o.material.color.getHexString()); }); return [...cs].slice(0,6); }; return {nome:m.nome,prof:m.profissao,nivel:xpDe(m).nivel,principal:eq.principal&&eq.principal.nome,coresPrincipal:cores(eq.principal),escudo:eq.escudo&&eq.escudo.nome,coresEscudo:cores(eq.escudo),capa:eq.capa&&eq.capa.n}; }); }, testeColisoes(){ const det={}; const l=todos(); let pessoas=0, amostras=0; const w0=mundo(); for(let h=0;h<24;h++){ for(let q=0;q<4;q++){ const w={t:w0.t,hora:h,dia:w0.dia,frac:q/4}; l.forEach((m,i)=>{ const e=estado(m,i,w); if(e.dentro||e.x==null||(e.y||0)>0.5) return; amostras++; const oc=ocupado(e.vila,e.x,e.z); if(oc){ pessoas++; const k=m.profissao+'/'+e.chave+'/'+e.modo+'/'+(oc.w<2?'cabana':'predio'); det[k]=(det[k]||0)+1; } }); } }
     let bichos=0, amostrasB=0; const w1=mundo(); for(let k=0;k<12;k++){ animaBichos(k*37.3,w1); BICHOS.forEach(b=>{ if(!b.visible||b.userData.tipo==='morcego'||b.userData.tipo==='dragao'||b.userData.tipo==='fantasma') return; amostrasB++; const oc=ocupado(b.userData.V,b.position.x,b.position.z); if(oc){ bichos++; const k='bicho:'+b.userData.tipo+'/'+(oc.w<2?'cabana':'predio'); det[k]=(det[k]||0)+1; } }); } return {pessoasEmCima:pessoas,amostrasPessoas:amostras,bichosEmCima:bichos,amostrasBichos:amostrasB,detalhe:det}; }, set:aplicaCam, seguir(id){ const k=String(id).replace(/^@/,"").replace(/^ig-/,"").toLowerCase(); const m=todos().find(x=>String(x.id).replace(/^ig-/,"").toLowerCase()===k||String(x.nome||"").replace(/^@/,"").toLowerCase()===k); if(m) selecionar(m.id,true); return !!m; }, lista(){ return todos().map(x=>({id:x.id,nome:x.nome,npc:!!x.npc})); }, solta(){ camFixa=false; }, get orb(){ return orb; } };
 // abertura da câmera (Reforma A, etapa 1): mostra a Vila Aurora central (castelo) e desce até a vila do morador mais novo
@@ -2358,7 +2536,10 @@ function placaNome(chave){ const o=nomeOficial(chave); return o?"nome dado por "
 function renderVozes(){ const box=$("vozesBox"), ol=$("vozesLista"); if(!box||!ol) return; if(!RANKING.length){ box.hidden=true; return; } box.hidden=false; ol.innerHTML=""; RANKING.slice(0,10).forEach(r=>{ const li=document.createElement("li"); const m=todos().find(z=>semAcento(z.nome)===semAcento(r.nome)); li.textContent=r.nome+" · "+(r.comentarios||0)+(r.comentarios===1?" comentário":" comentários"); if(m&&!m.discreto){ li.style.cursor="pointer"; li.addEventListener("click",()=>selecionar(m.id,true)); } ol.appendChild(li); }); }
 function renderPlacar(){ const el=$("placarFaccoes"); if(!el) return; if(!FACCOES||!FACCOES.placar){ el.hidden=true; return; } const P=FACCOES.placar; const c=+P.CASTELO||0, f=+P.FLORESTA||0; el.hidden=false; el.textContent="🏰 "+c+" × "+f+" 🌲"; el.title="Placar das facções: Castelo × Floresta"; }
 async function carregaMoradores(){ try{ const inicio=performance.now(); const antecipada=primeiraLista; primeiraLista=null; const pronta=antecipada && await antecipada; const r=pronta?.ok?pronta:MODO_TESTE?await fetch("moradores-teste.json",{cache:"no-store"}):await buscaDado("moradores.json"); if(!r.ok) throw 0; const j=await r.json(); if(!Array.isArray(j.moradores)) throw 0; sincronizaRelogio(r,inicio); dadosVersao=j.atualizadoEm||null;
-    MORADORES=j.moradores.filter(m=>!m.npc).map(m=>({id:m.id, nome:m.nome, nomeCompleto:m.nomeCompleto||"", sexo:m.sexo||"?", profissao:m.profissao, joinedAt:m.joinedAt||D(m.dia||1,m.hora), exemplo:!!m.exemplo, convidou:Array.isArray(m.convidou)?m.convidou.slice():[], convidadoPor:m.convidadoPor||"", fundadorVila:!!(m.fundador||m.fundadorVila), vilaFundada:m.vilaFundada||"", discreto:!!m.discreto, premios:Array.isArray(m.premios)?m.premios.map(x=>x&&x.k).filter(Boolean):[], missoes:Array.isArray(m.missoes)?m.missoes.slice():[], titulos:Array.isArray(m.titulos)?m.titulos.slice():[], presentes:Array.isArray(m.presentes)?m.presentes.slice():[], faccao:String(m.faccao||"").toUpperCase(), semRivalidade:!!m.semRivalidade, lado:String(m.lado||"").toLowerCase()==="vilao"?"vilao":"", papelVilao:String(m.papelVilao||""), vilaoEm:String(m.viraVilaoEm||"")})); MORADORES.forEach(aplicaIdeia); }catch(e){ return; } todosCache=null; forjaAntes=null; cabCache.clear(); ecoCache.clear(); xpCache.clear(); equipCache.clear(); carregaDecisoes(); carregaExtras();
+    MORADORES=j.moradores.filter(m=>!m.npc).map(m=>({id:m.id, nome:m.nome, nomeCompleto:m.nomeCompleto||"", sexo:m.sexo||"?", profissao:m.profissao, joinedAt:m.joinedAt||D(m.dia||1,m.hora), exemplo:!!m.exemplo, convidou:Array.isArray(m.convidou)?m.convidou.slice():[], convidadoPor:m.convidadoPor||"", fundadorVila:!!(m.fundador||m.fundadorVila), vilaFundada:m.vilaFundada||"", discreto:!!m.discreto, premios:Array.isArray(m.premios)?m.premios.map(x=>x&&x.k).filter(Boolean):[], missoes:Array.isArray(m.missoes)?m.missoes.slice():[], titulos:Array.isArray(m.titulos)?m.titulos.slice():[], presentes:Array.isArray(m.presentes)?m.presentes.slice():[], faccao:String(m.faccao||"").toUpperCase(), semRivalidade:!!m.semRivalidade, lado:String(m.lado||"").toLowerCase()==="vilao"?"vilao":"", papelVilao:String(m.papelVilao||""), vilaoEm:String(m.viraVilaoEm||"")})); MORADORES.forEach(aplicaIdeia);
+    cadastroAchados=MORADORES.slice().sort((a,b)=>a.joinedAt-b.joinedAt || (a.id<b.id?-1:a.id>b.id?1:0));
+    revisaoAchados++; bauCache.clear(); inventarioAchados.clear(); inventarioDia=3;
+  }catch(e){ return; } todosCache=null; forjaAntes=null; cabCache.clear(); ecoCache.clear(); xpCache.clear(); equipCache.clear(); carregaDecisoes(); carregaExtras();
   reconstroiCasas(); renderLista(); renderCronica(); const sel=todos().filter(m=>!m.npc&&!m.discreto); if(sel.length&&!selecionado){ selecionado=sel[sel.length-1].id; const li=todos(); const ii=li.findIndex(m=>m.id===selecionado); if(ii>=0){ const c=casaDe(ii); VILA_ATUAL=c.vila.i; iniciaIntroCam(c.vila); } atualizaCard(true); } }
 const VILA_URL=decodeURIComponent((location.search.match(/[?&]vila=([^&]+)/)||[])[1]||"").toLowerCase();
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) carregaMoradores(); });
@@ -2367,7 +2548,7 @@ function iniciar(){
   let desenhando=false;
   function primeiroDesenho(){ if(!desenhando){desenhando=true;anima();} }
   const esperaCadastro=setTimeout(primeiroDesenho,180);
- if(VILA_URL) setTimeout(()=>{ if(performance.now()<selecaoManualAte)return; for(let i=0;i<nVilas();i++) if(vila(i).nome.toLowerCase()===VILA_URL||vila(i).nome.toLowerCase().replace(/\s+/g,"-")===VILA_URL) irParaVila(i); },2500); try{ const semModo=!(MODO_CINEMA||MODO_ABERTURA||MODO_SEGREDO||PARAM_CAM); /* 28/11: a busca fica fora do mapa também no celular (tela-maior.css) */  }catch(e){} if(MODO_CINEMA){ document.body.classList.add("cinema","abertura"); $("meuBox").hidden=true; setTimeout(redimensiona,100); } if(MODO_ABERTURA) setTimeout(iniciaAbertura,800); if(MODO_SEGREDO){ document.body.classList.add("cinema","abertura","segredo"); seguindo=false; setTimeout(redimensiona,100); } carregaMoradores().finally(()=>{clearTimeout(esperaCadastro);primeiroDesenho();}).then(()=>{ const h=decodeURIComponent(location.hash||"").replace(/^#/,"").replace(/^@/,"").toLowerCase(); if(h){ const m=todos().find(x=>x.nome.toLowerCase().replace(/^@/,"")===h); if(m){ selecionar(m.id,true); } } }).then(()=>{ if(MODO_SEGREDO){ selecionado=null; seguindo=false; $("meuBox").hidden=true; } setTimeout(aplicaCamURL,250); }); setInterval(()=>{if(!document.hidden){renderCronica(); renderLista(); atualizaCard();}},5000); setInterval(()=>{ const h=mundo().hora; if(h>=21&&h<23) carregaDecisoes(); },120000); setInterval(carregaMoradores,10*60000); }
+ if(VILA_URL) setTimeout(()=>{ if(performance.now()<selecaoManualAte)return; for(let i=0;i<nVilas();i++) if(vila(i).nome.toLowerCase()===VILA_URL||vila(i).nome.toLowerCase().replace(/\s+/g,"-")===VILA_URL) irParaVila(i); },2500); try{ const semModo=!(MODO_CINEMA||MODO_ABERTURA||MODO_SEGREDO||PARAM_CAM); /* 28/11: a busca fica fora do mapa também no celular (tela-maior.css) */  }catch(e){} if(MODO_CINEMA){ document.body.classList.add("cinema","abertura"); $("meuBox").hidden=true; setTimeout(redimensiona,100); } if(MODO_ABERTURA) setTimeout(iniciaAbertura,800); if(MODO_SEGREDO){ document.body.classList.add("cinema","abertura","segredo"); seguindo=false; setTimeout(redimensiona,100); } Promise.all([carregarCatalogo().catch(console.warn),carregaMoradores()]).finally(()=>{clearTimeout(esperaCadastro);primeiroDesenho();}).then(()=>{ renderCronica(); atualizaCard(true); const h=decodeURIComponent(location.hash||"").replace(/^#/,"").replace(/^@/,"").toLowerCase(); if(h){ const m=todos().find(x=>x.nome.toLowerCase().replace(/^@/,"")===h); if(m){ selecionar(m.id,true); } } }).then(()=>{ if(MODO_SEGREDO){ selecionado=null; seguindo=false; $("meuBox").hidden=true; } setTimeout(aplicaCamURL,250); }); setInterval(()=>{if(!document.hidden){renderCronica(); renderLista(); atualizaCard();}},5000); setInterval(()=>{ const h=mundo().hora; if(h>=21&&h<23) carregaDecisoes(); },120000); setInterval(carregaMoradores,10*60000); }
 $("resumoVila").addEventListener("click",()=>{
   const aberto=document.querySelector("header.top").classList.toggle("expandido");
   $("resumoVila").setAttribute("aria-expanded", String(aberto));
@@ -2378,13 +2559,14 @@ let comunidade=null;
 if(!(MODO_CINEMA||MODO_ABERTURA||MODO_SEGREDO||PARAM_CAM)){
   comunidade=window.criarComunidade({ideia:IDEIAS_JOGO[0], ideias:IDEIAS_JOGO, ler:buscaDado, verBau(){
     const b=bauEmCena();
-    if(!b) return "O comentário criou um baú diário com um item raro.";
+    if(!b) return "O comentário criou um baú diário com um item do catálogo.";
     seguindo=false; travaEm({x:b.x,z:b.z},10,0.85); orb.r=10; orb.rAlvo=null; orb.target.copy(orb.alvo);
-    return b.lugar+" · "+(agoraMundo()>=b.achado?"O baú guardava "+b.item+".":"O baú de hoje guarda um item raro.");
+    return b.lugar+" · "+(agoraMundo()>=b.achado?"O baú guardava "+b.item+".":"O baú de hoje guarda um item do catálogo.");
   }});
   registrarTrilha=window.criarTrilha({primeiroPasso:comunidade.mostrar, abrirBusca(){ $("busca").value=""; abreBusca(true); $("buscaBox").scrollIntoView({block:"center"}); },somLigado:()=>musicaLigada});
 }
 if(window.__V)Object.assign(__V,{casaDe,fundadorDaVila,agoraMundo,orb,caminhos,passeio,BICHOS,ovelhas,vila,animaBichos,mundo,SOMBRIA,lutaNoMapa,roteiroSombrio,INVG,animaInvasao,invasaoEm,
+  bauDoDia,achadosDe,trilhaDoBau,visualAchado,moldeAchado,selecionar,catalogo:()=>catalogoAchados,
   rotasMoradores:rotinaMoradores.diagnostico, passoMoradores(t){tempoMoradores=t;rotinaMoradores.atualizar(todos(),t);}});
 window.vilaDiretor=criarDiretor({scene,camera,renderer,paisagem,canvas,sol,hemi,amb,lua,
     modeloBau:()=>modeloBau(false),

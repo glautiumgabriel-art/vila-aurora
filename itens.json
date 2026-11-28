@@ -1,0 +1,3436 @@
+[
+  {
+    "id": "espada-da-ronda-do-poco",
+    "nome": "Espada da Ronda do Poço",
+    "tipo": "arma",
+    "familia": "espada",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "vila",
+    "descricao": "Empunhadura de couro gasta pelos vigias.",
+    "visual": {
+      "arquivo": "az/personagens_itens/sword_1handed.glb",
+      "cor": "#B78658",
+      "escala": 0.93,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "espada-do-portao-baixo",
+    "nome": "Espada do Portão Baixo",
+    "tipo": "arma",
+    "familia": "espada",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "estrada",
+    "descricao": "Lâmina curta para a ronda das carroças.",
+    "visual": {
+      "arquivo": "az/personagens_itens/sword_1handed.glb",
+      "cor": "#AD9270",
+      "escala": 1,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "espada-do-aprendiz-do-fole",
+    "nome": "Espada do Aprendiz do Fole",
+    "tipo": "arma",
+    "familia": "espada",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "vila",
+    "descricao": "A marca do aprendiz ficou perto da guarda.",
+    "visual": {
+      "arquivo": "az/personagens_itens/sword_1handed.glb",
+      "cor": "#91A3BD",
+      "escala": 0.94,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "espada-da-cerca-de-aveia",
+    "nome": "Espada da Cerca de Aveia",
+    "tipo": "arma",
+    "familia": "espada",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "prado",
+    "descricao": "O pomo tem a forma de um grão.",
+    "visual": {
+      "arquivo": "az/personagens_itens/sword_1handed.glb",
+      "cor": "#B0A995",
+      "escala": 1.01,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "espada-da-ponte-das-andorinhas",
+    "nome": "Espada da Ponte das Andorinhas",
+    "tipo": "arma",
+    "familia": "espada",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "rio",
+    "descricao": "A guarda curva lembra duas asas.",
+    "visual": {
+      "arquivo": "az/personagens_itens/sword_1handed.glb",
+      "cor": "#819CA1",
+      "escala": 0.95,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "espada-do-batente-de-freixo",
+    "nome": "Espada do Batente de Freixo",
+    "tipo": "arma",
+    "familia": "espada",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "floresta",
+    "descricao": "O punho de freixo foi lixado à mão.",
+    "visual": {
+      "arquivo": "az/personagens_itens/sword_1handed.glb",
+      "cor": "#D09E83",
+      "escala": 1.02,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "espada-da-patrulha-da-geada",
+    "nome": "Espada da Patrulha da Geada",
+    "tipo": "arma",
+    "familia": "espada",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "castelo",
+    "descricao": "O aço claro reflete a luz fria da manhã.",
+    "visual": {
+      "arquivo": "az/personagens_itens/sword_2handed_color.glb",
+      "cor": "#A27778",
+      "escala": 0.93,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "espada-da-vigilia-de-ambar",
+    "nome": "Espada da Vigília de Âmbar",
+    "tipo": "arma",
+    "familia": "espada",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"atq": 11},
+    "onde": "ruina",
+    "descricao": "Pequenos losangos de âmbar adornam a guarda.",
+    "visual": {
+      "arquivo": "az/personagens_itens/sword_2handed_color.glb",
+      "cor": "#A486B1",
+      "escala": 1,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "machado-da-lenha-miuda",
+    "nome": "Machado da Lenha Miúda",
+    "tipo": "arma",
+    "familia": "machado",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "floresta",
+    "descricao": "A lâmina larga parte gravetos úmidos.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#B58067",
+      "escala": 0.93,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "machado-do-cepo-de-amora",
+    "nome": "Machado do Cepo de Amora",
+    "tipo": "arma",
+    "familia": "machado",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "pomar",
+    "descricao": "O cabo guarda manchas roxas de fruta.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#8A9D88",
+      "escala": 1,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "machado-da-cabana-torta",
+    "nome": "Machado da Cabana Torta",
+    "tipo": "arma",
+    "familia": "machado",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "floresta",
+    "descricao": "A lâmina tem a marca de um telhado torto.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#6D8785",
+      "escala": 0.94,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "machado-do-piquete-de-junho",
+    "nome": "Machado do Piquete de Junho",
+    "tipo": "arma",
+    "familia": "machado",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "prado",
+    "descricao": "Uma cunha de bronze firma o cabo.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#92A079",
+      "escala": 1.01,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "machado-das-rodas-atoladas",
+    "nome": "Machado das Rodas Atoladas",
+    "tipo": "arma",
+    "familia": "machado",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "estrada",
+    "descricao": "O cabo rugoso dá firmeza sob chuva.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#C0B67E",
+      "escala": 0.95,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "machado-do-carvalho-oco",
+    "nome": "Machado do Carvalho Oco",
+    "tipo": "arma",
+    "familia": "machado",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "floresta",
+    "descricao": "O cabo longo tem o veio bem marcado.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_2handed.glb",
+      "cor": "#BA9A5E",
+      "escala": 0.93,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "machado-da-guarda-do-moinho",
+    "nome": "Machado da Guarda do Moinho",
+    "tipo": "arma",
+    "familia": "machado",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "rio",
+    "descricao": "Uma roda dentada foi gravada no ferro.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_2handed.glb",
+      "cor": "#D9AA64",
+      "escala": 1,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "machado-do-salao-de-pinhas",
+    "nome": "Machado do Salão de Pinhas",
+    "tipo": "arma",
+    "familia": "machado",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"atq": 11},
+    "onde": "castelo",
+    "descricao": "Uma lâmina larga enfeita o cabo com um nó de cobre.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_2handed.glb",
+      "cor": "#7C8A9F",
+      "escala": 0.94,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "lanca-do-bando-de-gansos",
+    "nome": "Lança do Bando de Gansos",
+    "tipo": "arma",
+    "familia": "lanca",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "lagoa",
+    "descricao": "A haste leve foi entalhada à beira d'água.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/arrow.gltf",
+      "cor": "#B8AAAA",
+      "escala": 2.19,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "lanca-da-trilha-de-juncos",
+    "nome": "Lança da Trilha de Juncos",
+    "tipo": "arma",
+    "familia": "lanca",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "rio",
+    "descricao": "Uma fibra de junco amarra a ponteira.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/arrow.gltf",
+      "cor": "#A496B6",
+      "escala": 2.35,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "lanca-do-vigia-de-palha",
+    "nome": "Lança do Vigia de Palha",
+    "tipo": "arma",
+    "familia": "lanca",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "prado",
+    "descricao": "A haste traz uma tira de palha trançada.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/arrow.gltf",
+      "cor": "#B78658",
+      "escala": 2.21,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "lanca-do-arroio-frio",
+    "nome": "Lança do Arroio Frio",
+    "tipo": "arma",
+    "familia": "lanca",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "rio",
+    "descricao": "O ferro polido reluz como água corrente.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/arrow.gltf",
+      "cor": "#AD9270",
+      "escala": 2.37,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "lanca-do-portico-de-hera",
+    "nome": "Lança do Pórtico de Hera",
+    "tipo": "arma",
+    "familia": "lanca",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "ruina",
+    "descricao": "A ponteira estreita é presa por rebites verdes.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/arrow.gltf",
+      "cor": "#91A3BD",
+      "escala": 2.23,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "lanca-da-fileira-de-brumas",
+    "nome": "Lança da Fileira de Brumas",
+    "tipo": "arma",
+    "familia": "lanca",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "lagoa",
+    "descricao": "O eixo escuro tem anéis de estanho.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/arrow.gltf",
+      "cor": "#B0A995",
+      "escala": 2.4,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "lanca-do-cervo-da-muralha",
+    "nome": "Lança do Cervo da Muralha",
+    "tipo": "arma",
+    "familia": "lanca",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"atq": 11},
+    "onde": "castelo",
+    "descricao": "A ponta traz a marca de um cervo saltando.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/arrow.gltf",
+      "cor": "#A881AA",
+      "escala": 2.26,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "besta-do-pardal-matreiro",
+    "nome": "Besta do Pardal Matreiro",
+    "tipo": "arma",
+    "familia": "arco",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "pomar",
+    "descricao": "Uma marca de pardal enfeita a coronha.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/crossbow_1handed.gltf",
+      "cor": "#D09E83",
+      "escala": 0.87,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "besta-da-clareira-de-alfazema",
+    "nome": "Besta da Clareira de Alfazema",
+    "tipo": "arma",
+    "familia": "arco",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "prado",
+    "descricao": "A correia tem cheiro de alfazema seca.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/crossbow_1handed.gltf",
+      "cor": "#A27778",
+      "escala": 0.94,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "besta-da-picada-curta",
+    "nome": "Besta da Picada Curta",
+    "tipo": "arma",
+    "familia": "arco",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "floresta",
+    "descricao": "Os braços curtos passam bem entre galhos.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/crossbow_1handed.gltf",
+      "cor": "#B58067",
+      "escala": 0.88,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "besta-da-moita-de-samambaia",
+    "nome": "Besta da Moita de Samambaia",
+    "tipo": "arma",
+    "familia": "arco",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "floresta",
+    "descricao": "A madeira conserva um tom de folha seca.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/crossbow_1handed.gltf",
+      "cor": "#8A9D88",
+      "escala": 0.95,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "besta-do-vigia-da-balsa",
+    "nome": "Besta do Vigia da Balsa",
+    "tipo": "arma",
+    "familia": "arco",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "rio",
+    "descricao": "A coronha tem ranhuras para mãos molhadas.",
+    "visual": {
+      "arquivo": "az/personagens_itens/crossbow_2handed.glb",
+      "cor": "#6D8785",
+      "escala": 0.87,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "besta-das-janelas-seteiras",
+    "nome": "Besta das Janelas Seteiras",
+    "tipo": "arma",
+    "familia": "arco",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "castelo",
+    "descricao": "Foi moldada para caber nas frestas da torre.",
+    "visual": {
+      "arquivo": "az/personagens_itens/crossbow_2handed.glb",
+      "cor": "#92A079",
+      "escala": 0.94,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "besta-do-passo-da-raposa",
+    "nome": "Besta do Passo da Raposa",
+    "tipo": "arma",
+    "familia": "arco",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "estrada",
+    "descricao": "A trava corre sobre um encaixe de bronze.",
+    "visual": {
+      "arquivo": "az/personagens_itens/crossbow_2handed.glb",
+      "cor": "#C0B67E",
+      "escala": 0.88,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "besta-do-sino-velado",
+    "nome": "Besta do Sino Velado",
+    "tipo": "arma",
+    "familia": "arco",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"atq": 11},
+    "onde": "ruina",
+    "descricao": "O gatilho revestido amortece o estalo.",
+    "visual": {
+      "arquivo": "az/personagens_itens/crossbow_2handed.glb",
+      "cor": "#A881AA",
+      "escala": 0.95,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "cajado-do-pastor-de-nuvens",
+    "nome": "Cajado do Pastor de Nuvens",
+    "tipo": "arma",
+    "familia": "cajado",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "prado",
+    "descricao": "A madeira clara cresceu numa curva suave.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#BA9A5E",
+      "escala": 0.95,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "cajado-da-agua-de-hortela",
+    "nome": "Cajado da Água de Hortelã",
+    "tipo": "arma",
+    "familia": "cajado",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "vila",
+    "descricao": "O nó do topo lembra folhas de hortelã.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#D9AA64",
+      "escala": 1.02,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "cajado-do-viajante-de-feno",
+    "nome": "Cajado do Viajante de Feno",
+    "tipo": "arma",
+    "familia": "cajado",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "estrada",
+    "descricao": "Tiras de pano protegem as mãos no caminho.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#B8AAAA",
+      "escala": 0.96,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "cajado-da-coruja-de-barranco",
+    "nome": "Cajado da Coruja de Barranco",
+    "tipo": "arma",
+    "familia": "cajado",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "rio",
+    "descricao": "Dois pontos escuros lembram olhos de coruja.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#A496B6",
+      "escala": 1.03,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "cajado-do-caracol-de-vidro",
+    "nome": "Cajado do Caracol de Vidro",
+    "tipo": "arma",
+    "familia": "cajado",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "lagoa",
+    "descricao": "O topo serpenteia como uma concha.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#B78658",
+      "escala": 0.97,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "cajado-da-colmeia-serena",
+    "nome": "Cajado da Colmeia Serena",
+    "tipo": "arma",
+    "familia": "cajado",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "floresta",
+    "descricao": "Uma trança dourada envolve a empunhadura.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#AD9270",
+      "escala": 1.04,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "cajado-do-orvalho-de-estanho",
+    "nome": "Cajado do Orvalho de Estanho",
+    "tipo": "arma",
+    "familia": "cajado",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "prado",
+    "descricao": "O brilho pálido se junta nas curvas do topo.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#91A3BD",
+      "escala": 0.98,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "cajado-da-ultima-lamparina",
+    "nome": "Cajado da Última Lamparina",
+    "tipo": "arma",
+    "familia": "cajado",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"atq": 11},
+    "onde": "ruina",
+    "descricao": "O topo violeta parece guardar uma chama.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#B8A279",
+      "escala": 1.05,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "martelo-da-roda-manca",
+    "nome": "Martelo da Roda Manca",
+    "tipo": "arma",
+    "familia": "martelo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "estrada",
+    "descricao": "A cabeça chata apertava pinos de carroça.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#B0A995",
+      "escala": 1.05,
+      "slot": "mao_direita",
+      "gerador": "martelo"
+    }
+  },
+  {
+    "id": "martelo-do-cravo-teimoso",
+    "nome": "Martelo do Cravo Teimoso",
+    "tipo": "arma",
+    "familia": "martelo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "vila",
+    "descricao": "Muitas ferraduras gastaram suas quinas.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#819CA1",
+      "escala": 0.99,
+      "slot": "mao_direita",
+      "gerador": "martelo"
+    }
+  },
+  {
+    "id": "martelo-da-estaca-de-taboa",
+    "nome": "Martelo da Estaca de Taboa",
+    "tipo": "arma",
+    "familia": "martelo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "lagoa",
+    "descricao": "O cabo curto ajuda a firmar estacas.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#D09E83",
+      "escala": 1.06,
+      "slot": "mao_direita",
+      "gerador": "martelo"
+    }
+  },
+  {
+    "id": "martelo-da-bigorna-de-giz",
+    "nome": "Martelo da Bigorna de Giz",
+    "tipo": "arma",
+    "familia": "martelo",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "vila",
+    "descricao": "Um sulco branco indica o ponto de batida.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#A27778",
+      "escala": 1,
+      "slot": "mao_direita",
+      "gerador": "martelo"
+    }
+  },
+  {
+    "id": "martelo-do-rebite-de-cobre",
+    "nome": "Martelo do Rebite de Cobre",
+    "tipo": "arma",
+    "familia": "martelo",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "castelo",
+    "descricao": "O aro de cobre segura o cabo de pereira.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#B58067",
+      "escala": 1.07,
+      "slot": "mao_direita",
+      "gerador": "martelo"
+    }
+  },
+  {
+    "id": "martelo-dos-sinos-de-chuva",
+    "nome": "Martelo dos Sinos de Chuva",
+    "tipo": "arma",
+    "familia": "martelo",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "rio",
+    "descricao": "As facetas da cabeça lembram gotas largas.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#8A9D88",
+      "escala": 1.01,
+      "slot": "mao_direita",
+      "gerador": "martelo"
+    }
+  },
+  {
+    "id": "martelo-da-pedra-cantadeira",
+    "nome": "Martelo da Pedra Cantadeira",
+    "tipo": "arma",
+    "familia": "martelo",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "ruina",
+    "descricao": "A cabeça de metal soa como uma tábua oca.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#6D8785",
+      "escala": 1.08,
+      "slot": "mao_direita",
+      "gerador": "martelo"
+    }
+  },
+  {
+    "id": "adaga-do-fio-de-linho",
+    "nome": "Adaga do Fio de Linho",
+    "tipo": "arma",
+    "familia": "adaga",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "vila",
+    "descricao": "A bainha foi costurada com linha azul.",
+    "visual": {
+      "arquivo": "az/personagens_itens/dagger.glb",
+      "cor": "#92A079",
+      "escala": 0.87,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "adaga-da-cerca-de-aboboras",
+    "nome": "Adaga da Cerca de Abóboras",
+    "tipo": "arma",
+    "familia": "adaga",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "pomar",
+    "descricao": "Cortava cordas e ramas junto às cercas.",
+    "visual": {
+      "arquivo": "az/personagens_itens/dagger.glb",
+      "cor": "#C0B67E",
+      "escala": 0.94,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "adaga-do-batedor-de-junco",
+    "nome": "Adaga do Batedor de Junco",
+    "tipo": "arma",
+    "familia": "adaga",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "lagoa",
+    "descricao": "Um nó firme prende o punho de fibra.",
+    "visual": {
+      "arquivo": "az/personagens_itens/dagger.glb",
+      "cor": "#BA9A5E",
+      "escala": 0.88,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "adaga-do-banco-de-areia",
+    "nome": "Adaga do Banco de Areia",
+    "tipo": "arma",
+    "familia": "adaga",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "rio",
+    "descricao": "A guarda tem a cor de areia molhada.",
+    "visual": {
+      "arquivo": "az/personagens_itens/dagger.glb",
+      "cor": "#D9AA64",
+      "escala": 0.95,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "adaga-da-casca-de-vidro",
+    "nome": "Adaga da Casca de Vidro",
+    "tipo": "arma",
+    "familia": "adaga",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "floresta",
+    "descricao": "A lâmina tem marcas finas como líquen.",
+    "visual": {
+      "arquivo": "az/personagens_itens/dagger.glb",
+      "cor": "#B8AAAA",
+      "escala": 0.89,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "adaga-da-asa-de-fuligem",
+    "nome": "Adaga da Asa de Fuligem",
+    "tipo": "arma",
+    "familia": "adaga",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "ruina",
+    "descricao": "Um entalhe escuro percorre o dorso.",
+    "visual": {
+      "arquivo": "az/personagens_itens/dagger.glb",
+      "cor": "#A496B6",
+      "escala": 0.96,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "adaga-do-primeiro-alvorecer",
+    "nome": "Adaga do Primeiro Alvorecer",
+    "tipo": "arma",
+    "familia": "adaga",
+    "raridade": "lendário",
+    "rar": {"k": "lendario", "n": "Lendário"},
+    "bonus": {"atq": 16},
+    "onde": "castelo",
+    "descricao": "Uma faixa dourada atravessa a guarda.",
+    "visual": {
+      "arquivo": "az/personagens_itens/dagger.glb",
+      "cor": "#FFD24A",
+      "escala": 0.9,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "caneca-de-estanho-do-beco",
+    "nome": "Caneca de Estanho do Beco",
+    "tipo": "arma",
+    "familia": "improvisada",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "vila",
+    "descricao": "A alça larga dá jeito até numa briga de rua.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#AD9270",
+      "escala": 1.04,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "estaca-do-galinheiro",
+    "nome": "Estaca do Galinheiro",
+    "tipo": "arma",
+    "familia": "improvisada",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "prado",
+    "descricao": "Era parte de uma cerca derrubada.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/arrow.gltf",
+      "cor": "#91A3BD",
+      "escala": 1.29,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "cajado-de-sacudir-peras",
+    "nome": "Cajado de Sacudir Peras",
+    "tipo": "arma",
+    "familia": "improvisada",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "pomar",
+    "descricao": "A madeira torta alcança os galhos altos.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#B0A995",
+      "escala": 1.09,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "caneco-de-pedagio",
+    "nome": "Caneco de Pedágio",
+    "tipo": "arma",
+    "familia": "improvisada",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "estrada",
+    "descricao": "A base grossa pesa mais que o resto da peça.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#819CA1",
+      "escala": 1.12,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "saca-de-castanhas-de-guarda",
+    "nome": "Saca de Castanhas de Guarda",
+    "tipo": "arma",
+    "familia": "improvisada",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "floresta",
+    "descricao": "As castanhas duras dão peso à saca.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#D09E83",
+      "escala": 3.95,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "cunha-de-lenha-de-vigia",
+    "nome": "Cunha de Lenha de Vigia",
+    "tipo": "arma",
+    "familia": "improvisada",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "floresta",
+    "descricao": "A ponta escureceu perto da fogueira.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/resource_lumber.gltf",
+      "cor": "#A27778",
+      "escala": 1.04,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "clava-do-batente-arrancado",
+    "nome": "Clava do Batente Arrancado",
+    "tipo": "arma",
+    "familia": "improvisada",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "ruina",
+    "descricao": "O pedaço de madeira ainda guarda um rebite.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/resource_lumber.gltf",
+      "cor": "#B58067",
+      "escala": 1.12,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "couraca-da-ferraria-pequena",
+    "nome": "Couraça da Ferraria Pequena",
+    "tipo": "armadura",
+    "familia": "peitoral",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "vila",
+    "descricao": "Placas de ferro cobrem um colete grosso.",
+    "visual": {
+      "arquivo": "az/personagens/Knight.glb",
+      "cor": "#8A9D88",
+      "escala": 0.93,
+      "slot": "tronco",
+      "no": "Knight_Body"
+    }
+  },
+  {
+    "id": "peitoral-da-patrulha-de-palha",
+    "nome": "Peitoral da Patrulha de Palha",
+    "tipo": "armadura",
+    "familia": "peitoral",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "prado",
+    "descricao": "As placas foram ajustadas para andar no campo.",
+    "visual": {
+      "arquivo": "az/personagens/Knight.glb",
+      "cor": "#6D8785",
+      "escala": 1,
+      "slot": "tronco",
+      "no": "Knight_Body"
+    }
+  },
+  {
+    "id": "colete-do-guarda-pomar",
+    "nome": "Colete do Guarda-Pomar",
+    "tipo": "armadura",
+    "familia": "peitoral",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "pomar",
+    "descricao": "O forro tem cheiro de madeira de maçã.",
+    "visual": {
+      "arquivo": "az/personagens/Knight.glb",
+      "cor": "#92A079",
+      "escala": 0.94,
+      "slot": "tronco",
+      "no": "Knight_Body"
+    }
+  },
+  {
+    "id": "couraca-da-guarita-da-balsa",
+    "nome": "Couraça da Guarita da Balsa",
+    "tipo": "armadura",
+    "familia": "peitoral",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "rio",
+    "descricao": "O couro do forro foi tratado com cera.",
+    "visual": {
+      "arquivo": "az/personagens/Knight.glb",
+      "cor": "#C0B67E",
+      "escala": 1.01,
+      "slot": "tronco",
+      "no": "Knight_Body"
+    }
+  },
+  {
+    "id": "couraca-da-passagem-de-cascalho",
+    "nome": "Couraça da Passagem de Cascalho",
+    "tipo": "armadura",
+    "familia": "peitoral",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "estrada",
+    "descricao": "Rebites baixos permitem carregar sacolas.",
+    "visual": {
+      "arquivo": "az/personagens/Knight.glb",
+      "cor": "#BA9A5E",
+      "escala": 0.95,
+      "slot": "tronco",
+      "no": "Knight_Body"
+    }
+  },
+  {
+    "id": "peitoral-dos-arcos-de-hera",
+    "nome": "Peitoral dos Arcos de Hera",
+    "tipo": "armadura",
+    "familia": "peitoral",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"def": 7},
+    "onde": "ruina",
+    "descricao": "Bordas verdes seguem as curvas do aço.",
+    "visual": {
+      "arquivo": "az/personagens/Knight.glb",
+      "cor": "#D9AA64",
+      "escala": 1.02,
+      "slot": "tronco",
+      "no": "Knight_Body"
+    }
+  },
+  {
+    "id": "couraca-do-patio-da-fonte",
+    "nome": "Couraça do Pátio da Fonte",
+    "tipo": "armadura",
+    "familia": "peitoral",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"def": 7},
+    "onde": "castelo",
+    "descricao": "A placa tem o desenho de três ondas.",
+    "visual": {
+      "arquivo": "az/personagens/Knight.glb",
+      "cor": "#B8AAAA",
+      "escala": 0.96,
+      "slot": "tronco",
+      "no": "Knight_Body"
+    }
+  },
+  {
+    "id": "peitoral-das-janelas-de-ambar",
+    "nome": "Peitoral das Janelas de Âmbar",
+    "tipo": "armadura",
+    "familia": "peitoral",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"def": 11},
+    "onde": "castelo",
+    "descricao": "O esmalte dourado fica entre as placas.",
+    "visual": {
+      "arquivo": "az/personagens/Knight.glb",
+      "cor": "#A486B1",
+      "escala": 1.03,
+      "slot": "tronco",
+      "no": "Knight_Body"
+    }
+  },
+  {
+    "id": "couraca-do-salao-sem-ecos",
+    "nome": "Couraça do Salão Sem Ecos",
+    "tipo": "armadura",
+    "familia": "peitoral",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"def": 11},
+    "onde": "ruina",
+    "descricao": "O forro pesado abafa o ruído das placas.",
+    "visual": {
+      "arquivo": "az/personagens/Knight.glb",
+      "cor": "#9A77B4",
+      "escala": 0.97,
+      "slot": "tronco",
+      "no": "Knight_Body"
+    }
+  },
+  {
+    "id": "peitoral-do-vigia-da-cancela",
+    "nome": "Peitoral do Vigia da Cancela",
+    "tipo": "armadura",
+    "familia": "peitoral",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "vila",
+    "descricao": "O peito conserva a marca da antiga cancela.",
+    "visual": {
+      "arquivo": "az/personagens/Knight.glb",
+      "cor": "#AD9270",
+      "escala": 1.04,
+      "slot": "tronco",
+      "no": "Knight_Body"
+    }
+  },
+  {
+    "id": "capa-de-pano-de-feira",
+    "nome": "Capa de Pano de Feira",
+    "tipo": "armadura",
+    "familia": "capa",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "vila",
+    "descricao": "A barra tem pontos de linha crua.",
+    "visual": {
+      "arquivo": "az/personagens/Rogue.glb",
+      "cor": "#A496B6",
+      "escala": 0.93,
+      "slot": "costas",
+      "no": "Rogue_Cape"
+    }
+  },
+  {
+    "id": "capa-da-colheita-tardia",
+    "nome": "Capa da Colheita Tardia",
+    "tipo": "armadura",
+    "familia": "capa",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "pomar",
+    "descricao": "O pano cede o bastante para levar cestos.",
+    "visual": {
+      "arquivo": "az/personagens/Rogue.glb",
+      "cor": "#B78658",
+      "escala": 1,
+      "slot": "costas",
+      "no": "Rogue_Cape"
+    }
+  },
+  {
+    "id": "capa-da-estrada-de-barro",
+    "nome": "Capa da Estrada de Barro",
+    "tipo": "armadura",
+    "familia": "capa",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "estrada",
+    "descricao": "A trama densa protege dos respingos.",
+    "visual": {
+      "arquivo": "az/personagens/Rogue.glb",
+      "cor": "#AD9270",
+      "escala": 0.94,
+      "slot": "costas",
+      "no": "Rogue_Cape"
+    }
+  },
+  {
+    "id": "capa-do-mirante-de-taboas",
+    "nome": "Capa do Mirante de Taboas",
+    "tipo": "armadura",
+    "familia": "capa",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "lagoa",
+    "descricao": "O tecido se abre como uma folha comprida.",
+    "visual": {
+      "arquivo": "az/personagens/Rogue.glb",
+      "cor": "#91A3BD",
+      "escala": 1.01,
+      "slot": "costas",
+      "no": "Rogue_Cape"
+    }
+  },
+  {
+    "id": "capa-do-entreposto-de-cera",
+    "nome": "Capa do Entreposto de Cera",
+    "tipo": "armadura",
+    "familia": "capa",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 2},
+    "onde": "floresta",
+    "descricao": "O algodão encerado deixa a chuva escorrer.",
+    "visual": {
+      "arquivo": "az/personagens/Rogue.glb",
+      "cor": "#B0A995",
+      "escala": 0.95,
+      "slot": "costas",
+      "no": "Rogue_Cape"
+    }
+  },
+  {
+    "id": "manto-do-sino-de-ceramica",
+    "nome": "Manto do Sino de Cerâmica",
+    "tipo": "armadura",
+    "familia": "capa",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "vila",
+    "descricao": "Uma conta de barro segura a dobra do manto.",
+    "visual": {
+      "arquivo": "az/personagens/Rogue.glb",
+      "cor": "#819CA1",
+      "escala": 1.02,
+      "slot": "costas",
+      "no": "Rogue_Cape"
+    }
+  },
+  {
+    "id": "capa-da-torre-dos-estorninhos",
+    "nome": "Capa da Torre dos Estorninhos",
+    "tipo": "armadura",
+    "familia": "capa",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"def": 2},
+    "onde": "castelo",
+    "descricao": "O tecido azul foi cortado em duas pontas.",
+    "visual": {
+      "arquivo": "az/personagens/Rogue.glb",
+      "cor": "#D09E83",
+      "escala": 0.96,
+      "slot": "costas",
+      "no": "Rogue_Cape"
+    }
+  },
+  {
+    "id": "capa-do-arco-afundado",
+    "nome": "Capa do Arco Afundado",
+    "tipo": "armadura",
+    "familia": "capa",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"def": 2},
+    "onde": "ruina",
+    "descricao": "A trama tem fios que pegam a menor luz.",
+    "visual": {
+      "arquivo": "az/personagens/Rogue.glb",
+      "cor": "#A27778",
+      "escala": 1.03,
+      "slot": "costas",
+      "no": "Rogue_Cape"
+    }
+  },
+  {
+    "id": "manto-da-barqueira-de-cedro",
+    "nome": "Manto da Barqueira de Cedro",
+    "tipo": "armadura",
+    "familia": "capa",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 2},
+    "onde": "rio",
+    "descricao": "O fecho de madeira cheira a cedro.",
+    "visual": {
+      "arquivo": "az/personagens/Rogue.glb",
+      "cor": "#B58067",
+      "escala": 0.97,
+      "slot": "costas",
+      "no": "Rogue_Cape"
+    }
+  },
+  {
+    "id": "capa-de-la-do-piquenique",
+    "nome": "Capa de Lã do Piquenique",
+    "tipo": "armadura",
+    "familia": "capa",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "prado",
+    "descricao": "A lã grossa serve de agasalho ao anoitecer.",
+    "visual": {
+      "arquivo": "az/personagens/Rogue.glb",
+      "cor": "#8A9D88",
+      "escala": 1.04,
+      "slot": "costas",
+      "no": "Rogue_Cape"
+    }
+  },
+  {
+    "id": "escudo-da-ronda-do-tanque",
+    "nome": "Escudo da Ronda do Tanque",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "vila",
+    "descricao": "Duas tábuas redondas protegem a mão.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_round_color.glb",
+      "cor": "#A27778",
+      "escala": 0.98,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-da-cancela-de-vime",
+    "nome": "Escudo da Cancela de Vime",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "prado",
+    "descricao": "O aro de vime cobre a borda áspera.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/shield_round.gltf",
+      "cor": "#B58067",
+      "escala": 0.98,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-do-tronco-de-pereira",
+    "nome": "Escudo do Tronco de Pereira",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "pomar",
+    "descricao": "O veio claro desenha um pequeno redemoinho.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_round_color.glb",
+      "cor": "#8A9D88",
+      "escala": 1.05,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-do-barranco-de-argila",
+    "nome": "Escudo do Barranco de Argila",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "rio",
+    "descricao": "A frente tem uma camada de tinta ocre.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_round_color.glb",
+      "cor": "#6D8785",
+      "escala": 0.99,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-da-cerca-de-favas",
+    "nome": "Escudo da Cerca de Favas",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "prado",
+    "descricao": "Uma fava verde foi pintada no centro.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_round_color.glb",
+      "cor": "#92A079",
+      "escala": 1.06,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-da-ponte-deslizante",
+    "nome": "Escudo da Ponte Deslizante",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "lagoa",
+    "descricao": "Seu punho foi forrado para dias úmidos.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_round_color.glb",
+      "cor": "#C0B67E",
+      "escala": 1,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-do-marco-de-madeira",
+    "nome": "Escudo do Marco de Madeira",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "estrada",
+    "descricao": "O disco tem um risco de cal no alto.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_round_color.glb",
+      "cor": "#BA9A5E",
+      "escala": 1.07,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-do-telhado-da-venda",
+    "nome": "Escudo do Telhado da Venda",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "vila",
+    "descricao": "A borda foi talhada de ripas da venda.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_round_color.glb",
+      "cor": "#D9AA64",
+      "escala": 1.01,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-da-trilha-das-pinhas",
+    "nome": "Escudo da Trilha das Pinhas",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "floresta",
+    "descricao": "As tábuas têm nós próprios de pinheiro.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/shield_round_barbarian.gltf",
+      "cor": "#B8AAAA",
+      "escala": 0.98,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-da-eira-do-trigo-roxo",
+    "nome": "Escudo da Eira do Trigo Roxo",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "prado",
+    "descricao": "O quadrado tem uma espiga no canto.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_square_color.glb",
+      "cor": "#A496B6",
+      "escala": 0.98,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-do-vau-dos-peixes",
+    "nome": "Escudo do Vau dos Peixes",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "rio",
+    "descricao": "O contorno azul marca o nível da cheia.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_square_color.glb",
+      "cor": "#B78658",
+      "escala": 1.05,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-da-ponteira-de-cenoura",
+    "nome": "Escudo da Ponteira de Cenoura",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "pomar",
+    "descricao": "A ponta alaranjada indica o lado de cima.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_badge_color.glb",
+      "cor": "#AD9270",
+      "escala": 0.98,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-do-patio-dos-caes",
+    "nome": "Escudo do Pátio dos Cães",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "castelo",
+    "descricao": "O aro leva o brasão de uma pata.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_badge_color.glb",
+      "cor": "#91A3BD",
+      "escala": 1.05,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-da-trilha-de-casca-solta",
+    "nome": "Escudo da Trilha de Casca Solta",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "floresta",
+    "descricao": "O couro esconde as juntas da madeira.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/shield_square.gltf",
+      "cor": "#B0A995",
+      "escala": 0.98,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-da-vigia-das-tres-telhas",
+    "nome": "Escudo da Vigia das Três Telhas",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "vila",
+    "descricao": "Três pequenos sinais marcam a vigia da noite.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/shield_badge.gltf",
+      "cor": "#819CA1",
+      "escala": 0.98,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-do-portao-de-lousa",
+    "nome": "Escudo do Portão de Lousa",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"def": 7},
+    "onde": "castelo",
+    "descricao": "Placas quadradas fazem a cobertura.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_square_color.glb",
+      "cor": "#D09E83",
+      "escala": 0.99,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-do-pe-de-nevoa",
+    "nome": "Escudo do Pé de Névoa",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"def": 7},
+    "onde": "lagoa",
+    "descricao": "Faixas cinzentas cruzam a pintura azul.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_round_color.glb",
+      "cor": "#A27778",
+      "escala": 1.08,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-do-adro-das-fendas",
+    "nome": "Escudo do Adro das Fendas",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"def": 7},
+    "onde": "ruina",
+    "descricao": "Os rebites grossos formam uma meia-lua.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/shield_spikes.gltf",
+      "cor": "#B58067",
+      "escala": 0.98,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-da-guarda-da-meia-lua",
+    "nome": "Escudo da Guarda da Meia-Lua",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"def": 11},
+    "onde": "castelo",
+    "descricao": "Quatro bicos cercam um emblema violeta.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_spikes_color.glb",
+      "cor": "#9A77B4",
+      "escala": 0.98,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "escudo-da-primeira-colheita",
+    "nome": "Escudo da Primeira Colheita",
+    "tipo": "escudo",
+    "familia": "escudo",
+    "raridade": "lendário",
+    "rar": {"k": "lendario", "n": "Lendário"},
+    "bonus": {"def": 16},
+    "onde": "ruina",
+    "descricao": "O ouro dos rebites tem a forma de sementes.",
+    "visual": {
+      "arquivo": "az/personagens_itens/shield_spikes_color.glb",
+      "cor": "#F4BA56",
+      "escala": 1.05,
+      "slot": "mao_esquerda"
+    }
+  },
+  {
+    "id": "machadinha-de-cortar-graveto",
+    "nome": "Machadinha de Cortar Graveto",
+    "tipo": "ferramenta",
+    "familia": "lenha",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "floresta",
+    "descricao": "Abre gravetos para o forno de pão.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#D9AA64",
+      "escala": 0.81,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "machadinha-de-podar-marmeleiro",
+    "nome": "Machadinha de Podar Marmeleiro",
+    "tipo": "ferramenta",
+    "familia": "lenha",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "pomar",
+    "descricao": "A lâmina estreita entra entre os ramos.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#B8AAAA",
+      "escala": 0.76,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "machadinha-do-feixe-de-betula",
+    "nome": "Machadinha do Feixe de Bétula",
+    "tipo": "ferramenta",
+    "familia": "lenha",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "floresta",
+    "descricao": "O cabo curto cabe no cinto de trabalho.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#A496B6",
+      "escala": 0.82,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "machadinha-da-cerca-do-mel",
+    "nome": "Machadinha da Cerca do Mel",
+    "tipo": "ferramenta",
+    "familia": "lenha",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "prado",
+    "descricao": "O gume foi ajustado para podar estacas.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#B78658",
+      "escala": 0.77,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "machadinha-do-mestre-de-aduelas",
+    "nome": "Machadinha do Mestre de Aduelas",
+    "tipo": "ferramenta",
+    "familia": "lenha",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "vila",
+    "descricao": "A face curva desbasta tábuas de barril.",
+    "visual": {
+      "arquivo": "az/personagens_itens/axe_1handed.glb",
+      "cor": "#AD9270",
+      "escala": 0.83,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "balde-de-regar-mudas",
+    "nome": "Balde de Regar Mudas",
+    "tipo": "ferramenta",
+    "familia": "balde",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "pomar",
+    "descricao": "Um bico largo leva água ao pé da muda.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/bucket_empty.gltf",
+      "cor": "#819CA1",
+      "escala": 2.33,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "balde-do-bebedouro-novo",
+    "nome": "Balde do Bebedouro Novo",
+    "tipo": "ferramenta",
+    "familia": "balde",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "prado",
+    "descricao": "A alça fina não prende na cerca.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/bucket_empty.gltf",
+      "cor": "#D09E83",
+      "escala": 2.5,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "balde-do-enxague-de-linho",
+    "nome": "Balde do Enxágue de Linho",
+    "tipo": "ferramenta",
+    "familia": "balde",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "rio",
+    "descricao": "O interior foi alisado para lavar tecido.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/bucket_water.gltf",
+      "cor": "#A27778",
+      "escala": 2.33,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "balde-do-canto-dos-sapos",
+    "nome": "Balde do Canto dos Sapos",
+    "tipo": "ferramenta",
+    "familia": "balde",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "lagoa",
+    "descricao": "O fundo recebe uma segunda tábua.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/bucket_empty.gltf",
+      "cor": "#B58067",
+      "escala": 2.35,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "balde-da-cisterna-alta",
+    "nome": "Balde da Cisterna Alta",
+    "tipo": "ferramenta",
+    "familia": "balde",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "castelo",
+    "descricao": "Uma argola serve para prender a corda.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/bucket_water.gltf",
+      "cor": "#8A9D88",
+      "escala": 2.5,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "vara-de-medir-a-cheia",
+    "nome": "Vara de Medir a Cheia",
+    "tipo": "ferramenta",
+    "familia": "vara",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "rio",
+    "descricao": "Os riscos indicam por onde passou a água.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#C0B67E",
+      "escala": 0.86,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "vara-de-afastar-espinhos",
+    "nome": "Vara de Afastar Espinhos",
+    "tipo": "ferramenta",
+    "familia": "vara",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "floresta",
+    "descricao": "A ponta arredondada abre caminho na moita.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#BA9A5E",
+      "escala": 0.81,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "vara-de-buscar-taboas",
+    "nome": "Vara de Buscar Taboas",
+    "tipo": "ferramenta",
+    "familia": "vara",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "lagoa",
+    "descricao": "O cabo longo alcança folhas na margem.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#D9AA64",
+      "escala": 0.87,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "vara-de-marcar-os-sulcos",
+    "nome": "Vara de Marcar os Sulcos",
+    "tipo": "ferramenta",
+    "familia": "vara",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "prado",
+    "descricao": "Entalhes medem a distância entre as mudas.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#B8AAAA",
+      "escala": 0.82,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "vara-de-guiar-a-balsa",
+    "nome": "Vara de Guiar a Balsa",
+    "tipo": "ferramenta",
+    "familia": "vara",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "rio",
+    "descricao": "Um reforço protege a ponta que toca o fundo.",
+    "visual": {
+      "arquivo": "az/personagens_itens/staff.glb",
+      "cor": "#A496B6",
+      "escala": 0.77,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "caderno-de-contas-da-banca",
+    "nome": "Caderno de Contas da Banca",
+    "tipo": "ferramenta",
+    "familia": "caderno",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "vila",
+    "descricao": "Tem espaço para anotar compras a prazo.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/spellbook_closed.gltf",
+      "cor": "#91A3BD",
+      "escala": 0.81,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "caderno-de-enxertos-de-pera",
+    "nome": "Caderno de Enxertos de Pera",
+    "tipo": "ferramenta",
+    "familia": "caderno",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "pomar",
+    "descricao": "Reúne desenhos de brotos e galhos.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/spellbook_closed.gltf",
+      "cor": "#B0A995",
+      "escala": 0.87,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "caderno-de-passagens-da-serra",
+    "nome": "Caderno de Passagens da Serra",
+    "tipo": "ferramenta",
+    "familia": "caderno",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "estrada",
+    "descricao": "As páginas trazem desvios e sombras.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/spellbook_closed.gltf",
+      "cor": "#819CA1",
+      "escala": 0.82,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "caderno-de-ancoragens-do-vau",
+    "nome": "Caderno de Ancoragens do Vau",
+    "tipo": "ferramenta",
+    "familia": "caderno",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "rio",
+    "descricao": "O fecho impede que o vento vire as folhas.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/spellbook_closed.gltf",
+      "cor": "#D09E83",
+      "escala": 0.88,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "caderno-de-reforma-da-torre",
+    "nome": "Caderno de Reforma da Torre",
+    "tipo": "ferramenta",
+    "familia": "caderno",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"atq": 11},
+    "onde": "castelo",
+    "descricao": "A planta tem medidas de cada degrau.",
+    "visual": {
+      "arquivo": "az/personagens_itens/spellbook_open.glb",
+      "cor": "#7C8A9F",
+      "escala": 0.81,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "sacola-de-colher-nozes",
+    "nome": "Sacola de Colher Nozes",
+    "tipo": "ferramenta",
+    "familia": "carga",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "pomar",
+    "descricao": "O fundo alto protege a coleta do orvalho.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#6D8785",
+      "escala": 4,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "saco-de-guardar-carvao",
+    "nome": "Saco de Guardar Carvão",
+    "tipo": "ferramenta",
+    "familia": "carga",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "vila",
+    "descricao": "O pano escuro aguenta a poeira da forja.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#92A079",
+      "escala": 3.76,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "saco-de-sementes-da-eira",
+    "nome": "Saco de Sementes da Eira",
+    "tipo": "ferramenta",
+    "familia": "carga",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "prado",
+    "descricao": "A boca dupla separa as sementes.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#C0B67E",
+      "escala": 4.04,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "bolsa-de-achados-do-vau",
+    "nome": "Bolsa de Achados do Vau",
+    "tipo": "ferramenta",
+    "familia": "carga",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "rio",
+    "descricao": "A amarra curta cabe na mão molhada.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#BA9A5E",
+      "escala": 3.8,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "sacola-de-fibras-da-mata",
+    "nome": "Sacola de Fibras da Mata",
+    "tipo": "ferramenta",
+    "familia": "carga",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "floresta",
+    "descricao": "O tecido grosso protege as fibras frágeis.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#D9AA64",
+      "escala": 4.08,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "caixa-de-pregos-do-varejo",
+    "nome": "Caixa de Pregos do Varejo",
+    "tipo": "ferramenta",
+    "familia": "caixa",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "vila",
+    "descricao": "Três divisórias separam os tamanhos.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/crate_A_small.gltf",
+      "cor": "#B78658",
+      "escala": 2.33,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "caixa-de-separar-enxertos",
+    "nome": "Caixa de Separar Enxertos",
+    "tipo": "ferramenta",
+    "familia": "caixa",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "pomar",
+    "descricao": "A tampa baixa deixa os brotos respirarem.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/crate_B_small.gltf",
+      "cor": "#AD9270",
+      "escala": 2.33,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "caixa-de-cordas-da-passagem",
+    "nome": "Caixa de Cordas da Passagem",
+    "tipo": "ferramenta",
+    "familia": "caixa",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "estrada",
+    "descricao": "As laterais têm recortes para puxar.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/crate_A_small.gltf",
+      "cor": "#91A3BD",
+      "escala": 2.5,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "caixa-de-moldes-da-ferraria",
+    "nome": "Caixa de Moldes da Ferraria",
+    "tipo": "ferramenta",
+    "familia": "caixa",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "castelo",
+    "descricao": "A madeira dura protege os moldes de cera.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/crate_A_small.gltf",
+      "cor": "#B0A995",
+      "escala": 2.35,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "estojo-de-amostras-da-fenda",
+    "nome": "Estojo de Amostras da Fenda",
+    "tipo": "ferramenta",
+    "familia": "caixa",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"atq": 11},
+    "onde": "ruina",
+    "descricao": "Tem sulcos para calçar pedras frágeis.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/crate_long_A.gltf",
+      "cor": "#A881AA",
+      "escala": 1.12,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "cha-de-casca-de-pera",
+    "nome": "Chá de Casca de Pera",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "pomar",
+    "descricao": "A casca seca deixa a bebida levemente doce.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#B58067",
+      "escala": 0.87,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "leite-morno-com-canela",
+    "nome": "Leite Morno com Canela",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "vila",
+    "descricao": "Leite fresco perfumado com canela.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#8A9D88",
+      "escala": 0.94,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "infusao-de-capim-da-eira",
+    "nome": "Infusão de Capim da Eira",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "prado",
+    "descricao": "Um chá leve para a pausa da colheita.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#6D8785",
+      "escala": 0.88,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "gole-de-agua-de-hortela",
+    "nome": "Gole de Água de Hortelã",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "rio",
+    "descricao": "A hortelã fresca esfria o primeiro gole.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#92A079",
+      "escala": 0.95,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "refresco-de-amora-miuda",
+    "nome": "Refresco de Amora Miúda",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "floresta",
+    "descricao": "As amoras deixam a língua arroxeada.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#C0B67E",
+      "escala": 0.89,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "suco-de-maca-verde",
+    "nome": "Suco de Maçã Verde",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "pomar",
+    "descricao": "As maçãs da primeira safra dão um toque ácido.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#BA9A5E",
+      "escala": 0.96,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "caldo-claro-de-cebolinha",
+    "nome": "Caldo Claro de Cebolinha",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "vila",
+    "descricao": "Um caldo fino com cebolinha picada.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#D9AA64",
+      "escala": 0.9,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "chocolate-de-panela-de-barro",
+    "nome": "Chocolate de Panela de Barro",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"hp": 4},
+    "onde": "vila",
+    "descricao": "Uma bebida escura batida até espumar.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#B8AAAA",
+      "escala": 0.97,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "leite-de-aveia-e-mel",
+    "nome": "Leite de Aveia e Mel",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"hp": 4},
+    "onde": "prado",
+    "descricao": "A aveia engrossa a bebida do fim da tarde.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#A496B6",
+      "escala": 0.91,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "infusao-de-rosa-da-lagoa",
+    "nome": "Infusão de Rosa da Lagoa",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"hp": 4},
+    "onde": "lagoa",
+    "descricao": "Pétalas rosadas perfumam a água quente.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#B78658",
+      "escala": 0.98,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "cha-de-mel-do-tronco-oco",
+    "nome": "Chá de Mel do Tronco Oco",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"hp": 7},
+    "onde": "floresta",
+    "descricao": "Uma gota de mel silvestre fica no fundo.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#AD9270",
+      "escala": 0.92,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "sidra-da-primeira-geada",
+    "nome": "Sidra da Primeira Geada",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"hp": 7},
+    "onde": "pomar",
+    "descricao": "A fruta da geada dá um sabor mais vivo.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#91A3BD",
+      "escala": 0.86,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "ponche-de-casca-dourada",
+    "nome": "Ponche de Casca Dourada",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"hp": 4},
+    "onde": "castelo",
+    "descricao": "Servido quente com tiras de casca de laranja.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#B0A995",
+      "escala": 0.93,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "calda-de-amora-e-cravo",
+    "nome": "Calda de Amora e Cravo",
+    "tipo": "comida",
+    "familia": "bebida",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"hp": 11},
+    "onde": "castelo",
+    "descricao": "O cravo corta a doçura da amora.",
+    "visual": {
+      "arquivo": "az/personagens_itens/mug_full.glb",
+      "cor": "#A881AA",
+      "escala": 0.87,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "pao-de-bolso-da-fornada",
+    "nome": "Pão de Bolso da Fornada",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "vila",
+    "descricao": "Um pão de casca fina num saquinho de linho.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#B8AAAA",
+      "escala": 3.17,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "punhado-de-favas-torradas",
+    "nome": "Punhado de Favas Torradas",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "prado",
+    "descricao": "Favas crocantes com uma pitada de sal.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#A496B6",
+      "escala": 3.4,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "castanhas-de-fogueira-mansa",
+    "nome": "Castanhas de Fogueira Mansa",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "floresta",
+    "descricao": "Castanhas assadas sob cinzas mornas.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#B78658",
+      "escala": 3.2,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "peras-secas-da-ronda",
+    "nome": "Peras Secas da Ronda",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "pomar",
+    "descricao": "As lâminas de pera foram secas ao vento.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#AD9270",
+      "escala": 3.43,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "biscoito-de-angu-do-viajante",
+    "nome": "Biscoito de Angu do Viajante",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "estrada",
+    "descricao": "O biscoito firme aguenta um dia na sacola.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#91A3BD",
+      "escala": 3.23,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "bolinho-de-junco-doce",
+    "nome": "Bolinho de Junco Doce",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "lagoa",
+    "descricao": "Um bolinho embrulhado em folhas de junco.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#B0A995",
+      "escala": 3.46,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "sementes-de-abobora-na-brasa",
+    "nome": "Sementes de Abóbora na Brasa",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "pomar",
+    "descricao": "As sementes tostam com um fio de óleo.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#819CA1",
+      "escala": 3.27,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "rosca-de-mel-e-erva-doce",
+    "nome": "Rosca de Mel e Erva-Doce",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"hp": 4},
+    "onde": "vila",
+    "descricao": "A massa em anel leva mel na primeira dobra.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#D09E83",
+      "escala": 3.07,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "broa-de-milho-roxo",
+    "nome": "Broa de Milho Roxo",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"hp": 4},
+    "onde": "prado",
+    "descricao": "O milho roxo dá cor ao miolo da broa.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#A27778",
+      "escala": 3.3,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "frutas-de-casca-acucarada",
+    "nome": "Frutas de Casca Açucarada",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"hp": 4},
+    "onde": "pomar",
+    "descricao": "As cascas ficam macias dentro do embrulho.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#B58067",
+      "escala": 3.1,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "biscoitos-de-nata-da-ponte",
+    "nome": "Biscoitos de Nata da Ponte",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"hp": 2},
+    "onde": "rio",
+    "descricao": "Pequenas rodelas com bordas douradas.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#8A9D88",
+      "escala": 3.33,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "pao-trancado-do-patio",
+    "nome": "Pão Trançado do Pátio",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"hp": 7},
+    "onde": "castelo",
+    "descricao": "Cada pedaço solta uma tira de massa macia.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#6D8785",
+      "escala": 3.14,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "doce-de-marmelo-da-cancela",
+    "nome": "Doce de Marmelo da Cancela",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"hp": 7},
+    "onde": "pomar",
+    "descricao": "A marmelada vem cortada em cubos firmes.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#92A079",
+      "escala": 3.37,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "nozes-com-sal-de-alecrim",
+    "nome": "Nozes com Sal de Alecrim",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"hp": 7},
+    "onde": "floresta",
+    "descricao": "Folhas torradas dão perfume às nozes.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#C0B67E",
+      "escala": 3.17,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "bolachas-da-estalagem-velha",
+    "nome": "Bolachas da Estalagem Velha",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"hp": 4},
+    "onde": "estrada",
+    "descricao": "As marcas de garfo evitam que a massa estufe.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#BA9A5E",
+      "escala": 3.4,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "merenda-do-ultimo-sino",
+    "nome": "Merenda do Último Sino",
+    "tipo": "comida",
+    "familia": "porcao",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"hp": 11},
+    "onde": "castelo",
+    "descricao": "Pão de mel e frutas assadas no mesmo embrulho.",
+    "visual": {
+      "arquivo": "assets/hex/decoration_props/sack.gltf",
+      "cor": "#7F779C",
+      "escala": 3.2,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "livro-das-aguas-de-marco",
+    "nome": "Livro das Águas de Março",
+    "tipo": "relíquia",
+    "familia": "livro",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "rio",
+    "descricao": "Fichas antigas registram as cheias do vau.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/spellbook_closed.gltf",
+      "cor": "#D09E83",
+      "escala": 0.87,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "livro-das-sete-sementes",
+    "nome": "Livro das Sete Sementes",
+    "tipo": "relíquia",
+    "familia": "livro",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "pomar",
+    "descricao": "Os desenhos registram sementes já esquecidas.",
+    "visual": {
+      "arquivo": "az/personagens_itens/spellbook_open.glb",
+      "cor": "#A27778",
+      "escala": 0.92,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "livro-dos-nomes-do-prado",
+    "nome": "Livro dos Nomes do Prado",
+    "tipo": "relíquia",
+    "familia": "livro",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "prado",
+    "descricao": "Cada borda tem um nome escrito a lápis.",
+    "visual": {
+      "arquivo": "az/personagens_itens/spellbook_open.glb",
+      "cor": "#B58067",
+      "escala": 0.86,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "livro-das-portas-fechadas",
+    "nome": "Livro das Portas Fechadas",
+    "tipo": "relíquia",
+    "familia": "livro",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "ruina",
+    "descricao": "Pequenos croquis mostram portas soterradas.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/spellbook_closed.gltf",
+      "cor": "#8A9D88",
+      "escala": 0.94,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "livro-dos-ramos-inclinados",
+    "nome": "Livro dos Ramos Inclinados",
+    "tipo": "relíquia",
+    "familia": "livro",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "floresta",
+    "descricao": "Os galhos desenhados indicam o rumo do vento.",
+    "visual": {
+      "arquivo": "az/personagens_itens/spellbook_open.glb",
+      "cor": "#6D8785",
+      "escala": 0.93,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "livro-da-lua-no-vau",
+    "nome": "Livro da Lua no Vau",
+    "tipo": "relíquia",
+    "familia": "livro",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "rio",
+    "descricao": "A capa tem o risco fino de uma meia-lua.",
+    "visual": {
+      "arquivo": "az/personagens_itens/spellbook_open.glb",
+      "cor": "#92A079",
+      "escala": 0.87,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "livro-da-rocha-que-verte",
+    "nome": "Livro da Rocha que Verte",
+    "tipo": "relíquia",
+    "familia": "livro",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "lagoa",
+    "descricao": "Uma fita azul marca as páginas dos olhos d'água.",
+    "visual": {
+      "arquivo": "az/personagens_itens/spellbook_open.glb",
+      "cor": "#C0B67E",
+      "escala": 0.94,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "livro-dos-sinos-de-barro",
+    "nome": "Livro dos Sinos de Barro",
+    "tipo": "relíquia",
+    "familia": "livro",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "vila",
+    "descricao": "Contém o desenho de um sino de argila.",
+    "visual": {
+      "arquivo": "az/personagens_itens/spellbook_open.glb",
+      "cor": "#BA9A5E",
+      "escala": 0.88,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "livro-dos-degraus-de-nevoa",
+    "nome": "Livro dos Degraus de Névoa",
+    "tipo": "relíquia",
+    "familia": "livro",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"def": 7},
+    "onde": "ruina",
+    "descricao": "As folhas têm mapas de corredores baixos.",
+    "visual": {
+      "arquivo": "az/personagens_itens/spellbook_open.glb",
+      "cor": "#D9AA64",
+      "escala": 0.95,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "livro-do-conselho-de-inverno",
+    "nome": "Livro do Conselho de Inverno",
+    "tipo": "relíquia",
+    "familia": "livro",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"def": 11},
+    "onde": "castelo",
+    "descricao": "Uma lista guarda os nomes dos primeiros vigias.",
+    "visual": {
+      "arquivo": "az/personagens_itens/spellbook_open.glb",
+      "cor": "#7C8A9F",
+      "escala": 0.89,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "selo-da-horta-dos-pombos",
+    "nome": "Selo da Horta dos Pombos",
+    "tipo": "relíquia",
+    "familia": "selo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "vila",
+    "descricao": "O cabo pequeno tem três marcas de asa.",
+    "visual": {
+      "arquivo": "az/personagens_itens/wand.glb",
+      "cor": "#BA9A5E",
+      "escala": 0.8,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "selo-da-antiga-balsa",
+    "nome": "Selo da Antiga Balsa",
+    "tipo": "relíquia",
+    "familia": "selo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "rio",
+    "descricao": "A ponta deixa um relevo de mastro em cera.",
+    "visual": {
+      "arquivo": "az/personagens_itens/wand.glb",
+      "cor": "#D9AA64",
+      "escala": 0.86,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "selo-do-caminho-das-faias",
+    "nome": "Selo do Caminho das Faias",
+    "tipo": "relíquia",
+    "familia": "selo",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"atq": 2},
+    "onde": "floresta",
+    "descricao": "Seu traço ondulado imita uma raiz.",
+    "visual": {
+      "arquivo": "az/personagens_itens/wand.glb",
+      "cor": "#B8AAAA",
+      "escala": 0.81,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "selo-do-pedagio-de-junco",
+    "nome": "Selo do Pedágio de Junco",
+    "tipo": "relíquia",
+    "familia": "selo",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "estrada",
+    "descricao": "A haste estreita traz o sinal do cobrador.",
+    "visual": {
+      "arquivo": "az/personagens_itens/wand.glb",
+      "cor": "#A496B6",
+      "escala": 0.87,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "selo-das-oficinas-do-pomar",
+    "nome": "Selo das Oficinas do Pomar",
+    "tipo": "relíquia",
+    "familia": "selo",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "pomar",
+    "descricao": "Um círculo de flores contorna a ponta.",
+    "visual": {
+      "arquivo": "az/personagens_itens/wand.glb",
+      "cor": "#B78658",
+      "escala": 0.82,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "selo-do-rebanho-das-brumas",
+    "nome": "Selo do Rebanho das Brumas",
+    "tipo": "relíquia",
+    "familia": "selo",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"atq": 4},
+    "onde": "prado",
+    "descricao": "A ponta gravada lembra dois chifres.",
+    "visual": {
+      "arquivo": "az/personagens_itens/wand.glb",
+      "cor": "#AD9270",
+      "escala": 0.88,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "selo-da-cisterna-de-cal",
+    "nome": "Selo da Cisterna de Cal",
+    "tipo": "relíquia",
+    "familia": "selo",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "ruina",
+    "descricao": "Sua ponta é cravejada de poeira clara.",
+    "visual": {
+      "arquivo": "az/personagens_itens/wand.glb",
+      "cor": "#91A3BD",
+      "escala": 0.83,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "selo-das-duas-guaritas",
+    "nome": "Selo das Duas Guaritas",
+    "tipo": "relíquia",
+    "familia": "selo",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"atq": 7},
+    "onde": "castelo",
+    "descricao": "Dois entalhes paralelos imitam torres.",
+    "visual": {
+      "arquivo": "az/personagens_itens/wand.glb",
+      "cor": "#B0A995",
+      "escala": 0.89,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "selo-da-fonte-silenciosa",
+    "nome": "Selo da Fonte Silenciosa",
+    "tipo": "relíquia",
+    "familia": "selo",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"atq": 11},
+    "onde": "ruina",
+    "descricao": "A ponta conserva uma gota de esmalte.",
+    "visual": {
+      "arquivo": "az/personagens_itens/wand.glb",
+      "cor": "#A881AA",
+      "escala": 0.83,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "selo-da-mao-da-fundadora",
+    "nome": "Selo da Mão da Fundadora",
+    "tipo": "relíquia",
+    "familia": "selo",
+    "raridade": "lendário",
+    "rar": {"k": "lendario", "n": "Lendário"},
+    "bonus": {"atq": 16},
+    "onde": "castelo",
+    "descricao": "A gravação conserva o traço da fundadora.",
+    "visual": {
+      "arquivo": "az/personagens_itens/wand.glb",
+      "cor": "#F4BA56",
+      "escala": 0.89,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "taca-da-mesa-comprida",
+    "nome": "Taça da Mesa Comprida",
+    "tipo": "relíquia",
+    "familia": "caneca-antiga",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "vila",
+    "descricao": "A base guarda marcas de mesas antigas.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/mug_empty.gltf",
+      "cor": "#B0A995",
+      "escala": 0.8,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "taca-da-feira-da-colina",
+    "nome": "Taça da Feira da Colina",
+    "tipo": "relíquia",
+    "familia": "caneca-antiga",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "prado",
+    "descricao": "Um anel de estanho protege a borda.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/mug_empty.gltf",
+      "cor": "#819CA1",
+      "escala": 0.86,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "taca-da-enseada-de-taboas",
+    "nome": "Taça da Enseada de Taboas",
+    "tipo": "relíquia",
+    "familia": "caneca-antiga",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "lagoa",
+    "descricao": "O fundo preserva um risco de água.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/mug_empty.gltf",
+      "cor": "#D09E83",
+      "escala": 0.81,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "taca-das-tres-andorinhas",
+    "nome": "Taça das Três Andorinhas",
+    "tipo": "relíquia",
+    "familia": "caneca-antiga",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"def": 7},
+    "onde": "ruina",
+    "descricao": "Três pequenas aves sobem pela alça.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/mug_empty.gltf",
+      "cor": "#A27778",
+      "escala": 0.87,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "taca-do-pacto-das-nove-hortas",
+    "nome": "Taça do Pacto das Nove Hortas",
+    "tipo": "relíquia",
+    "familia": "caneca-antiga",
+    "raridade": "lendário",
+    "rar": {"k": "lendario", "n": "Lendário"},
+    "bonus": {"def": 16},
+    "onde": "castelo",
+    "descricao": "Nove folhas gravadas rodeiam sua base.",
+    "visual": {
+      "arquivo": "assets/personagens_itens/mug_empty.gltf",
+      "cor": "#F2CE85",
+      "escala": 0.82,
+      "slot": "mao_direita"
+    }
+  },
+  {
+    "id": "chapeu-da-eira-do-sol",
+    "nome": "Chapéu da Eira do Sol",
+    "tipo": "acessório",
+    "familia": "chapeu",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "prado",
+    "descricao": "A aba sombreia os olhos durante a sesta.",
+    "visual": {
+      "arquivo": "az/personagens/Barbarian.glb",
+      "cor": "#92A079",
+      "escala": 0.93,
+      "slot": "cabeca",
+      "no": "Barbarian_Hat"
+    }
+  },
+  {
+    "id": "chapeu-do-moco-das-peras",
+    "nome": "Chapéu do Moço das Peras",
+    "tipo": "acessório",
+    "familia": "chapeu",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "pomar",
+    "descricao": "O forro tem remendos cor de maçã.",
+    "visual": {
+      "arquivo": "az/personagens/Barbarian.glb",
+      "cor": "#C0B67E",
+      "escala": 1,
+      "slot": "cabeca",
+      "no": "Barbarian_Hat"
+    }
+  },
+  {
+    "id": "chapeu-de-esperar-a-balsa",
+    "nome": "Chapéu de Esperar a Balsa",
+    "tipo": "acessório",
+    "familia": "chapeu",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "rio",
+    "descricao": "Uma fita curta segura o chapéu no vento.",
+    "visual": {
+      "arquivo": "az/personagens/Barbarian.glb",
+      "cor": "#BA9A5E",
+      "escala": 0.94,
+      "slot": "cabeca",
+      "no": "Barbarian_Hat"
+    }
+  },
+  {
+    "id": "chapeu-da-vendedora-de-cravos",
+    "nome": "Chapéu da Vendedora de Cravos",
+    "tipo": "acessório",
+    "familia": "chapeu",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "vila",
+    "descricao": "Uma dobra lateral serve de enfeite.",
+    "visual": {
+      "arquivo": "az/personagens/Mage.glb",
+      "cor": "#D9AA64",
+      "escala": 0.93,
+      "slot": "cabeca",
+      "no": "Mage_Hat"
+    }
+  },
+  {
+    "id": "chapeu-do-patio-das-andorinhas",
+    "nome": "Chapéu do Pátio das Andorinhas",
+    "tipo": "acessório",
+    "familia": "chapeu",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "castelo",
+    "descricao": "A aba fina deixa a nuca fresca.",
+    "visual": {
+      "arquivo": "az/personagens/Mage.glb",
+      "cor": "#B8AAAA",
+      "escala": 1,
+      "slot": "cabeca",
+      "no": "Mage_Hat"
+    }
+  },
+  {
+    "id": "capacete-da-feira-dos-ferreiros",
+    "nome": "Capacete da Feira dos Ferreiros",
+    "tipo": "acessório",
+    "familia": "chapeu",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"def": 7},
+    "onde": "vila",
+    "descricao": "O metal foi pintado da cor do fole.",
+    "visual": {
+      "arquivo": "az/personagens/Knight.glb",
+      "cor": "#A496B6",
+      "escala": 0.93,
+      "slot": "cabeca",
+      "no": "Knight_Helmet"
+    }
+  },
+  {
+    "id": "capacete-do-arauto-da-muralha",
+    "nome": "Capacete do Arauto da Muralha",
+    "tipo": "acessório",
+    "familia": "chapeu",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"def": 11},
+    "onde": "castelo",
+    "descricao": "Um friso violeta corre junto à testa.",
+    "visual": {
+      "arquivo": "az/personagens/Knight.glb",
+      "cor": "#9A77B4",
+      "escala": 1,
+      "slot": "cabeca",
+      "no": "Knight_Helmet"
+    }
+  },
+  {
+    "id": "aljava-de-linho-cru",
+    "nome": "Aljava de Linho Cru",
+    "tipo": "acessório",
+    "familia": "aljava",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "prado",
+    "descricao": "A trama prende o fundo ao tirante.",
+    "visual": {
+      "arquivo": "az/personagens_itens/quiver.glb",
+      "cor": "#AD9270",
+      "escala": 0.79,
+      "slot": "costas"
+    }
+  },
+  {
+    "id": "aljava-do-varal-da-estalagem",
+    "nome": "Aljava do Varal da Estalagem",
+    "tipo": "acessório",
+    "familia": "aljava",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "estrada",
+    "descricao": "O tecido grosso vem de um varal antigo.",
+    "visual": {
+      "arquivo": "az/personagens_itens/quiver.glb",
+      "cor": "#91A3BD",
+      "escala": 0.85,
+      "slot": "costas"
+    }
+  },
+  {
+    "id": "aljava-de-peles-de-salgueiro",
+    "nome": "Aljava de Peles de Salgueiro",
+    "tipo": "acessório",
+    "familia": "aljava",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "rio",
+    "descricao": "O revestimento deixa a chuva escorrer.",
+    "visual": {
+      "arquivo": "az/personagens_itens/quiver.glb",
+      "cor": "#B0A995",
+      "escala": 0.8,
+      "slot": "costas"
+    }
+  },
+  {
+    "id": "aljava-do-coletor-de-galhos",
+    "nome": "Aljava do Coletor de Galhos",
+    "tipo": "acessório",
+    "familia": "aljava",
+    "raridade": "comum",
+    "rar": {"k": "comum", "n": "Comum"},
+    "bonus": {"def": 2},
+    "onde": "floresta",
+    "descricao": "A borda grossa serve de apoio na mata.",
+    "visual": {
+      "arquivo": "az/personagens_itens/quiver.glb",
+      "cor": "#819CA1",
+      "escala": 0.86,
+      "slot": "costas"
+    }
+  },
+  {
+    "id": "aljava-das-amarras-azuis",
+    "nome": "Aljava das Amarras Azuis",
+    "tipo": "acessório",
+    "familia": "aljava",
+    "raridade": "incomum",
+    "rar": {"k": "incomum", "n": "Incomum"},
+    "bonus": {"def": 4},
+    "onde": "lagoa",
+    "descricao": "Duas amarras azuis ajustam a presilha.",
+    "visual": {
+      "arquivo": "az/personagens_itens/quiver.glb",
+      "cor": "#D09E83",
+      "escala": 0.81,
+      "slot": "costas"
+    }
+  },
+  {
+    "id": "aljava-dos-rebites-de-cal",
+    "nome": "Aljava dos Rebites de Cal",
+    "tipo": "acessório",
+    "familia": "aljava",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"def": 7},
+    "onde": "ruina",
+    "descricao": "Pequenos pontos claros marcam a costura.",
+    "visual": {
+      "arquivo": "az/personagens_itens/quiver.glb",
+      "cor": "#A27778",
+      "escala": 0.87,
+      "slot": "costas"
+    }
+  },
+  {
+    "id": "aljava-da-torre-do-relento",
+    "nome": "Aljava da Torre do Relento",
+    "tipo": "acessório",
+    "familia": "aljava",
+    "raridade": "raro",
+    "rar": {"k": "raro", "n": "Raro"},
+    "bonus": {"def": 7},
+    "onde": "castelo",
+    "descricao": "A peça longa evita que as hastes se prendam.",
+    "visual": {
+      "arquivo": "az/personagens_itens/quiver.glb",
+      "cor": "#B58067",
+      "escala": 0.82,
+      "slot": "costas"
+    }
+  },
+  {
+    "id": "aljava-do-estandarte-caido",
+    "nome": "Aljava do Estandarte Caído",
+    "tipo": "acessório",
+    "familia": "aljava",
+    "raridade": "épico",
+    "rar": {"k": "epico", "n": "Épico"},
+    "bonus": {"def": 11},
+    "onde": "ruina",
+    "descricao": "Uma faixa de tecido antigo cobre a boca.",
+    "visual": {
+      "arquivo": "az/personagens_itens/quiver.glb",
+      "cor": "#9A77B4",
+      "escala": 0.88,
+      "slot": "costas"
+    }
+  }
+]
