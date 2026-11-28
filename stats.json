@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-28T18:54",
+ "geradoEm": "2026-11-28T19:52",
  "relogioVila": {
   "dia": 26,
-  "hora": 18
+  "hora": 19
  },
  "moradores": 52,
  "novosDoDia": [
@@ -14,31 +14,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 55,
-   "xp": 150535,
+   "xp": 150782,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 55,
-   "xp": 150382,
+   "xp": 150630,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 55,
-   "xp": 150349,
+   "xp": 150596,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 55,
-   "xp": 150347,
+   "xp": 150595,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 55,
-   "xp": 150321,
+   "xp": 150569,
    "titulo": "Lenda"
   }
  ],
@@ -461,11 +461,11 @@
   "@gabrielcamuzzatonegretti": {
    "nome": "@gabrielcamuzzatonegretti",
    "profissao": "cavaleiro",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 116,
-   "def": 64,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 118,
+   "def": 65,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1338,15 +1338,15 @@
   "@aloha.midia": {
    "nome": "@aloha.midia",
    "profissao": "cacador",
-   "nivel": 5,
-   "hp": 49,
-   "hpMax": 90,
-   "atq": 24,
-   "def": 7,
+   "nivel": 6,
+   "hp": 100,
+   "hpMax": 100,
+   "atq": 26,
+   "def": 10,
    "bArma": 7,
    "bSec": 1,
    "bEsc": 2,
-   "bCapa": 0,
+   "bCapa": 2,
    "longe": false,
    "guerreiro": false,
    "mana": null,
@@ -1356,15 +1356,15 @@
   "@kaio_a0": {
    "nome": "@kaio_a0",
    "profissao": "padeiro",
-   "nivel": 5,
-   "hp": 90,
-   "hpMax": 90,
-   "atq": 18,
-   "def": 5,
+   "nivel": 6,
+   "hp": 100,
+   "hpMax": 100,
+   "atq": 20,
+   "def": 8,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
-   "bCapa": 0,
+   "bCapa": 2,
    "longe": false,
    "guerreiro": false,
    "mana": null,
@@ -1373,6 +1373,12 @@
   }
  },
  "eventosUltimas24h": [
+  {
+   "quando": 1795905226900,
+   "quem": "@aloha.midia",
+   "tipo": "vitoria",
+   "texto": "@aloha.midia e os amigos acertaram de longe um goblin da estrada e ganharam uma bolsa de moedas."
+  },
   {
    "quando": 1795902346900,
    "quem": "@aloha.midia",
@@ -1438,12 +1444,6 @@
    "quem": "@itrapped_____",
    "tipo": "queda",
    "texto": "@itrapped_____ escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
-  },
-  {
-   "quando": 1795817406620,
-   "quem": "@itrapped_____",
-   "tipo": "vitoria",
-   "texto": "@itrapped_____ e os amigos venceram um javali teimoso e ganharam uma presa de javali."
   }
  ]
 }
