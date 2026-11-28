@@ -1,0 +1,12 @@
+/* Tela maior (Dr. 28/11): a busca fica fora do mapa e o jogo ocupa o espaço que sobra.
+   Vale só na página normal; cinema, abertura e Modo Diretor seguem com as regras deles. */
+@media (min-width:861px){
+  body:not(.cinema):not(.abertura):not(.dir-rodando) .wrap{grid-template-columns:minmax(0,1fr) 300px}
+  body:not(.cinema):not(.abertura):not(.dir-rodando) .map{aspect-ratio:auto;height:calc(100vh - 24px);min-height:420px;max-height:calc((100vw - 348px)*1.05)}
+}
+@media (max-width:860px){
+  body:not(.cinema):not(.abertura):not(.dir-rodando) .map{height:clamp(320px,60svh,680px);min-height:0;margin-inline:-16px;width:calc(100% + 32px);max-width:calc(100% + 32px);border-inline:0;border-radius:0}
+  .side .busca-box.recolhida #abreBusca{width:100%}
+  .side .busca-box .busca-ideia{display:none}
+  .side .busca-box .results{max-height:32svh;overflow:auto;overscroll-behavior:contain}
+}
