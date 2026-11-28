@@ -44,20 +44,39 @@ NPCS = [("npc-ema", "Ema", "fazendeiro"), ("npc-tiao", "Tião", "ferreiro"), ("n
 NPCS = [{"id": i, "nome": n, "profissao": p, "joinedAt": EPOCH - 30 * 24 * HORA_MS, "npc": True, "fundador": True,
          "sexo": "f" if n in ("Ema", "Dona Zefa", "Nina", "Lia") else "m"} for i, n, p in NPCS]
 
-# ---- VILA_CAP = CASAS.length (mesma conta da página) ----
-_LUG_REL = {"praca": (0, 0, 9, 9), "taverna": (-10.5, -10.5, 5, 4.5), "ferraria": (10.5, -10.5, 5, 4.5), "capela": (-10.5, 10.5, 5, 5),
-            "mercado": (10.5, 10.5, 5, 4), "torre": (17.5, 3.5, 4, 4), "campo": (-21, 10.5, 12, 5), "muralha": (24.5, -3.5, 5, 3)}
-def _casas():
-    pred = [_LUG_REL[k] for k in ["taverna", "ferraria", "capela", "mercado", "torre", "campo", "muralha"]]
-    n = 0
-    for i in range(-5, 5):
-        for j in range(-5, 5):
-            cx, cz = 7 * i + 3.5, 7 * j + 3.5
-            if math.hypot(cx, cz) < 9: continue
-            if any(abs(cx - o[0]) < o[2] / 2 + 3.6 and abs(cz - o[1]) < o[3] / 2 + 3.6 for o in pred): continue
-            n += 2
-    return n
-VILA_CAP = _casas()
+VILA_CAP = 20  # Limite de moradores reais por vila, igual ao jogo.
+CAPACIDADE_ANTIGA = 176  # CASAS.length no jogo, usada na fundação histórica.
+DATA_REDISTRIBUICAO = 1795884660000  # 28/11/2026 às 13h51 de Brasília.
+
+def nome_vila(indice):
+    ciclo, posicao = divmod(indice, len(VILAS_NOMES))
+    nome = VILAS_NOMES[posicao]
+    return f"{nome} {ciclo + 1}" if ciclo else nome
+
+def chegada_morador(m):
+    hora = m.get("hora")
+    return m.get("joinedAt") or (
+        EPOCH + ((m.get("dia") or 1) - 1) * 24 * HORA_MS
+        + ((7 if hora is None else hora) - 7) * HORA_MS
+    )
+
+def ordem_chegada(m):
+    return chegada_morador(m), _units(m["id"])
+
+def preservar_fundacoes(moradores):
+    """Fixa o nome que o jogo já exibe antes de ordenar ou retirar moradores."""
+    antigos = sorted(
+        (m for m in moradores if not m.get("npc")), key=chegada_morador
+    )
+    for k, m in enumerate(antigos):
+        if (m.get("fundadorVila") or m.get("fundador")) and not m.get("vilaFundada"):
+            if chegada_morador(m) <= DATA_REDISTRIBUICAO:
+                m["vilaFundada"] = nome_vila(1 + k // CAPACIDADE_ANTIGA)
+    for k, m in enumerate(sorted(antigos, key=ordem_chegada)):
+        if m.get("fundadorVila") or m.get("fundador"):
+            m["fundadorVila"] = True
+            if not m.get("vilaFundada"):
+                m["vilaFundada"] = nome_vila(k // VILA_CAP)
 
 def _units(s):
     b = s.encode("utf-16-le")
@@ -116,22 +135,29 @@ def carregar_moradores(caminho):
     j = json.load(io.open(caminho, encoding="utf-8"))
     out = []
     for m in j.get("moradores", []):
-        if m.get("fundador"): continue
+        if m.get("npc"): continue
+        chegada = chegada_morador(m)
         out.append({"id": m["id"], "nome": m["nome"], "nomeCompleto": m.get("nomeCompleto") or "", "sexo": m.get("sexo") or "?",
-                    "profissao": m["profissao"], "joinedAt": m.get("joinedAt") or EPOCH, "npc": False,
+                    "profissao": m["profissao"], "joinedAt": chegada, "npc": False,
                     "missoes": m.get("missoes") or [], "discreto": bool(m.get("discreto"))})
     return out
 
 def todos(moradores, now_ms=None):
     now = time.time() * 1000 if now_ms is None else now_ms
-    reais = sorted([m for m in moradores if m["joinedAt"] <= now], key=lambda m: m["joinedAt"])
+    reais = sorted(
+        (m for m in moradores if not m.get("npc") and m["joinedAt"] <= now),
+        key=ordem_chegada,
+    )
     lista = [dict(m, vi=0, slot=i) for i, m in enumerate(NPCS)]
-    lista += [dict(m, vi=1 + k // VILA_CAP, slot=k % VILA_CAP) for k, m in enumerate(reais)]
+    for k, m in enumerate(reais):
+        vi, slot = divmod(k, VILA_CAP)
+        if vi == 0:
+            slot += len(NPCS)
+        lista.append(dict(m, vi=vi, slot=slot))
     return lista
 
 def n_vilas(moradores, now_ms=None):
-    n = len([m for m in todos(moradores, now_ms) if not m["npc"]])
-    return 1 + max(1, math.ceil(n / VILA_CAP))
+    return todos(moradores, now_ms)[-1]["vi"] + 1
 
 def eventos_de(m, now_ms=None):
     now = time.time() * 1000 if now_ms is None else now_ms
@@ -259,7 +285,7 @@ def estado_resumido(m, moradores, w, now_ms=None, tem_taverna=None, tem_muralha=
     nv = n_vilas(moradores, now_ms)
     me = next((z for z in todos(moradores, now_ms) if z["id"] == m["id"]), None)
     vi = me["vi"] if me else 1
-    minha = VILAS_NOMES[vi % len(VILAS_NOMES)]
+    minha = nome_vila(vi)
     if tem_taverna is None: tem_taverna = (vi == 0)
     if tem_muralha is None: tem_muralha = (vi == 0)
     guarda = m["profissao"] in ("soldado", "cavaleiro", "arqueiro")
@@ -277,7 +303,7 @@ def estado_resumido(m, moradores, w, now_ms=None, tem_taverna=None, tem_muralha=
     if h == 12: return {"chave": "almoco", "acao": "almoçando na taverna" if tem_taverna else "almoçando ao redor da fogueira", "lugar": "Taverna" if tem_taverna else "Praça da Fogueira", "vila": minha}
     if 13 <= h < 18 and nv > 1 and hash32(m["id"] + "visita" + str(dia)) % 4 == 0:
         outra = (vi + 1 + hash32(m["id"] + str(dia)) % (nv - 1)) % nv
-        nome_outra = VILAS_NOMES[outra % len(VILAS_NOMES)]
+        nome_outra = nome_vila(outra)
         if h == 13: return {"chave": "visita", "acao": "a caminho de " + nome_outra, "lugar": "estrada", "vila": nome_outra}
         if h == 17: return {"chave": "visita", "acao": "voltando de " + nome_outra, "lugar": "estrada", "vila": minha}
         return {"chave": "visita", "acao": "visitando a praça de " + nome_outra, "lugar": "Praça da Fogueira", "vila": nome_outra}

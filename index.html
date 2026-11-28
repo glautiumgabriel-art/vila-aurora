@@ -440,12 +440,12 @@ const LUG_REL = {
 const VILAS_NOMES=["Vila Aurora","Pinheiral","Pedra Alta","Vale das Brumas","Porto do Rio","Serra do Sol","Campo Dourado","Lagoa Azul","Colina do Vento","Bosque Velho","Ponte Nova","Monte Claro"];
 const VILAS_POS=[[0,0],[0,-110],[-118,0],[0,110],[118,0],[-118,-110],[118,-110],[-118,110],[118,110],[0,-220],[-236,0],[0,220],[236,0],[-236,-110],[236,-110],[-236,110],[236,110],[-118,-220],[118,-220],[-118,220],[118,220]];
 const vilasCache=[];
-function vila(v){ let c=vilasCache[v]; if(c) return c; const pos=VILAS_POS[v%VILAS_POS.length], volta=Math.floor(v/VILAS_POS.length); const cx=pos[0]+volta*472, cz=pos[1]; const L={};
+function vila(v){ let c=vilasCache[v]; if(c) return c; const pos=VILAS_POS[v%VILAS_POS.length], volta=Math.floor(v/VILAS_POS.length); const cx=pos[0]+volta*590, cz=pos[1]; const L={};
   for(const k in LUG_REL){ const o=LUG_REL[k]; L[k]=Object.assign({},o,{x:o.x+cx,z:o.z+cz}); }
   if(v>0){ L.rio={x:cx+44,z:cz+10,w:6,h:6,nome:"Lagoa"}; }
   c={i:v,cx,cz,nome:VILAS_NOMES[v%VILAS_NOMES.length]+(v>=VILAS_NOMES.length?" "+(Math.floor(v/VILAS_NOMES.length)+1):""),L}; vilasCache[v]=c; return c; }
 const LUG=vila(0).L;
-function nVilas(){ const n=todos().filter(m=>!m.npc).length; return 1+Math.max(1,Math.ceil(n/VILA_CAP)); }
+function nVilas(){ return (todos().at(-1)?.vi ?? 0)+1; }
 // gênero: o campo "sexo" do moradores.json ("f"/"m") manda; NPCs femininos pela lista de nomes
 const NPC_F=["Ema","Dona Zefa","Nina","Lia","Rainha Isolda"];
 function ehMulher(m){ return !!m&&(m.sexo==="f"||(m.sexo!=="m"&&m.npc&&NPC_F.includes(m.nome))); }
@@ -517,8 +517,27 @@ const NPCS = [
 ].map((n,i)=>Object.assign({joinedAt:EPOCH-30*24*HORA_MS,npc:true,fundador:true,sexo:["Ema","Dona Zefa","Nina","Lia"].includes(n.nome)?"f":"m"},n));
 let MORADORES=[];
 let todosCache=null, todosCacheT=0;
-function todos(){ const now=agoraMundo(); if(todosCache&&now-todosCacheT<3000) return todosCache; const reais=MORADORES.filter(m=>m.joinedAt<=now).sort((a,b)=>a.joinedAt-b.joinedAt);
-  const lista=NPCS.map((m,i)=>Object.assign({},m,{vi:0,slot:i})).concat(reais.map((m,k)=>Object.assign({},m,{vi:1+Math.floor(k/VILA_CAP),slot:k%VILA_CAP}))); todosCache=lista; todosCacheT=now; return lista; }
+const LIMITE_POR_VILA=20;
+const DATA_REDISTRIBUICAO=Date.parse("2026-11-28T13:51:00-03:00");
+function todos(){
+  const now=agoraMundo();
+  if(todosCache&&now>=todosCacheT&&now-todosCacheT<3000) return todosCache;
+  const reais=MORADORES.filter(m=>m.joinedAt<=now).sort((a,b)=>a.joinedAt-b.joinedAt);
+  const fundacoesAntigas=new Map();
+  reais.forEach((m,k)=>{
+    if(m.fundadorVila&&!m.vilaFundada&&m.joinedAt<=DATA_REDISTRIBUICAO)
+      fundacoesAntigas.set(m.id,vila(1+Math.floor(k/CASAS.length)).nome);
+  });
+  reais.sort((a,b)=>a.joinedAt-b.joinedAt || (a.id<b.id?-1:a.id>b.id?1:0));
+  // NPCs fixos da capital têm lotes próprios e não fazem parte do cadastro do robô.
+  todosCache=NPCS.map((m,slot)=>({...m,vi:0,slot})).concat(reais.map((m,k)=>{
+    const vi=Math.floor(k/LIMITE_POR_VILA);
+    const slot=k%LIMITE_POR_VILA+(vi===0?NPCS.length:0);
+    return {...m,vi,slot,vilaFundada:m.vilaFundada||fundacoesAntigas.get(m.id)||""};
+  }));
+  todosCacheT=now;
+  return todosCache;
+}
 
 // ---------- casas em anéis (cresce sem limite) ----------
 const ocupadasRel=Object.values(LUG_REL).map(l=>({x:l.x,z:l.z,w:l.w+4,h:l.h+4})).concat([{x:30,z:9,w:10,h:10}]);
@@ -527,7 +546,9 @@ const CASAS=[]; (function(){ const pred=["taverna","ferraria","capela","mercado"
   for(let i=-5;i<5;i++) for(let j=-5;j<5;j++){ const cx=7*i+3.5, cz=7*j+3.5; if(Math.hypot(cx,cz)<9) continue; if(pred.some(o=>Math.abs(cx-o.x)<o.w/2+3.6&&Math.abs(cz-o.z)<o.h/2+3.6)) continue;
     CASAS.push([cx-1.45,cz]); CASAS.push([cx+1.45,cz]); }
   CASAS.sort((a,b)=>(Math.hypot(a[0],a[1])-Math.hypot(b[0],b[1]))); })();
-const VILA_CAP=CASAS.length;            // moradores por vila; a próxima vila nasce quando esta enche
+function fundadorDaVila(V,lista=todos()){
+  return lista.find(m=>m.fundadorVila&&(m.vilaFundada||vila(m.vi).nome)===V.nome);
+}
 function vilaDe(i){ const l=todos(); return vila(l[i]?l[i].vi:0); }
 function casaDe(i){ const l=todos(); const m=l[i]; const V=vila(m?m.vi:0); const slot=m?m.slot:0; const c=CASAS[slot%CASAS.length]; return {x:c[0]+V.cx, z:c[1]+V.cz, w:2.4, h:2.6, vila:V, slot}; }
 // ---------- mapa de ocupação: ninguém (morador parado, bicho, goblin) fica em cima de prédio, cabana, poço ou castelo ----------
@@ -541,7 +562,15 @@ const ARV_RAIO=0.9, arvCache=new Map();
 function arvoresDe(V){ const n=(V.arvores||[]).length; let c=arvCache.get(V.i); if(!c||c.n!==n){ c={n,l:(V.arvores||[]).map(a=>({x:a.position.x,z:a.position.z,w:ARV_RAIO,h:ARV_RAIO}))}; arvCache.set(V.i,c); } return c.l; }
 function desviaB(V,x,z){ const bs=footprints(V).concat(cabanasDe(V),arvoresDe(V)); for(let it=0;it<4;it++){ let b=null; for(const o of bs){ if(Math.abs(x-o.x)<o.w&&Math.abs(z-o.z)<o.h){ b=o; break; } } if(!b) break; const dx=x-b.x, dz=z-b.z; const px=b.w-Math.abs(dx), pz=b.h-Math.abs(dz); if(px<pz) x=b.x+(dx<0?-1:1)*(b.w+0.05); else z=b.z+(dz<0?-1:1)*(b.h+0.05); } return {x,z}; }
 function desvia(V,x,z){ for(let it=0;it<4;it++){ const b=ocupado(V,x,z); if(!b) break; const dx=x-b.x, dz=z-b.z; const px=b.w-Math.abs(dx), pz=b.h-Math.abs(dz); if(px<pz) x=b.x+(dx<0?-1:1)*(b.w+0.05); else z=b.z+(dz<0?-1:1)*(b.h+0.05); } return {x,z}; }
-function livre(x,z,folga){ for(let v=0;v<VILAS_POS.length;v++){ const V=vila(v); if(Math.abs(x-V.cx)<50&&Math.abs(z-V.cz)<50) return false; } return true; }
+function livre(x,z,folga){
+  for(let v=0;v<VILAS_POS.length;v++){
+    const V=vila(v);
+    if(Math.abs(x-V.cx)<50&&Math.abs(z-V.cz)<50) return false;
+    const liga=ligacaoDaVila(V);
+    if(liga&&Math.abs(x-liga.x)<liga.w/2+folga&&Math.abs(z-liga.z)<liga.d/2+folga) return false;
+  }
+  return true;
+}
 function noite(h){ return h<6||h>=20; }
 
 // ---------- estado do morador (determinístico pela hora) ----------
@@ -551,11 +580,15 @@ const OBRAS=[["campo",120,"Campo de trigo"],["taverna",600,"Taverna"],["mina",90
 const TAXA_OBRA={lenhador:3,mineiro:3,construtor:3,explorador:1.5,cacador:1.2}; const ALIMENTA=new Set(["fazendeiro","pescador","pastor","padeiro","cozinheiro","cacador"]);
 const ecoCache=new Map();
 function horasTrab(m,now){ return Math.max(0,(now-m.joinedAt)/HORA_MS)*10/24; }
-function economiaDe(V){ const now=agoraMundo(); const k=V.i+":"+Math.floor(now/15000); let e=ecoCache.get(k); if(e) return e;
-  const lista=todos(); const meus=[]; lista.forEach((m,i)=>{ if(vilaDe(i).i===V.i) meus.push(m); });
-  if(V.i===0){ e={obra:1e9,madeira:1e9,comida:1e9,n:meus.length,construido:k2=>true,casas:meus.length,fase:OBRAS.length,progresso:1,proxima:null,bonus:1}; ecoCache.set(k,e); return e; }
+function producaoDosMoradores(meus,now){
   const alim=meus.filter(m=>ALIMENTA.has(m.profissao)).length; const bonus=1+0.6*Math.min(1,(3*alim)/Math.max(1,meus.length));
   let obra=0, madeira=0, comida=0; meus.forEach(m=>{ const h=horasTrab(m,now); obra+=h*(TAXA_OBRA[m.profissao]||1)*bonus; madeira+=h*(m.profissao==="lenhador"?4:0.6); comida+=h*(ALIMENTA.has(m.profissao)?3:0); });
+  return {obra,madeira,comida,bonus};
+}
+function economiaDe(V){ const now=agoraMundo(); const k=V.i+":"+Math.floor(now/15000); let e=ecoCache.get(k); if(e) return e;
+  const meus=todos().filter(m=>m.vi===V.i);
+  if(V.i===0){ e={obra:1e9,madeira:1e9,comida:1e9,n:meus.length,construido:k2=>true,casas:meus.length,fase:OBRAS.length,progresso:1,proxima:null,bonus:1}; ecoCache.set(k,e); return e; }
+  const {obra,madeira,comida,bonus}=producaoDosMoradores(meus,now);
   let fase=0; while(fase<OBRAS.length&&obra>=OBRAS[fase][1]) fase++; const ant=fase>0?OBRAS[fase-1][1]:0; const prox=fase<OBRAS.length?OBRAS[fase]:null; const progresso=prox?(obra-ant)/(prox[1]-ant):1;
   const casas=Math.floor(madeira/20);
   e={obra:Math.floor(obra),madeira:Math.floor(madeira),comida:Math.floor(comida),n:meus.length,fase,progresso,proxima:prox,casas,bonus,construido:k2=>OBRAS.findIndex(o=>o[0]===k2)<fase}; ecoCache.set(k,e); return e; }
@@ -1096,7 +1129,7 @@ function cronica(w){
     else if(h>=7&&h<=21 && r()<.10){ texto=pick(r,["Capitão Rufo provocou Mestre Olavo na praça: \"magia não segura muralha\". Olavo respondeu com uma faísca no chapéu dele.","Tião e Brás discutiram de novo sobre quem faz a melhor picareta. A vila inteira parou para ver.","Juca jura que Teo derrubou a árvore dele de propósito. Os dois não se falam até o jantar.","Esqueletos da Vila Sombria tentaram uma emboscada na estrada de Pinheiral. Os guardas espantaram todos.","Uma sombra da Vila Sombria rondou o Campo do Norte. Ninguém viu de onde veio.","Dona Zefa e Seu Abel brigaram pelo preço das ervas no mercado. Acabou em risada."]); vil=/Sombria/.test(texto); }
     else if(h<6){ texto=pick(r,["Os guardas fazem a ronda com tochas na muralha.","Histórias na fogueira até tarde: ninguém quer ir dormir.","O ferreiro ainda martela na forja de madrugada.","Corujas na Floresta Velha. Metade da vila dorme, a outra metade vigia.","O rio corre em silêncio enquanto o turno da noite troca de guarda."]); }
     else if(h===7&&lista.some(m=>!m.npc)){ const reais=lista.filter(m=>!m.npc&&!m.discreto); const m=pick(r,reais.length?reais:lista.filter(z=>!z.npc)); texto=generoTxt(m,"Morador","Moradora")+" do dia: "+m.nome+". Hoje a vila inteira fica de olho nele."; }
-    else if(nVilas()>1 && r()<.3){ const ia=Math.floor(r()*lista.length), a=lista[ia]; const va=vilaDe(ia); let ib=Math.floor(r()*lista.length); if(vilaDe(ib).i===va.i) ib=(ib+VILA_CAP)%lista.length; const b=lista[ib]; const vb=vilaDe(ib); const en=pick(r,ENCONTROS); texto=en.t.replace(/{a}/g,a.nome).replace(/{b}/g,b.nome).replace(/{va}/g,va.nome).replace(/{vb}/g,vb.nome); vil=!!en.briga; if(a.discreto||b.discreto){ const m=pick(r,lista.filter(z=>!z.discreto)); texto=m.nome+" "+pick(r,(PROF[m.profissao]||PROF.bardo).feitos)+"."; vil=false; } }
+    else if(nVilas()>1 && r()<.3){ const ia=Math.floor(r()*lista.length), a=lista[ia]; const va=vilaDe(ia); let ib=Math.floor(r()*lista.length); if(vilaDe(ib).i===va.i) ib=lista.findIndex(m=>m.vi!==va.i); const b=lista[ib]; const vb=vilaDe(ib); const en=pick(r,ENCONTROS); texto=en.t.replace(/{a}/g,a.nome).replace(/{b}/g,b.nome).replace(/{va}/g,va.nome).replace(/{vb}/g,vb.nome); vil=!!en.briga; if(a.discreto||b.discreto){ const m=pick(r,lista.filter(z=>!z.discreto)); texto=m.nome+" "+pick(r,(PROF[m.profissao]||PROF.bardo).feitos)+"."; vil=false; } }
     else { const m=pick(r,lista.filter(z=>!z.discreto)); const p=PROF[m.profissao]||PROF.bardo; const eq=equipamentoDe(m); texto=m.nome+" "+pick(r,p.feitos)+(r()<.3&&eq.principal?" empunhando "+eq.principal.nome.toLowerCase()+".":"."); }
     out.push({d,h,texto,vil});
   }
@@ -1256,11 +1289,30 @@ function construirExploracao(V, grupo){
     return {...modelo,x,z,vagas};
   });
 }
+function ligacaoDaVila(V){
+  if(V.i===0) return null;
+  if(V.ligacao) return V.ligacao;
+  // Uma ligação por vila, pelo povoado anterior mais próximo no mesmo eixo.
+  let anterior=null, menor=Infinity;
+  for(let i=0;i<V.i;i++){
+    const A=vila(i);
+    if(A.cx!==V.cx&&A.cz!==V.cz) continue;
+    const distancia=Math.abs(A.cx-V.cx)+Math.abs(A.cz-V.cz);
+    if(distancia<menor){ anterior=A; menor=distancia; }
+  }
+  if(!anterior) return null;
+  const horizontal=anterior.cz===V.cz, trecho=menor-70;
+  V.ligacao={destino:anterior.i,w:horizontal?trecho:3.2,d:horizontal?3.2:trecho,
+    x:(anterior.cx+V.cx)/2,z:(anterior.cz+V.cz)/2};
+  return V.ligacao;
+}
 function construirVila(V){ if(vilasConstruidas.has(V.i)) return; vilasConstruidas.add(V.i); const L=V.L, cx=V.cx, cz=V.cz; const P=V.pred={}; const corVila=[0xd94040,0x3b7dd8,0x3fa34d,0xf0c030,0x8a4fd6,0xf08a2a,0x2fb5b0,0xe35c99][V.i%8];
   function grupo(k){ const g=new THREE.Group(); scene.add(g); P[k]=g; return g; }
   construirExploracao(V,grupo("exploracao"));
   // ruas em grade (terra batida sobre a grama)
   const ruas=grupo("ruas"); const mRua=mat(0xb49466,{roughness:1}); if(V.i===0) ruasAurora.construir(ruas); else { RUAS.forEach(r0=>{ faixa(72,1.7,cx,cz+r0,mRua,ruas); faixa(1.7,72,cx+r0,cz,mRua,ruas); }); faixa(90,3.2,cx+9,cz,M.terra,ruas); faixa(3.2,88,cx,cz,M.terra,ruas); }
+  const liga=ligacaoDaVila(V);
+  if(liga) V.estrada={destino:liga.destino,malha:faixa(liga.w,liga.d,liga.x,liga.z,M.terra,ruas)};
   // praça + fogueira (estágio 0: sempre)
   caminhos.pracadas.push({x:cx,z:cz}); const pr=grupo("praca"); const praca=new THREE.Mesh(new THREE.CircleGeometry(5.8,40),mat(0x7c6642,{roughness:1})); praca.rotation.x=-Math.PI/2; praca.position.set(cx,0.04,cz); praca.receiveShadow=true; pr.add(praca);
   const fg=new THREE.Group(); fg.position.set(cx,0,cz); pr.add(fg);
@@ -1665,7 +1717,27 @@ function armaBase(tipo,r,nivel){ switch(tipo){ case "arco": return arco(r,nivel)
 const equipCache=new Map();
 const ARMAS=new Set(["espada","adaga","arco","machado"]);
 function vilaTemFerreiro(m){ const l=todos(); const me=l.find(z=>z.id===m.id); if(!me) return false; if(me.vi===0) return true; return economiaDe(vila(me.vi)).construido("ferraria") && l.some(z=>z.vi===me.vi && z.profissao==="ferreiro" && xpDe(z).nivel>=2); }
-function equipamentoDe(m){ const x=xpDe(m); const ferr=vilaTemFerreiro(m); const PR=premiosDe(m); const k=m.id+":"+x.nivel+":"+(ferr?1:0)+":"+PR.n; let e=equipCache.get(k); if(e) return e;
+// Conserva o acesso à forja que já existia quando as vilas foram redistribuídas.
+let forjaAntes=null;
+function tinhaForjaAntes(m){
+  if(m.npc||m.joinedAt>DATA_REDISTRIBUICAO) return false;
+  if(!forjaAntes){
+    forjaAntes=new Set();
+    const inscritos=MORADORES.filter(p=>p.joinedAt<=DATA_REDISTRIBUICAO)
+      .sort((a,b)=>a.joinedAt-b.joinedAt);
+    const obraFerraria=OBRAS.find(o=>o[0]==="ferraria")[1];
+    // O agrupamento anterior usava a quantidade de lotes como capacidade.
+    for(let i=0;i<inscritos.length;i+=CASAS.length){
+      const grupo=inscritos.slice(i,i+CASAS.length);
+      if(producaoDosMoradores(grupo,DATA_REDISTRIBUICAO).obra>=obraFerraria &&
+         grupo.some(p=>p.profissao==="ferreiro"&&nivelEm(p,DATA_REDISTRIBUICAO)>=2)){
+        grupo.forEach(p=>forjaAntes.add(p.id));
+      }
+    }
+  }
+  return forjaAntes.has(m.id);
+}
+function equipamentoDe(m){ const x=xpDe(m); const ferr=vilaTemFerreiro(m)||tinhaForjaAntes(m); const PR=premiosDe(m); const k=m.id+":"+x.nivel+":"+(ferr?1:0)+":"+PR.n; let e=equipCache.get(k); if(e) return e;
   const p=PROF[m.profissao]||PROF.bardo; const r=rnd("eq:"+m.id); const principalTodo=arma(p.arma,r,x.nivel); const escTodo=efeitoItem(escudo(r,x.nivel)); const secTodo=efeitoItem(espada(r,x.nivel,r()<0.5)); const capaTodo=nomeCor(r);
   const ehArma=ARMAS.has(p.arma); const principal=(!ehArma||(ferr&&x.nivel>=2))?principalTodo:null; const esc=ferr&&((p.escudo&&x.nivel>=3)||(x.nivel>=5&&hash(m.id+"esc")%2===0))?escTodo:null; const secund=ferr&&!p.escudo&&x.nivel>=4&&hash(m.id+"sec")%5<3?secTodo:null; const capa=x.nivel>=6?capaTodo:null;
   let capaF=capa, principalF=principal; if(PR.recrutador) capaF={c:0xffd24a,n:"dourada de "+rotRecrutador(m),premio:true};
@@ -1811,7 +1883,7 @@ function estatuas(lista){ lista.forEach((m,i)=>{ if(m.npc||!premiosDe(m).estatua
     cyl(0.75,0.85,0.7,M.pedra,0,0.35,0,g,10); cyl(0.62,0.62,0.12,M.pedraEsc,0,0.76,0,g,10);
     const b=boneco(m); b.userData.mixer&&b.userData.mixer.update(0.4); b.traverse(o=>{ if(o.isMesh){ o.material=new THREE.MeshStandardMaterial({color:0xb9b2a5,roughness:0.85,metalness:0.05}); o.userData.id=m.id; } if(o.isSprite) o.visible=false; }); b.scale.setScalar(1.25); b.position.y=0.82; g.add(b);
     ESTATUAS.set(m.id,g); }); }
-function placasFundador(lista){ for(let v=0;v<nVilas();v++){ const V=vila(v); if(!V.pred) continue; const f=lista.find(m=>m.vi===v&&m.fundadorVila); if(!f||V.placaFundador) continue; const g=new THREE.Group(); g.position.set(V.cx-4.6,0,V.cz-5.2); scene.add(g); cyl(0.55,0.65,0.5,M.pedra,0,0.25,0,g,8); box(0.3,1.4,0.3,M.pedraEsc,0,1.2,0,g); predio("flag_yellow",0.35,0.2,3.6,0,g); const r=rotulo("👑 "+f.nome,0,2.4,0,3.6,"#ffe9b0"); scene.remove(r); g.add(r); r.userData.prioridade=1; V.placaFundador=g; } }
+function placasFundador(lista){ for(let v=0;v<nVilas();v++){ const V=vila(v); if(!V.pred) continue; const f=fundadorDaVila(V,lista); if(!f||V.placaFundador) continue; const g=new THREE.Group(); g.position.set(V.cx-4.6,0,V.cz-5.2); scene.add(g); cyl(0.55,0.65,0.5,M.pedra,0,0.25,0,g,8); box(0.3,1.4,0.3,M.pedraEsc,0,1.2,0,g); predio("flag_yellow",0.35,0.2,3.6,0,g); const r=rotulo("👑 "+f.nome,0,2.4,0,3.6,"#ffe9b0"); scene.remove(r); g.add(r); r.userData.prioridade=1; V.placaFundador=g; } }
 window.addEventListener("kaykit-personagens",()=>{ try{ REALEZA.forEach(b=>scene.remove(b)); const nR=REALEZA.length; REALEZA.length=0; if(nR){ REALEZA_REFAZ=true; criaRealeza(); REALEZA_REFAZ=false; } ESTATUAS.forEach(g=>scene.remove(g)); ESTATUAS.clear(); estatuas(todos()); if(typeof atualizaCard==="function") atualizaCard(true); }catch(e){ console.warn("troca dos bonecos",e); } });
 let REALEZA_REFAZ=false;
 function criaRealeza(){ if(REALEZA.length) return; const V=vila(0); if(!V.realezaPos) return; [["Rei Aurélio","m",-1.6,260,170],["Rainha Isolda","f",1.6,240,190]].forEach(([nome,sx,dx,atq,def])=>{ const b=boneco({id:"real-"+nome,nome,profissao:sx==="f"?"mago":"cavaleiro",sexo:sx,npc:true,joinedAt:EPOCH-900*24*HORA_MS,realeza:{cor:sx==="f"?0x7a2fb5:0xb3202a}}); b.position.set(V.realezaPos.x+dx,0.3,V.realezaPos.z); b.scale.setScalar(1.12); b.userData.realeza={nome,hp:2500,atq,def,nivel:100}; b.userData.play("Idle"); scene.add(b); REALEZA.push(b); }); if(REALEZA_REFAZ) return; const T=V.realezaPos; [-1.6,1.6].forEach(dx=>{ const g=new THREE.Group(); g.position.set(T.x+dx,0.3,T.z-0.9); scene.add(g); box(1.1,0.55,0.9,mat(0x7a2a1a),0,0.27,0,g); box(1.1,1.3,0.18,mat(0x7a2a1a),0,1.0,-0.4,g); box(0.95,0.4,0.6,mat(0xb3202a),0,0.62,0.05,g); for(const sx of [-0.5,0.5]){ box(0.12,0.9,0.7,mat(0x5a1a10),sx,0.6,0.08,g); } const c=new THREE.Mesh(geo("Sphere",[0.08,6,5]),mat(0xffd24a,{metalness:0.8,roughness:0.3})); c.position.set(0,1.72,-0.4); g.add(c); }); }
@@ -1844,10 +1916,11 @@ function fundeVila(V){ if(!V.pred||V.fundida||!THREE.BufferGeometryUtils) return
     fixos.forEach(gr=>{ gr.updateMatrixWorld(true); gr.traverse(o=>{ if(o.userData.trilhaAurora||!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||ex.has(o)||Array.isArray(o.material)||!o.visible||o.userData.fundida) return; let p=o.parent, ok=true; while(p&&p!==gr){ if(!p.visible||ex.has(p)){ ok=false; break; } p=p.parent; } if(!ok) return; const gp=geoPlana(o,o.matrixWorld); if(!gp) return; const k=o.material.uuid+(o.castShadow?"s":"")+(o.receiveShadow?"r":""); if(!porMat.has(k)) porMat.set(k,{mat:o.material,cast:o.castShadow,rec:o.receiveShadow,geos:[],objs:[]}); const e=porMat.get(k); e.geos.push(gp); e.objs.push(o); }); });
     porMat.forEach(e=>{ const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(e.geos,false); if(!mg) return; mg.computeBoundingSphere(); const m=new THREE.Mesh(mg,e.mat); m.castShadow=e.cast; m.receiveShadow=e.rec; m.userData.fundida=true; m.raycast=()=>{}; bucket.add(m); FUSAO.antes+=e.objs.length; FUSAO.depois++; e.objs.forEach(o=>{ o.visible=false; }); });
   }catch(e){ console.warn("fusão",V.nome,e); } }
-function reconstroiCasas(){ caminhos.limparCasas(); const lista=todos(); for(let v=0;v<nVilas();v++)vila(v).portasBichos=[]; placasFundador(lista); criaRealeza(); estatuas(lista); if(casasInst){ casasInst.forEach(i=>scene.remove(i)); } casasInst=[]; casasN=lista.length; if(!casasN) return;
+function reconstroiCasas(){ caminhos.limparCasas(); const lista=todos(); for(let v=0;v<nVilas();v++)vila(v).portasBichos=[]; criaRealeza(); if(casasInst){ casasInst.forEach(i=>scene.remove(i)); } casasInst=[]; casasN=lista.length; if(!casasN) return;
   caminhos.protegerVilas(Array.from({length:nVilas()},(_,i)=>vila(i)));
   criaSombria();
   for(let v=0;v<nVilas();v++){ construirVila(vila(v)); if(!/[?&]semfusao=1/.test(location.search)) fundeVila(vila(v)); }
+  placasFundador(lista); estatuas(lista);
   if(!/[?&]semfusao=1/.test(location.search)) setTimeout(fundeSoltos,1500); setTimeout(paisagem.refletirMargens,1000);
   const col=new THREE.Color(); const niveis=lista.map(m=>xpDe(m).nivel); casasNiveis=niveis.join(",")+"|"+lista.map((m,i)=>temCasa(casaDe(i).vila,casaDe(i).slot)?1:0).join("");
   const madeira=[], pedra=[], tendas=[], cercas=[];
@@ -1968,7 +2041,7 @@ function cliqueEstrutura(hit){ { let o=hit.object; while(o&&!(o.userData&&o.user
   { const L=d.V.L[d.k]||d.V.L.praca; seguindo=false; VILA_ATUAL=d.V.i; travaEm({x:L.x,z:L.z},d.k==="campo"||d.k==="floresta"?24:18,0.95); } mostraLugar(d.V,d.k); }
 function fichaInvasao(){ const iv=invasaoEm(agoraMundo()); if(!iv) return; const T=INV_TIPOS[iv.tipo]; $("lugarBox").hidden=false; $("lugarTitulo").textContent="⚔️ "+T.n+" · invasão em "+iv.vila; $("lugarDesc").textContent="Criaturas que vieram de fora da vila. A vila inteira largou o trabalho para lutar."; $("lugarAgora").innerHTML='<b>Agora:</b> lutando na praça de '+iv.vila+'<div class="barra"><span>HP</span><div class="meter"><i class="hp" style="width:'+vidaInvasao(iv)+'%"></i></div><span>'+vidaInvasao(iv)+'%</span></div>'; $("lugarLista").innerHTML=""; $("lugarObra").textContent=iv.nomes.slice(0,4).join(", ")+(iv.n>4?" e mais "+(iv.n-4):"")+" estão defendendo a vila."; }
 function cartaoSombria(){ $("lugarBox").hidden=false; $("lugarTitulo").textContent="🏴 Vila Sombria"; $("lugarDesc").textContent="A vila do mal, perto de Pinheiral. Ninguém mora lá: só esqueletos que guardam um baú roubado das vilas."; const ds=decisoesMontadas().sort((a,b)=>b.ini-a.ini); const d=ds[0]; $("lugarAgora").innerHTML="<b>Agora:</b> "+(d?(agoraMundo()<d.ini?d.vila+" decide hoje às 21:30 se ataca ou foge":agoraMundo()<d.fim?(d.vencedora==="ATACAR"?d.vila+" está atacando a Vila Sombria!":"saqueando "+d.vila):resultadoDecisao(d)):"4 esqueletos de guarda e tochas roxas acesas"); $("lugarLista").innerHTML=""; $("lugarObra").textContent="💬 Quando aparecer a pergunta no Instagram, comente ATACAR ou FUGIR."; }
-function cartaoVila(V){ const eco=economiaDe(V); const lista=todos(); const mor=lista.filter(m=>m.vi===V.i&&!m.npc); const fund=mor.find(m=>m.fundadorVila); $("lugarBox").hidden=false; $("lugarTitulo").textContent="🏘️ "+V.nome; $("lugarDesc").textContent=(V.i===0?"Vila central, com o castelo do Rei Aurélio e da Rainha Isolda. ":"")+(fund?"Fundada por "+fund.nome+". ":"")+mor.length+(mor.length===1?" morador":" moradores")+".";
+function cartaoVila(V){ const eco=economiaDe(V); const lista=todos(); const mor=lista.filter(m=>m.vi===V.i&&!m.npc); const fund=fundadorDaVila(V,lista); $("lugarBox").hidden=false; $("lugarTitulo").textContent="🏘️ "+V.nome; $("lugarDesc").textContent=(V.i===0?"Vila central, com o castelo do Rei Aurélio e da Rainha Isolda. ":"")+(fund?"Fundada por "+fund.nome+". ":"")+mor.length+(mor.length===1?" morador":" moradores")+".";
   $("lugarAgora").innerHTML="<b>Agora:</b> "+(V.i>0?"madeira "+eco.madeira+", "+comidaTxt(V,eco)+(eco.proxima?" · construindo "+eco.proxima[2]+" ("+Math.round(eco.progresso*100)+"%)":" · tudo construído"):"a capital do reino: feira, ferraria e castelo");
   const ul=$("lugarLista"); ul.innerHTML=""; mor.filter(m=>!m.discreto).slice(-8).reverse().forEach(m=>ul.appendChild(botaoMorador(m))); { const dc=decisaoDaVila(V.i); if(dc) $("lugarAgora").innerHTML+='<div class="small premio">🗳️ Decisão de vocês: '+dc.vencedora+' ('+dc.a+' × '+dc.b+') · '+dc.status+'</div>'; } $("lugarObra").textContent="Toque num nome para ver o personagem."; }
 function irParaVila(i){ const V=vila(i); if(!V) return; VILA_ATUAL=i; seguindo=false; TRAVA={x:V.cx,z:V.cz+2}; orb.alvo.set(V.cx,0,V.cz+2); orb.rAlvo=matchMedia("(max-width:860px)").matches?82:66; orb.phiAlvo=0.6; GIRA=true; const sv=$("selVila"); if(sv) sv.value=String(i); cartaoVila(V); }
@@ -2142,7 +2215,7 @@ function aplicaRotulos(){ const manter=new Set(); if(BATALHA&&BATALHA.titulo) ma
   scene.children.forEach(o=>{ if(o.isSprite&&o.material&&o.material.map&&!manter.has(o)&&(ROTULOS==="0"||ROTULOS==="foco")){ o.visible=false; } });
   if(ROTULOS==="0"||ROTULOS==="foco") ROTULOS_3D.forEach(o=>{ if(!manter.has(o)) o.visible=false; });
   if(ROTULOS==="foco"){ bonecos.forEach(b=>{ if(b.userData.nome) b.userData.nome.visible=(b.userData.nome===nomeSel); }); } }
-function selecionar(id,manual){ if(manual){ TRAVA=null; GIRA_OFF(); } if(selecionado!==id) histSig=""; selecionado=id; seguindo=true; if(manual) fixarSelecao(); if(!camFixa){ zoomSeLonge(26); } visiveis.add(id); { const mm=todos().find(z=>z.id===id); if(mm) VILA_ATUAL=mm.vi||0; } const li=todos(); const ii=li.findIndex(m=>m.id===id); if(ii>=0){ const e=estado(li[ii],ii,mundo()); if(!e.dentro){ orb.alvo.set(e.x,1,e.z); orb.target.copy(orb.alvo); } } atualizaCard(true); if(manual) registrarTrilha("visita",id); }
+function selecionar(id,manual){ if(manual){ TRAVA=null; GIRA_OFF(); } if(selecionado!==id) histSig=""; selecionado=id; seguindo=true; if(manual) fixarSelecao(); if(!camFixa){ zoomSeLonge(26); } visiveis.add(id); { const mm=todos().find(z=>z.id===id); if(mm) VILA_ATUAL=mm.vi||0; } const li=todos(); const ii=li.findIndex(m=>m.id===id); if(ii>=0){ const e=estado(li[ii],ii,mundo()); orb.alvo.set(e.x,1,e.z); orb.target.copy(orb.alvo); } atualizaCard(true); if(manual) registrarTrilha("visita",id); }
 let cardId=null, histSig="";
 function tsVila(ts){ return quandoHumano(ts); }
 const ACOES_LOCAIS={
@@ -2212,10 +2285,10 @@ function atualizaCard(forca){
 (function(){ const d=$("dica"); if(!d) return; if(MOBILE) d.textContent="Arraste para girar · pinça para aproximar · toque num morador ou prédio"; const some=()=>{ d.style.transition="opacity .6s"; d.style.opacity="0"; setTimeout(()=>{ d.hidden=true; },700); }; setTimeout(some,5000); canvas.addEventListener("pointerdown",some,{once:true}); })();
 $("lugarFechar").addEventListener("click",()=>{ $("lugarBox").hidden=true; if(realce) realce.visible=false; irParaVila(VILA_ATUAL); $("lugarBox").hidden=true; });
 $("btnSeguir").addEventListener("click",()=>{ seguindo=true; fixarSelecao(); zoomSeLonge(26); });
-function botaoMorador(m){ const b=document.createElement("button"); b.type="button"; const p=PROF[m.profissao]||PROF.bardo; const x=xpDe(m); b.innerHTML="<span></span> <span>· "+nomeProf(m)+" · nv "+x.nivel+(m.npc?" · NPC":"")+"</span>"; b.firstChild.textContent=m.nome; b.firstChild.style.color="inherit"; b.addEventListener("click",()=>selecionar(m.id,true)); return b; }
+function botaoMorador(m){ const b=document.createElement("button"); b.type="button"; const p=PROF[m.profissao]||PROF.bardo; const x=xpDe(m); b.innerHTML="<span></span> <span>· "+nomeProf(m)+" · nv "+x.nivel+(m.npc?" · NPC":"")+"</span>"; b.lastChild.append(" · "+vila(m.vi).nome); b.firstChild.textContent=m.nome; b.firstChild.style.color="inherit"; b.addEventListener("click",()=>selecionar(m.id,true)); return b; }
 let assinaturaLista="";
 function renderLista(){ const moradores=todos().filter(m=>!m.npc).slice(-40);
- const proxima=todos().length+"|"+moradores.map(m=>[m.id,m.nome,nomeProf(m),xpDe(m).nivel,m.discreto].join("~")).join("|");
+ const proxima=todos().length+"|"+moradores.map(m=>[m.id,m.nome,nomeProf(m),xpDe(m).nivel,m.vi,m.discreto].join("~")).join("|");
  if(proxima===assinaturaLista) return; assinaturaLista=proxima; const r=$("listaMoradores"); r.innerHTML=""; const l=todos().filter(m=>!m.npc); const ld=l.slice(-40).reverse(); ld.filter(m=>!m.discreto).concat(ld.filter(m=>m.discreto)).forEach(m=>r.appendChild(botaoMorador(m))); $("listaNota").textContent=(l.length>40?"Mostrando os 40 mais recentes de "+l.length+". ":"")+"Cada @ que segue a página vira um morador, sozinho. Cada seguidor vira um personagem, e os comentários mudam o jogo."; }
 $("busca").addEventListener("input",()=>{
   const q=$("busca").value.trim().toLowerCase().replace(/^@/,""); const r=$("resultados"); r.innerHTML="";
@@ -2281,7 +2354,7 @@ function placaNome(chave){ const o=nomeOficial(chave); return o?"nome dado por "
 function renderVozes(){ const box=$("vozesBox"), ol=$("vozesLista"); if(!box||!ol) return; if(!RANKING.length){ box.hidden=true; return; } box.hidden=false; ol.innerHTML=""; RANKING.slice(0,10).forEach(r=>{ const li=document.createElement("li"); const m=todos().find(z=>semAcento(z.nome)===semAcento(r.nome)); li.textContent=r.nome+" · "+(r.comentarios||0)+(r.comentarios===1?" comentário":" comentários"); if(m&&!m.discreto){ li.style.cursor="pointer"; li.addEventListener("click",()=>selecionar(m.id,true)); } ol.appendChild(li); }); }
 function renderPlacar(){ const el=$("placarFaccoes"); if(!el) return; if(!FACCOES||!FACCOES.placar){ el.hidden=true; return; } const P=FACCOES.placar; const c=+P.CASTELO||0, f=+P.FLORESTA||0; el.hidden=false; el.textContent="🏰 "+c+" × "+f+" 🌲"; el.title="Placar das facções: Castelo × Floresta"; }
 async function carregaMoradores(){ try{ const inicio=performance.now(); const antecipada=primeiraLista; primeiraLista=null; const pronta=antecipada && await antecipada; const r=pronta?.ok?pronta:MODO_TESTE?await fetch("moradores-teste.json",{cache:"no-store"}):await buscaDado("moradores.json"); if(!r.ok) throw 0; const j=await r.json(); if(!Array.isArray(j.moradores)) throw 0; sincronizaRelogio(r,inicio); dadosVersao=j.atualizadoEm||null;
-    MORADORES=j.moradores.filter(m=>!m.npc).map(m=>({id:m.id, nome:m.nome, nomeCompleto:m.nomeCompleto||"", sexo:m.sexo||"?", profissao:m.profissao, joinedAt:m.joinedAt||D(m.dia||1,m.hora), exemplo:!!m.exemplo, convidou:Array.isArray(m.convidou)?m.convidou.slice():[], convidadoPor:m.convidadoPor||"", fundadorVila:!!(m.fundador||m.fundadorVila), vilaFundada:m.vilaFundada||"", discreto:!!m.discreto, premios:Array.isArray(m.premios)?m.premios.map(x=>x&&x.k).filter(Boolean):[], missoes:Array.isArray(m.missoes)?m.missoes.slice():[], titulos:Array.isArray(m.titulos)?m.titulos.slice():[], presentes:Array.isArray(m.presentes)?m.presentes.slice():[], faccao:String(m.faccao||"").toUpperCase(), semRivalidade:!!m.semRivalidade, lado:String(m.lado||"").toLowerCase()==="vilao"?"vilao":"", papelVilao:String(m.papelVilao||""), vilaoEm:String(m.viraVilaoEm||"")})); MORADORES.forEach(aplicaIdeia); }catch(e){ return; } todosCache=null; ecoCache.clear(); xpCache.clear(); equipCache.clear(); carregaDecisoes(); carregaExtras();
+    MORADORES=j.moradores.filter(m=>!m.npc).map(m=>({id:m.id, nome:m.nome, nomeCompleto:m.nomeCompleto||"", sexo:m.sexo||"?", profissao:m.profissao, joinedAt:m.joinedAt||D(m.dia||1,m.hora), exemplo:!!m.exemplo, convidou:Array.isArray(m.convidou)?m.convidou.slice():[], convidadoPor:m.convidadoPor||"", fundadorVila:!!(m.fundador||m.fundadorVila), vilaFundada:m.vilaFundada||"", discreto:!!m.discreto, premios:Array.isArray(m.premios)?m.premios.map(x=>x&&x.k).filter(Boolean):[], missoes:Array.isArray(m.missoes)?m.missoes.slice():[], titulos:Array.isArray(m.titulos)?m.titulos.slice():[], presentes:Array.isArray(m.presentes)?m.presentes.slice():[], faccao:String(m.faccao||"").toUpperCase(), semRivalidade:!!m.semRivalidade, lado:String(m.lado||"").toLowerCase()==="vilao"?"vilao":"", papelVilao:String(m.papelVilao||""), vilaoEm:String(m.viraVilaoEm||"")})); MORADORES.forEach(aplicaIdeia); }catch(e){ return; } todosCache=null; forjaAntes=null; cabCache.clear(); ecoCache.clear(); xpCache.clear(); equipCache.clear(); carregaDecisoes(); carregaExtras();
   reconstroiCasas(); renderLista(); renderCronica(); const sel=todos().filter(m=>!m.npc&&!m.discreto); if(sel.length&&!selecionado){ selecionado=sel[sel.length-1].id; const li=todos(); const ii=li.findIndex(m=>m.id===selecionado); if(ii>=0){ const c=casaDe(ii); VILA_ATUAL=c.vila.i; iniciaIntroCam(c.vila); } atualizaCard(true); } }
 const VILA_URL=decodeURIComponent((location.search.match(/[?&]vila=([^&]+)/)||[])[1]||"").toLowerCase();
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) carregaMoradores(); });
@@ -2307,7 +2380,7 @@ if(!(MODO_CINEMA||MODO_ABERTURA||MODO_SEGREDO||PARAM_CAM)){
   }});
   registrarTrilha=window.criarTrilha({primeiroPasso:comunidade.mostrar, abrirBusca(){ $("busca").value=""; abreBusca(true); $("buscaBox").scrollIntoView({block:"center"}); },somLigado:()=>musicaLigada});
 }
-if(window.__V)Object.assign(__V,{caminhos,passeio,BICHOS,ovelhas,vila,animaBichos,mundo,SOMBRIA,lutaNoMapa,roteiroSombrio,INVG,animaInvasao,invasaoEm,
+if(window.__V)Object.assign(__V,{casaDe,fundadorDaVila,agoraMundo,orb,caminhos,passeio,BICHOS,ovelhas,vila,animaBichos,mundo,SOMBRIA,lutaNoMapa,roteiroSombrio,INVG,animaInvasao,invasaoEm,
   rotasMoradores:rotinaMoradores.diagnostico, passoMoradores(t){tempoMoradores=t;rotinaMoradores.atualizar(todos(),t);}});
 window.vilaDiretor=criarDiretor({scene,camera,renderer,paisagem,canvas,sol,hemi,amb,lua,
     modeloBau:()=>modeloBau(false),
