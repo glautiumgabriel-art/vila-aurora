@@ -113,6 +113,85 @@ try:
 except Exception:
     pass
 
+SEMENTE_FRONTEIRA = "vila-aurora-fronteira-v1"
+MARCO_FRONTEIRA = 1795888800000
+DIA_MS = 86400000
+VILAS_ANTIGAS = 3
+BORDA_OESTE = -480
+LARGURA_REGIAO = 144
+NOMES_REGIOES = ("Bosque dos Marcos", "Colinas do Vigia", "Prado das Pedras",
+                 "Passo dos Pinheiros", "Vale da Sentinela", "Descida do Carvalho")
+ZONAS_REGIOES = ("floresta", "ruina", "prado", "estrada", "pomar", "floresta")
+
+
+def regiao(indice):
+    """Mesmo mapa de jogo/mundo-vila.js."""
+    sorte = hash32(f"{SEMENTE_FRONTEIRA}:{indice}")
+    leste = BORDA_OESTE - (indice - 1) * LARGURA_REGIAO
+    x = leste - LARGURA_REGIAO // 2
+    saida = MARCO_FRONTEIRA + (indice - 1) * 6 * DIA_MS + (60 + sorte % 15) * 60000
+    volta, nome = divmod(indice - 1, len(NOMES_REGIOES))
+    vila = VILAS_ANTIGAS + indice - 1
+    return {
+        "id": indice, "nome": NOMES_REGIOES[nome] + (f" {volta + 1}" if volta else ""),
+        "leste": leste, "oeste": leste - LARGURA_REGIAO, "x": x, "z": 0, "fundo": 288,
+        "saida": saida, "chegada": saida + 60000,
+        "percurso": {"x": leste + 24, "z": 0, "bordaX": leste},
+        "vila": vila, "capacidade": VILA_CAP, "estradaDe": vila - 1,
+        "achados": {"onde": ZONAS_REGIOES[nome], "x": x - 53, "z": 0},
+        "relevo": {"modelo": "hills_" + "ABC"[sorte % 3], "x": x + sorte % 23 - 11,
+                   "z": 81 + sorte % 38},
+        "arvore": "tree_A" if sorte % 2 else "tree_B",
+    }
+
+
+def total_regioes(agora):
+    ultimo = int((agora - MARCO_FRONTEIRA) // (6 * DIA_MS)) + 1
+    if ultimo <= 0:
+        return 0
+    return ultimo if agora >= regiao(ultimo)["chegada"] else ultimo - 1
+
+
+def aberturas(agora, moradores):
+    reais = sum(not m.get("npc") and chegada_morador(m) <= agora for m in moradores)
+    relogio = total_regioes(agora)
+    necessidade = max(0, (reais + VILA_CAP - 1) // VILA_CAP - VILAS_ANTIGAS - relogio)
+    return {"relogio": relogio, "necessidade": necessidade}
+
+
+def regioes(agora, moradores=()):
+    abertas = sum(aberturas(agora, moradores).values())
+    return [regiao(i) for i in range(1, abertas + 1)]
+
+
+def expedicao(indice, agora, moradores):
+    r = regiao(indice)
+    lider = next((m["id"] for m in sorted(moradores, key=ordem_chegada)
+                  if not m.get("npc") and not m.get("discreto") and chegada_morador(m) <= r["saida"]), "npc-teo")
+    percurso = r["percurso"]
+    f = max(0, 1 - abs(agora - r["chegada"]) / (r["chegada"] - r["saida"]))
+    return {**r, "lider": lider,
+            "pos": {"x": percurso["x"] + (percurso["bordaX"] - percurso["x"]) * f, "z": percurso["z"]}}
+
+
+def regiao_do_achado(onde, dia, saida, moradores=()):
+    if dia % 2:
+        return None
+    largura = len(ZONAS_REGIOES)
+    ciclos, resto = divmod(sum(aberturas(saida, moradores).values()), largura)
+    posicoes = [i for i, zona in enumerate(ZONAS_REGIOES, 1) if zona == onde]
+    ultimas = [i for i in posicoes if i <= resto]
+    regulares = ciclos * len(posicoes)
+    quantidade = regulares + len(ultimas)
+    if not quantidade:
+        return None
+    i = hash32(f"{SEMENTE_FRONTEIRA}:achado:{dia}") % quantidade
+    if i < regulares:
+        ciclo, posicao = divmod(i, len(posicoes))
+        return regiao(ciclo * largura + posicoes[posicao])
+    return regiao(ciclos * largura + ultimas[i - regulares])
+
+
 def mundo(now_ms=None):
     """Relógio do MUNDO (luz, rotina, clima, evento do dia, Crônica): hora real de Brasília desde a v34. Dia 1 = 03/11/2026."""
     now = time.time() * 1000 if now_ms is None else now_ms

@@ -1,5 +1,5 @@
 /* Pintura e geometria da Vila Aurora. Todas as posições usam as unidades do mapa. */
-function criarPaisagem(scene, renderer, rnd, nav) {
+function criarPaisagem(scene, renderer, rnd, nav, oesteOriginal=-1150) {
   const tempo = {value: 0}, dia = {value: 1};
   const corCeu = {value: new THREE.Color(0x92c8d5)};
   const dirSol = {value: new THREE.Vector3(.5,.7,.4)}, corNevoa = {value: new THREE.Color(0xc9d5cd)}, faixaNevoa = {value: new THREE.Vector2(60,220)};
@@ -33,15 +33,27 @@ function criarPaisagem(scene, renderer, rnd, nav) {
     tex.encoding=THREE.sRGBEncoding; tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); return tex;
   }
   const relva=textura("grama"), trilha=textura("trilha");
-  const base=new THREE.PlaneGeometry(2300,1500,160,120); base.rotateX(-Math.PI/2);
-  const pos=base.attributes.position, tons=[],c=new THREE.Color();
-  for(let i=0;i<pos.count;i++){
-    const x=pos.getX(i),z=pos.getZ(i);
-    const v=Math.sin(x*.088+Math.cos(z*.19))+Math.sin(z*.077+x*.04);
-    c.setRGB(.84+v*.055,.93+v*.018,.78-v*.055); tons.push(c.r,c.g,c.b);
-    base.attributes.uv.setXY(i,x/11,z/11);
+  function soloGeometria(oeste,leste,norte,sul,nx,nz,fronteira){
+    const base=new THREE.PlaneGeometry(leste-oeste,sul-norte,nx,nz);
+    base.rotateX(-Math.PI/2);
+    base.translate((oeste+leste)/2,0,(norte+sul)/2);
+    const pos=base.attributes.position, tons=[],c=new THREE.Color();
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i);
+      let z=pos.getZ(i);
+      if(fronteira){
+        // Alinha as bordas laterais de parcelas vizinhas e deixa o eixo da estrada plano.
+        const margem=Math.pow(Math.abs(z)/(sul-norte)*2,6);
+        z+=margem*(10*Math.sin(x*.053)+7*Math.sin(x*.119));
+        pos.setZ(i,z);
+      }
+      const v=Math.sin(x*.088+Math.cos(z*.19))+Math.sin(z*.077+x*.04);
+      c.setRGB(.84+v*.055,.93+v*.018,.78-v*.055); tons.push(c.r,c.g,c.b);
+      base.attributes.uv.setXY(i,x/11,z/11);
+    }
+    base.setAttribute("color",new THREE.Float32BufferAttribute(tons,3));
+    return base;
   }
-  base.setAttribute("color",new THREE.Float32BufferAttribute(tons,3));
   const matChao=new THREE.MeshLambertMaterial({map:relva,vertexColors:true});
   matChao.onBeforeCompile=s=>{
     s.vertexShader="varying vec2 vChao;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n vChao=position.xz;");
@@ -50,8 +62,15 @@ function criarPaisagem(scene, renderer, rnd, nav) {
       diffuseColor.rgb*=mix(vec3(.80,.95,.86),vec3(1.12,1.07,.80),smoothstep(.22,.78,m1*.62+m2*.38));
       diffuseColor.rgb*=.92+.16*m3;`);
   };
-  const chao=new THREE.Mesh(base,matChao);
-  chao.position.y=-.018; chao.receiveShadow=true; scene.add(chao);
+  function terreno(oeste,leste,norte,sul,parent,nx=12,nz=24){
+    const chao=new THREE.Mesh(soloGeometria(oeste,leste,norte,sul,nx,nz,parent!==scene),matChao);
+    chao.position.y=-.018;
+    chao.receiveShadow=parent===scene;
+    parent.add(chao);
+    return chao;
+  }
+  const colunas=Math.round((1150-oesteOriginal)/2300*160);
+  terreno(oesteOriginal,1150,-750,750,scene,colunas,120);
   const terra=new THREE.MeshLambertMaterial({map:trilha,side:THREE.DoubleSide,transparent:true,depthWrite:false});
   terra.onBeforeCompile=s=>{
     s.vertexShader="attribute vec2 beira;varying vec2 vBeira;varying vec2 vTrilha;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n vBeira=beira;vTrilha=(modelMatrix*vec4(position,1.)).xz;");
@@ -284,7 +303,7 @@ function criarPaisagem(scene, renderer, rnd, nav) {
   }
   // O reflexo por cubo saiu: custava seis desenhos da cena por espelho e borrava em ângulo raso.
   function refletirMargens(){}
-  return {plantar,cultivar,caminho,trilhaLivre,centroRio,refletirMargens,tempo,atualizar(t,luz,ceu){
+  return {ceuVisivel(visivel){sky.visible=visivel;},plantar,cultivar,caminho,terreno,trilhaLivre,centroRio,refletirMargens,tempo,atualizar(t,luz,ceu){
     tempo.value=t;dia.value=Math.max(0,Math.min(1,luz));corCeu.value.copy(ceu);
     if(!luzDoSol) scene.traverse(o=>{if(!luzDoSol&&o.isDirectionalLight&&o.castShadow)luzDoSol=o;});
     if(luzDoSol) dirSol.value.copy(luzDoSol.position).sub(luzDoSol.target.position).normalize();
