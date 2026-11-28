@@ -1,10 +1,10 @@
 {
- "geradoEm": "2026-11-28T15:52",
+ "geradoEm": "2026-11-28T16:51",
  "relogioVila": {
   "dia": 26,
-  "hora": 15
+  "hora": 16
  },
- "moradores": 53,
+ "moradores": 52,
  "novosDoDia": [
   "@aloha.midia",
   "@kaio_a0"
@@ -12,33 +12,33 @@
  "nivelMaisAlto": 55,
  "maisAltos": [
   {
-   "nome": "@iamvictoriamenezes",
-   "nivel": 55,
-   "xp": 150830,
-   "titulo": "Lenda"
-  },
-  {
    "nome": "@dudabsl_",
    "nivel": 55,
-   "xp": 150630,
+   "xp": 150030,
    "titulo": "Lenda"
   },
   {
-   "nome": "@laryssapsouza",
+   "nome": "@iamvictoriamenezes",
    "nivel": 55,
-   "xp": 150045,
+   "xp": 149878,
+   "titulo": "Lenda"
+  },
+  {
+   "nome": "@dudabrisolaa_",
+   "nivel": 55,
+   "xp": 149844,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 55,
-   "xp": 149874,
+   "xp": 149843,
    "titulo": "Lenda"
   },
   {
-   "nome": "@adriana.g.santana",
+   "nome": "@glautiumgabriel",
    "nivel": 55,
-   "xp": 149865,
+   "xp": 149817,
    "titulo": "Lenda"
   }
  ],
@@ -52,20 +52,6 @@
   },
   {
    "entre": [
-    "@arthur594938",
-    "@dz.pzz"
-   ],
-   "forca": 2
-  },
-  {
-   "entre": [
-    "@dz.pzz",
-    "@leolindo6.7"
-   ],
-   "forca": 2
-  },
-  {
-   "entre": [
     "@ea_millyyxz.1",
     "@itrapped_____"
    ],
@@ -74,7 +60,21 @@
   {
    "entre": [
     "@ea_millyyxz.1",
-    "@nankhumwaemmanuel"
+    "@leolindo6.7"
+   ],
+   "forca": 2
+  },
+  {
+   "entre": [
+    "@felipz_xz",
+    "@leolindo6.7"
+   ],
+   "forca": 2
+  },
+  {
+   "entre": [
+    "@itrapped_____",
+    "@jose_zzw07"
    ],
    "forca": 2
   }
@@ -82,8 +82,15 @@
  "maioresDesafetos": [
   {
    "entre": [
-    "@dudabsl_",
-    "@kaiobentopereira"
+    "@_rai.la.ne_",
+    "@dudabrisolaa_"
+   ],
+   "forca": 2
+  },
+  {
+   "entre": [
+    "@dassow_djony",
+    "@isaac.jmy"
    ],
    "forca": 2
   },
@@ -96,24 +103,17 @@
   },
   {
    "entre": [
-    "@luizin_hz0",
-    "@manuellax7x"
+    "@isaac.jmy",
+    "@livia.maria31"
    ],
    "forca": 2
   },
   {
    "entre": [
-    "@__niedison",
-    "@danielaugustobiesso"
+    "@luizin_hz0",
+    "@manuellax7x"
    ],
-   "forca": 1
-  },
-  {
-   "entre": [
-    "@__niedison",
-    "@dz.pzz"
-   ],
-   "forca": 1
+   "forca": 2
   }
  ],
  "montados": [
@@ -175,13 +175,14 @@
   "explorador": 4,
   "ferreiro": 4,
   "padeiro": 4,
-  "pescador": 3,
-  "cozinheiro": 2,
   "comerciante": 2,
   "cacador": 2,
+  "pescador": 2,
   "pastor": 2,
   "curandeiro": 1,
   "mineiro": 1,
+  "cozinheiro": 1,
+  "cabeleireiro": 1,
   "alquimista": 1,
   "arqueiro": 1,
   "lenhador": 1
@@ -924,22 +925,6 @@
    "guerreiro": true,
    "mana": null
   },
-  "@dz.pzz": {
-   "nome": "@dz.pzz",
-   "profissao": "pescador",
-   "nivel": 40,
-   "hp": 440,
-   "hpMax": 440,
-   "atq": 89,
-   "def": 42,
-   "bArma": 2,
-   "bSec": 1,
-   "bEsc": 0,
-   "bCapa": 2,
-   "longe": false,
-   "guerreiro": false,
-   "mana": null
-  },
   "@ea_millyyxz.1": {
    "nome": "@ea_millyyxz.1",
    "profissao": "fazendeiro",
@@ -959,11 +944,11 @@
   "@felipz_xz": {
    "nome": "@felipz_xz",
    "profissao": "ferreiro",
-   "nivel": 20,
-   "hp": 240,
-   "hpMax": 240,
-   "atq": 49,
-   "def": 24,
+   "nivel": 21,
+   "hp": 250,
+   "hpMax": 250,
+   "atq": 51,
+   "def": 25,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1023,13 +1008,13 @@
   "@aloha.midia": {
    "nome": "@aloha.midia",
    "profissao": "cacador",
-   "nivel": 3,
-   "hp": 70,
-   "hpMax": 70,
-   "atq": 19,
-   "def": 3,
+   "nivel": 4,
+   "hp": 80,
+   "hpMax": 80,
+   "atq": 22,
+   "def": 4,
    "bArma": 7,
-   "bSec": 0,
+   "bSec": 1,
    "bEsc": 0,
    "bCapa": 0,
    "longe": false,
@@ -1039,11 +1024,11 @@
   "@kaio_a0": {
    "nome": "@kaio_a0",
    "profissao": "padeiro",
-   "nivel": 3,
-   "hp": 70,
-   "hpMax": 70,
-   "atq": 14,
-   "def": 3,
+   "nivel": 4,
+   "hp": 80,
+   "hpMax": 80,
+   "atq": 16,
+   "def": 4,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -1055,10 +1040,16 @@
  },
  "eventosUltimas24h": [
   {
+   "quando": 1795893706900,
+   "quem": "@aloha.midia",
+   "tipo": "tarefa",
+   "texto": "@aloha.midia espantou uma galinha fujona do campo. Pequena vitória, grande orgulho."
+  },
+  {
    "quando": 1795890850900,
    "quem": "@kaio_a0",
-   "tipo": "queda",
-   "texto": "@kaio_a0 escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
+   "tipo": "tarefa",
+   "texto": "@kaio_a0 fez amizade com a vizinhança e aprendeu o caminho da praça."
   },
   {
    "quando": 1795851966620,
@@ -1105,8 +1096,8 @@
   {
    "quando": 1795817406620,
    "quem": "@itrapped_____",
-   "tipo": "queda",
-   "texto": "@itrapped_____ escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
+   "tipo": "vitoria",
+   "texto": "@itrapped_____ e os amigos venceram um javali teimoso e ganharam uma presa de javali."
   },
   {
    "quando": 1795815966620,

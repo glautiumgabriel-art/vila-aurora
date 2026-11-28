@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizadoEm": "2026-11-28T15:51",
+ "atualizadoEm": "2026-11-28T16:51",
  "observacao": "Seguidores reais do @vilaauroraoficial. Atualizado pelo robô de seguidores.",
  "moradores": [
   {
@@ -806,31 +806,6 @@
    "profissao": "cavaleiro",
    "joinedAt": 1794336903063,
    "faltas": 0
-  },
-  {
-   "id": "ig-dz.pzz",
-   "nome": "@dz.pzz",
-   "nomeCompleto": "",
-   "sexo": "?",
-   "profissao": "pescador",
-   "joinedAt": 1794718867722,
-   "faltas": 2,
-   "presentes": [
-    {
-     "item": "Anel do Rei Aurélio",
-     "tipo": "joia",
-     "raridade": "epico",
-     "post": "Df5t2d5BMWg",
-     "em": "2026-11-20T16:19"
-    },
-    {
-     "item": "Mapa Rasgado",
-     "tipo": "pista",
-     "raridade": "comum",
-     "post": "Dffra0ghmly",
-     "em": "2026-11-21T07:19"
-    }
-   ]
   },
   {
    "id": "ig-ea_millyyxz.1",
