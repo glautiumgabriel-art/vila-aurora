@@ -170,9 +170,6 @@
      "post": "DgA1QJ2RQle",
      "em": "2026-11-21T16:20"
     }
-   ],
-   "titulos": [
-    "Voz da Vila"
    ]
   },
   {
@@ -887,7 +884,10 @@
    "sexo": "?",
    "profissao": "padeiro",
    "joinedAt": 1795888330900,
-   "faltas": 0
+   "faltas": 0,
+   "titulos": [
+    "Voz da Vila"
+   ]
   }
  ]
 }
