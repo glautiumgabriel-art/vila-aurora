@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-28T21:51",
+ "geradoEm": "2026-11-28T22:51",
  "relogioVila": {
   "dia": 26,
-  "hora": 21
+  "hora": 22
  },
  "moradores": 52,
  "novosDoDia": [
@@ -14,31 +14,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 56,
-   "xp": 151280,
+   "xp": 151530,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
-   "nivel": 55,
-   "xp": 151128,
+   "nivel": 56,
+   "xp": 151378,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
-   "nivel": 55,
-   "xp": 151094,
+   "nivel": 56,
+   "xp": 151344,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
-   "nivel": 55,
-   "xp": 151093,
+   "nivel": 56,
+   "xp": 151343,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
-   "nivel": 55,
-   "xp": 151067,
+   "nivel": 56,
+   "xp": 151317,
    "titulo": "Lenda"
   }
  ],
@@ -237,11 +237,11 @@
   "@dudabrisolaa_": {
    "nome": "@dudabrisolaa_",
    "profissao": "cavaleiro",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 118,
-   "def": 67,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 120,
+   "def": 68,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -284,11 +284,11 @@
   "@glautiumgabriel": {
    "nome": "@glautiumgabriel",
    "profissao": "mineiro",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 119,
-   "def": 57,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 121,
+   "def": 58,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -302,11 +302,11 @@
   "@iamvictoriamenezes": {
    "nome": "@iamvictoriamenezes",
    "profissao": "explorador",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 120,
-   "def": 59,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 122,
+   "def": 60,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -360,11 +360,11 @@
   "@_williamg10": {
    "nome": "@_williamg10",
    "profissao": "bardo",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 122,
-   "def": 57,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 124,
+   "def": 58,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -595,11 +595,11 @@
   "@saviob._santos": {
    "nome": "@saviob._santos",
    "profissao": "ferreiro",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 117,
-   "def": 58,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 119,
+   "def": 59,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -759,11 +759,11 @@
   "@salomaojr31": {
    "nome": "@salomaojr31",
    "profissao": "soldado",
-   "nivel": 52,
-   "hp": 560,
-   "hpMax": 560,
-   "atq": 112,
-   "def": 64,
+   "nivel": 53,
+   "hp": 570,
+   "hpMax": 570,
+   "atq": 114,
+   "def": 65,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1046,11 +1046,11 @@
   "@rafael.strauch": {
    "nome": "@rafael.strauch",
    "profissao": "fazendeiro",
-   "nivel": 50,
-   "hp": 540,
-   "hpMax": 540,
-   "atq": 109,
-   "def": 54,
+   "nivel": 51,
+   "hp": 550,
+   "hpMax": 550,
+   "atq": 111,
+   "def": 55,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1284,11 +1284,11 @@
   "@gta6gamersbr": {
    "nome": "@gta6gamersbr",
    "profissao": "padeiro",
-   "nivel": 21,
-   "hp": 250,
-   "hpMax": 250,
-   "atq": 50,
-   "def": 29,
+   "nivel": 22,
+   "hp": 260,
+   "hpMax": 260,
+   "atq": 52,
+   "def": 30,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1349,11 +1349,11 @@
   "@aloha.midia": {
    "nome": "@aloha.midia",
    "profissao": "cacador",
-   "nivel": 6,
-   "hp": 100,
-   "hpMax": 100,
-   "atq": 26,
-   "def": 10,
+   "nivel": 7,
+   "hp": 110,
+   "hpMax": 110,
+   "atq": 28,
+   "def": 11,
    "bArma": 7,
    "bSec": 1,
    "bEsc": 2,
@@ -1384,6 +1384,12 @@
   }
  },
  "eventosUltimas24h": [
+  {
+   "quando": 1795913890900,
+   "quem": "@kaio_a0",
+   "tipo": "queda",
+   "texto": "@kaio_a0 escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
+  },
   {
    "quando": 1795912450900,
    "quem": "@kaio_a0",
@@ -1461,12 +1467,6 @@
    "quem": "@itrapped_____",
    "tipo": "vitoria",
    "texto": "@itrapped_____ venceram um goblin da estrada e ganharam uma bolsa de moedas."
-  },
-  {
-   "quando": 1795830366620,
-   "quem": "@itrapped_____",
-   "tipo": "vitoria",
-   "texto": "@itrapped_____ e os amigos venceram um cavalo selvagem."
   }
  ]
 }
