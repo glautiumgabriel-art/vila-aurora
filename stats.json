@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-29T01:51",
+ "geradoEm": "2026-11-29T02:51",
  "relogioVila": {
   "dia": 27,
-  "hora": 1
+  "hora": 2
  },
  "moradores": 52,
  "novosDoDia": [
@@ -14,31 +14,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 56,
-   "xp": 152280,
+   "xp": 152530,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 56,
-   "xp": 152128,
+   "xp": 152378,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 56,
-   "xp": 152094,
+   "xp": 152344,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 56,
-   "xp": 152093,
+   "xp": 152343,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 56,
-   "xp": 152067,
+   "xp": 152317,
    "titulo": "Lenda"
   }
  ],
@@ -872,11 +872,11 @@
   "@moisesdomingosf": {
    "nome": "@moisesdomingosf",
    "profissao": "pescador",
-   "nivel": 51,
-   "hp": 550,
-   "hpMax": 550,
-   "atq": 111,
-   "def": 55,
+   "nivel": 52,
+   "hp": 560,
+   "hpMax": 560,
+   "atq": 113,
+   "def": 56,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -919,11 +919,11 @@
   "@adriana.lopesl": {
    "nome": "@adriana.lopesl",
    "profissao": "explorador",
-   "nivel": 51,
-   "hp": 550,
-   "hpMax": 550,
-   "atq": 115,
-   "def": 55,
+   "nivel": 52,
+   "hp": 560,
+   "hpMax": 560,
+   "atq": 117,
+   "def": 56,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1158,11 +1158,11 @@
   "@jose_zzw07": {
    "nome": "@jose_zzw07",
    "profissao": "pastor",
-   "nivel": 49,
-   "hp": 530,
-   "hpMax": 530,
-   "atq": 106,
-   "def": 51,
+   "nivel": 50,
+   "hp": 540,
+   "hpMax": 540,
+   "atq": 108,
+   "def": 52,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -1385,6 +1385,12 @@
  },
  "eventosUltimas24h": [
   {
+   "quando": 1795929730900,
+   "quem": "@kaio_a0",
+   "tipo": "vitoria",
+   "texto": "@kaio_a0 e os amigos venceram uma galinha fujona e ganharam uma pena da sorte."
+  },
+  {
    "quando": 1795926826900,
    "quem": "@aloha.midia",
    "tipo": "vitoria",
@@ -1467,12 +1473,6 @@
    "quem": "@itrapped_____",
    "tipo": "briga_vitoria",
    "texto": "@itrapped_____ encarou um morador de outra vila na praça deles e venceu. Ganhou respeito."
-  },
-  {
-   "quando": 1795844766620,
-   "quem": "@itrapped_____",
-   "tipo": "vitoria",
-   "texto": "@itrapped_____ venceram o Lobo Cinzento e ganharam um dente de lobo."
   }
  ]
 }
