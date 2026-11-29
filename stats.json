@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-29T15:51",
+ "geradoEm": "2026-11-29T16:52",
  "relogioVila": {
   "dia": 27,
-  "hora": 15
+  "hora": 16
  },
  "moradores": 52,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 56,
-   "xp": 155780,
+   "xp": 156030,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 56,
-   "xp": 155628,
+   "xp": 155878,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 56,
-   "xp": 155594,
+   "xp": 155844,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 56,
-   "xp": 155593,
+   "xp": 155843,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 56,
-   "xp": 155567,
+   "xp": 155817,
    "titulo": "Lenda"
   }
  ],
@@ -452,11 +452,11 @@
   "@isaac.jmy": {
    "nome": "@isaac.jmy",
    "profissao": "cavaleiro",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 118,
-   "def": 65,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 120,
+   "def": 66,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -488,11 +488,11 @@
   "@thayl_ermatheus": {
    "nome": "@thayl_ermatheus",
    "profissao": "cavaleiro",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 118,
-   "def": 65,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 120,
+   "def": 66,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1102,11 +1102,11 @@
   "@eopedrinhonepai": {
    "nome": "@eopedrinhonepai",
    "profissao": "alquimista",
-   "nivel": 51,
-   "hp": 550,
-   "hpMax": 550,
-   "atq": 111,
-   "def": 42,
+   "nivel": 52,
+   "hp": 560,
+   "hpMax": 560,
+   "atq": 113,
+   "def": 43,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -1358,12 +1358,12 @@
   "@aloha.midia": {
    "nome": "@aloha.midia",
    "profissao": "cacador",
-   "nivel": 11,
-   "hp": 150,
-   "hpMax": 150,
-   "atq": 36,
-   "def": 15,
-   "bArma": 7,
+   "nivel": 12,
+   "hp": 160,
+   "hpMax": 160,
+   "atq": 33,
+   "def": 16,
+   "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
    "bCapa": 2,
@@ -1393,6 +1393,24 @@
   }
  },
  "eventosUltimas24h": [
+  {
+   "quando": 1795980130900,
+   "quem": "@kaio_a0",
+   "tipo": "briga_vitoria",
+   "texto": "@kaio_a0 encarou um morador de outra vila na praça deles e venceu. Ganhou respeito."
+  },
+  {
+   "quando": 1795978690900,
+   "quem": "@kaio_a0",
+   "tipo": "queda",
+   "texto": "@kaio_a0 escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
+  },
+  {
+   "quando": 1795978666900,
+   "quem": "@aloha.midia",
+   "tipo": "briga_derrota",
+   "texto": "@aloha.midia foi encarar outra vila, perdeu a briga e voltou correndo para casa."
+  },
   {
    "quando": 1795977226900,
    "quem": "@aloha.midia",
@@ -1554,24 +1572,6 @@
    "quem": "@aloha.midia",
    "tipo": "derrota",
    "texto": "@aloha.midia encostou sozinho em um cavalo selvagem e levou a pior. Reiniciou no último ponto seguro e perdeu um nível."
-  },
-  {
-   "quando": 1795906690900,
-   "quem": "@kaio_a0",
-   "tipo": "derrota",
-   "texto": "@kaio_a0 encostou sozinho em um cavalo selvagem e levou a pior. Reiniciou no último ponto seguro e perdeu um nível."
-  },
-  {
-   "quando": 1795905226900,
-   "quem": "@aloha.midia",
-   "tipo": "vitoria",
-   "texto": "@aloha.midia e os amigos acertaram de longe um goblin da estrada e ganharam uma bolsa de moedas."
-  },
-  {
-   "quando": 1795902346900,
-   "quem": "@aloha.midia",
-   "tipo": "briga_derrota",
-   "texto": "@aloha.midia foi encarar outra vila, perdeu a briga e voltou correndo para casa."
   }
  ]
 }
