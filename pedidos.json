@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizadoEm": "2026-11-28T14:49",
+ "atualizadoEm": "2026-11-28T22:20",
  "observacao": "Pedidos de profissão feitos nos comentários do @vilaauroraoficial. Gravado pelo robô de comentários; status: aplicado / aguarda_seguir / duvida / respondido.",
  "pedidos": [
   {
@@ -1607,6 +1607,27 @@
    "via": "api",
    "statusResposta": "ja_respondido_pela_pagina",
    "respostaId": "18143368978533548"
+  },
+  {
+   "id": "api:18501108442106424",
+   "usuario": "@kaio_a0",
+   "comentario": "@vilaauroraoficial eu nao era um mago😢",
+   "em": "2026-11-28T22:19",
+   "tipo": "profissao",
+   "profissao": "mago",
+   "confianca": "duvida",
+   "status": "duvida",
+   "resposta": "",
+   "presente": {
+    "item": "+50 XP",
+    "tipo": "xp",
+    "raridade": "comum",
+    "post": "DgNDtTgN0Df",
+    "em": "2026-11-28T22:19"
+   },
+   "post": "https://www.instagram.com/reel/DgNDtTgN0Df/",
+   "via": "api",
+   "statusResposta": "retida_local"
   }
  ]
 }
