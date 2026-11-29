@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-29T02:51",
+ "geradoEm": "2026-11-29T03:51",
  "relogioVila": {
   "dia": 27,
-  "hora": 2
+  "hora": 3
  },
  "moradores": 52,
  "novosDoDia": [
@@ -14,31 +14,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 56,
-   "xp": 152530,
+   "xp": 152780,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 56,
-   "xp": 152378,
+   "xp": 152628,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 56,
-   "xp": 152344,
+   "xp": 152594,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 56,
-   "xp": 152343,
+   "xp": 152593,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 56,
-   "xp": 152317,
+   "xp": 152567,
    "titulo": "Lenda"
   }
  ],
@@ -1176,11 +1176,11 @@
   "@arthur594938": {
    "nome": "@arthur594938",
    "profissao": "cavaleiro",
-   "nivel": 49,
-   "hp": 530,
-   "hpMax": 530,
-   "atq": 106,
-   "def": 58,
+   "nivel": 50,
+   "hp": 540,
+   "hpMax": 540,
+   "atq": 108,
+   "def": 59,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1331,11 +1331,11 @@
   "@itrapped_____": {
    "nome": "@itrapped_____",
    "profissao": "padeiro",
-   "nivel": 17,
-   "hp": 210,
-   "hpMax": 210,
-   "atq": 43,
-   "def": 19,
+   "nivel": 18,
+   "hp": 220,
+   "hpMax": 220,
+   "atq": 45,
+   "def": 20,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -1349,11 +1349,11 @@
   "@aloha.midia": {
    "nome": "@aloha.midia",
    "profissao": "cacador",
-   "nivel": 8,
-   "hp": 120,
-   "hpMax": 120,
-   "atq": 30,
-   "def": 12,
+   "nivel": 9,
+   "hp": 130,
+   "hpMax": 130,
+   "atq": 32,
+   "def": 13,
    "bArma": 7,
    "bSec": 1,
    "bEsc": 2,
@@ -1467,12 +1467,6 @@
    "quem": "@itrapped_____",
    "tipo": "vitoria",
    "texto": "@itrapped_____ venceram um javali teimoso e ganharam uma presa de javali."
-  },
-  {
-   "quando": 1795846206620,
-   "quem": "@itrapped_____",
-   "tipo": "briga_vitoria",
-   "texto": "@itrapped_____ encarou um morador de outra vila na praça deles e venceu. Ganhou respeito."
   }
  ]
 }
