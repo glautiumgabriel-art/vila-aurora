@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-29T13:52",
+ "geradoEm": "2026-11-29T14:51",
  "relogioVila": {
   "dia": 27,
-  "hora": 13
+  "hora": 14
  },
  "moradores": 52,
  "novosDoDia": [
@@ -14,31 +14,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 56,
-   "xp": 155280,
+   "xp": 155530,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 56,
-   "xp": 155128,
+   "xp": 155378,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 56,
-   "xp": 155094,
+   "xp": 155344,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 56,
-   "xp": 155093,
+   "xp": 155343,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 56,
-   "xp": 155067,
+   "xp": 155317,
    "titulo": "Lenda"
   }
  ],
@@ -211,7 +211,7 @@
    "nivel": 56,
    "hp": 600,
    "hpMax": 600,
-   "atq": 121,
+   "atq": 125,
    "def": 60,
    "bArma": 2,
    "bSec": 1,
@@ -220,8 +220,19 @@
    "longe": false,
    "guerreiro": false,
    "mana": null,
-   "achados": [],
-   "bonusAchado": {}
+   "achados": [
+    {
+     "dia": 17,
+     "zona": "rio",
+     "id": "martelo-dos-sinos-de-chuva",
+     "bonus": {
+      "atq": 4
+     }
+    }
+   ],
+   "bonusAchado": {
+    "atq": 4
+   }
   },
   "@dudabrisolaa_": {
    "nome": "@dudabrisolaa_",
@@ -1374,6 +1385,18 @@
  },
  "eventosUltimas24h": [
   {
+   "quando": 1795971490900,
+   "quem": "@kaio_a0",
+   "tipo": "briga_derrota",
+   "texto": "@kaio_a0 foi encarar outra vila, perdeu a briga e voltou correndo para casa."
+  },
+  {
+   "quando": 1795971466900,
+   "quem": "@aloha.midia",
+   "tipo": "derrota",
+   "texto": "@aloha.midia encostou sozinho em um urso da floresta e levou a pior. Reiniciou no último ponto seguro e perdeu um nível."
+  },
+  {
    "quando": 1795964266900,
    "quem": "@aloha.midia",
    "tipo": "briga_derrota",
@@ -1540,18 +1563,6 @@
    "quem": "@kaio_a0",
    "tipo": "vitoria",
    "texto": "@kaio_a0 venceram o Lobo Cinzento e ganharam um dente de lobo."
-  },
-  {
-   "quando": 1795893706900,
-   "quem": "@aloha.midia",
-   "tipo": "tarefa",
-   "texto": "@aloha.midia espantou uma galinha fujona do campo. Pequena vitória, grande orgulho."
-  },
-  {
-   "quando": 1795890850900,
-   "quem": "@kaio_a0",
-   "tipo": "tarefa",
-   "texto": "@kaio_a0 fez amizade com a vizinhança e aprendeu o caminho da praça."
   }
  ]
 }
