@@ -169,7 +169,17 @@
      "raridade": "raro",
      "post": "DgA1QJ2RQle",
      "em": "2026-11-21T16:20"
+    },
+    {
+     "item": "+150 XP",
+     "tipo": "xp",
+     "raridade": "raro",
+     "post": "DgVHU7TKSzP",
+     "em": "2026-11-29T13:18"
     }
+   ],
+   "titulos": [
+    "Voz da Vila"
    ]
   },
   {
@@ -387,7 +397,19 @@
    "sexo": "?",
    "profissao": "bardo",
    "joinedAt": 1793977019305,
-   "faltas": 0
+   "faltas": 0,
+   "presentes": [
+    {
+     "item": "+1 Respeito",
+     "tipo": "respeito",
+     "raridade": "comum",
+     "post": "DgVHU7TKSzP",
+     "em": "2026-11-29T13:18"
+    }
+   ],
+   "titulos": [
+    "Voz da Vila"
+   ]
   },
   {
    "id": "ig-salomaojr31",
@@ -766,7 +788,19 @@
    "sexo": "m",
    "profissao": "cavaleiro",
    "joinedAt": 1794183759369,
-   "faltas": 0
+   "faltas": 0,
+   "presentes": [
+    {
+     "item": "+150 XP",
+     "tipo": "xp",
+     "raridade": "raro",
+     "post": "DgSiliDh8vl",
+     "em": "2026-11-29T13:18"
+    }
+   ],
+   "titulos": [
+    "Voz da Vila"
+   ]
   },
   {
    "id": "ig-leolindo6.7",

@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizadoEm": "2026-11-28T22:20",
+ "atualizadoEm": "2026-11-29T13:18",
  "observacao": "Pedidos de profissão feitos nos comentários do @vilaauroraoficial. Gravado pelo robô de comentários; status: aplicado / aguarda_seguir / duvida / respondido.",
  "pedidos": [
   {
@@ -1626,6 +1626,63 @@
     "em": "2026-11-28T22:19"
    },
    "post": "https://www.instagram.com/reel/DgNDtTgN0Df/",
+   "via": "api",
+   "statusResposta": "retida_local"
+  },
+  {
+   "id": "api:18174983527410489",
+   "usuario": "@menor.k01_de_itz",
+   "comentario": "👏👏👏",
+   "em": "2026-11-29T13:18",
+   "tipo": "comentario",
+   "status": "novo",
+   "resposta": "",
+   "presente": {
+    "item": "+150 XP",
+    "tipo": "xp",
+    "raridade": "raro",
+    "post": "DgVHU7TKSzP",
+    "em": "2026-11-29T13:18"
+   },
+   "post": "https://www.instagram.com/reel/DgVHU7TKSzP/",
+   "via": "api",
+   "statusResposta": "retida_local"
+  },
+  {
+   "id": "api:18032630339917247",
+   "usuario": "@ozi_calderon",
+   "comentario": "❤️❤️",
+   "em": "2026-11-29T13:18",
+   "tipo": "comentario",
+   "status": "novo",
+   "resposta": "",
+   "presente": {
+    "item": "+1 Respeito",
+    "tipo": "respeito",
+    "raridade": "comum",
+    "post": "DgVHU7TKSzP",
+    "em": "2026-11-29T13:18"
+   },
+   "post": "https://www.instagram.com/reel/DgVHU7TKSzP/",
+   "via": "api",
+   "statusResposta": "retida_local"
+  },
+  {
+   "id": "api:18008038514991548",
+   "usuario": "@arthur594938",
+   "comentario": "👏❤️",
+   "em": "2026-11-29T13:18",
+   "tipo": "comentario",
+   "status": "novo",
+   "resposta": "",
+   "presente": {
+    "item": "+150 XP",
+    "tipo": "xp",
+    "raridade": "raro",
+    "post": "DgSiliDh8vl",
+    "em": "2026-11-29T13:18"
+   },
+   "post": "https://www.instagram.com/reel/DgSiliDh8vl/",
    "via": "api",
    "statusResposta": "retida_local"
   }
