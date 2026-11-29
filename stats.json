@@ -1,44 +1,44 @@
 {
- "geradoEm": "2026-11-28T20:52",
+ "geradoEm": "2026-11-28T21:51",
  "relogioVila": {
   "dia": 26,
-  "hora": 20
+  "hora": 21
  },
  "moradores": 52,
  "novosDoDia": [
   "@aloha.midia",
   "@kaio_a0"
  ],
- "nivelMaisAlto": 55,
+ "nivelMaisAlto": 56,
  "maisAltos": [
   {
    "nome": "@dudabsl_",
-   "nivel": 55,
-   "xp": 151030,
+   "nivel": 56,
+   "xp": 151280,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 55,
-   "xp": 150878,
+   "xp": 151128,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 55,
-   "xp": 150844,
+   "xp": 151094,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 55,
-   "xp": 150843,
+   "xp": 151093,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 55,
-   "xp": 150817,
+   "xp": 151067,
    "titulo": "Lenda"
   }
  ],
@@ -211,7 +211,7 @@
    "nivel": 55,
    "hp": 590,
    "hpMax": 590,
-   "atq": 119,
+   "atq": 123,
    "def": 59,
    "bArma": 2,
    "bSec": 1,
@@ -220,8 +220,19 @@
    "longe": false,
    "guerreiro": false,
    "mana": null,
-   "achados": [],
-   "bonusAchado": {}
+   "achados": [
+    {
+     "dia": 17,
+     "zona": "rio",
+     "id": "martelo-dos-sinos-de-chuva",
+     "bonus": {
+      "atq": 4
+     }
+    }
+   ],
+   "bonusAchado": {
+    "atq": 4
+   }
   },
   "@dudabrisolaa_": {
    "nome": "@dudabrisolaa_",
@@ -255,11 +266,11 @@
   "@dudabsl_": {
    "nome": "@dudabsl_",
    "profissao": "curandeiro",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 118,
-   "def": 57,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 120,
+   "def": 58,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -526,11 +537,11 @@
   "@gbx.ws": {
    "nome": "@gbx.ws",
    "profissao": "fazendeiro",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 116,
-   "def": 69,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 118,
+   "def": 70,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1237,11 +1248,11 @@
   "@ea_millyyxz.1": {
    "nome": "@ea_millyyxz.1",
    "profissao": "fazendeiro",
-   "nivel": 21,
-   "hp": 250,
-   "hpMax": 250,
-   "atq": 51,
-   "def": 23,
+   "nivel": 22,
+   "hp": 260,
+   "hpMax": 260,
+   "atq": 53,
+   "def": 24,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -1302,11 +1313,11 @@
   "@manuellax7x": {
    "nome": "@manuellax7x",
    "profissao": "lenhador",
-   "nivel": 21,
-   "hp": 250,
-   "hpMax": 250,
-   "atq": 50,
-   "def": 23,
+   "nivel": 22,
+   "hp": 260,
+   "hpMax": 260,
+   "atq": 52,
+   "def": 24,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -1339,7 +1350,7 @@
    "nome": "@aloha.midia",
    "profissao": "cacador",
    "nivel": 6,
-   "hp": 51,
+   "hp": 100,
    "hpMax": 100,
    "atq": 26,
    "def": 10,
@@ -1356,11 +1367,11 @@
   "@kaio_a0": {
    "nome": "@kaio_a0",
    "profissao": "padeiro",
-   "nivel": 6,
-   "hp": 100,
-   "hpMax": 100,
-   "atq": 20,
-   "def": 8,
+   "nivel": 7,
+   "hp": 110,
+   "hpMax": 110,
+   "atq": 22,
+   "def": 9,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -1373,6 +1384,12 @@
   }
  },
  "eventosUltimas24h": [
+  {
+   "quando": 1795912450900,
+   "quem": "@kaio_a0",
+   "tipo": "vitoria",
+   "texto": "@kaio_a0 e os amigos venceram um javali teimoso e ganharam uma presa de javali."
+  },
   {
    "quando": 1795909546900,
    "quem": "@aloha.midia",
