@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-29T17:51",
+ "geradoEm": "2026-11-29T18:52",
  "relogioVila": {
   "dia": 27,
-  "hora": 17
+  "hora": 18
  },
  "moradores": 52,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 56,
-   "xp": 156280,
+   "xp": 156530,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 56,
-   "xp": 156128,
+   "xp": 156378,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 56,
-   "xp": 156094,
+   "xp": 156344,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 56,
-   "xp": 156093,
+   "xp": 156343,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 56,
-   "xp": 156067,
+   "xp": 156317,
    "titulo": "Lenda"
   }
  ],
@@ -1275,11 +1275,11 @@
   "@felipz_xz": {
    "nome": "@felipz_xz",
    "profissao": "ferreiro",
-   "nivel": 23,
-   "hp": 270,
-   "hpMax": 270,
-   "atq": 55,
-   "def": 27,
+   "nivel": 24,
+   "hp": 280,
+   "hpMax": 280,
+   "atq": 57,
+   "def": 28,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1376,11 +1376,11 @@
   "@kaio_a0": {
    "nome": "@kaio_a0",
    "profissao": "padeiro",
-   "nivel": 11,
-   "hp": 119,
-   "hpMax": 150,
-   "atq": 30,
-   "def": 13,
+   "nivel": 12,
+   "hp": 160,
+   "hpMax": 160,
+   "atq": 32,
+   "def": 14,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -1393,6 +1393,18 @@
   }
  },
  "eventosUltimas24h": [
+  {
+   "quando": 1795987306900,
+   "quem": "@aloha.midia",
+   "tipo": "briga_vitoria",
+   "texto": "@aloha.midia encarou um morador de outra vila na praça deles e venceu. Ganhou respeito."
+  },
+  {
+   "quando": 1795985866900,
+   "quem": "@aloha.midia",
+   "tipo": "briga_vitoria",
+   "texto": "@aloha.midia encarou um morador de outra vila na praça deles e venceu. Ganhou respeito."
+  },
   {
    "quando": 1795984450900,
    "quem": "@kaio_a0",
@@ -1560,18 +1572,6 @@
    "quem": "@aloha.midia",
    "tipo": "vitoria",
    "texto": "@aloha.midia acertaram de longe um javali teimoso e ganharam uma presa de javali."
-  },
-  {
-   "quando": 1795916746900,
-   "quem": "@aloha.midia",
-   "tipo": "briga_vitoria",
-   "texto": "@aloha.midia encarou um morador de outra vila na praça deles e venceu. Ganhou respeito."
-  },
-  {
-   "quando": 1795913890900,
-   "quem": "@kaio_a0",
-   "tipo": "queda",
-   "texto": "@kaio_a0 escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
   }
  ]
 }
