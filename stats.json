@@ -1,41 +1,41 @@
 {
- "geradoEm": "2026-11-29T19:53",
+ "geradoEm": "2026-11-29T20:52",
  "relogioVila": {
   "dia": 27,
-  "hora": 19
+  "hora": 20
  },
  "moradores": 52,
  "novosDoDia": [],
- "nivelMaisAlto": 56,
+ "nivelMaisAlto": 57,
  "maisAltos": [
   {
    "nome": "@dudabsl_",
-   "nivel": 56,
-   "xp": 156784,
+   "nivel": 57,
+   "xp": 157030,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
-   "nivel": 56,
-   "xp": 156632,
+   "nivel": 57,
+   "xp": 156878,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
-   "nivel": 56,
-   "xp": 156598,
+   "nivel": 57,
+   "xp": 156844,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
-   "nivel": 56,
-   "xp": 156597,
+   "nivel": 57,
+   "xp": 156843,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
-   "nivel": 56,
-   "xp": 156571,
+   "nivel": 57,
+   "xp": 156817,
    "titulo": "Lenda"
   }
  ],
@@ -235,11 +235,11 @@
   "@dudabrisolaa_": {
    "nome": "@dudabrisolaa_",
    "profissao": "cavaleiro",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 120,
-   "def": 68,
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 122,
+   "def": 69,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -264,11 +264,11 @@
   "@dudabsl_": {
    "nome": "@dudabsl_",
    "profissao": "curandeiro",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 120,
-   "def": 58,
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 122,
+   "def": 59,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -282,11 +282,11 @@
   "@glautiumgabriel": {
    "nome": "@glautiumgabriel",
    "profissao": "mineiro",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 121,
-   "def": 58,
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 123,
+   "def": 59,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -300,11 +300,11 @@
   "@iamvictoriamenezes": {
    "nome": "@iamvictoriamenezes",
    "profissao": "explorador",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 122,
-   "def": 60,
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 124,
+   "def": 61,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -358,11 +358,11 @@
   "@_williamg10": {
    "nome": "@_williamg10",
    "profissao": "bardo",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 124,
-   "def": 58,
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 126,
+   "def": 59,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -593,11 +593,11 @@
   "@saviob._santos": {
    "nome": "@saviob._santos",
    "profissao": "ferreiro",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 119,
-   "def": 59,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 121,
+   "def": 60,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1203,11 +1203,11 @@
   "@leolindo6.7": {
    "nome": "@leolindo6.7",
    "profissao": "explorador",
-   "nivel": 50,
-   "hp": 540,
-   "hpMax": 540,
-   "atq": 109,
-   "def": 54,
+   "nivel": 51,
+   "hp": 550,
+   "hpMax": 550,
+   "atq": 111,
+   "def": 55,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1394,6 +1394,24 @@
  },
  "eventosUltimas24h": [
   {
+   "quando": 1795994530900,
+   "quem": "@kaio_a0",
+   "tipo": "briga_vitoria",
+   "texto": "@kaio_a0 encarou um morador de outra vila na praça deles e venceu. Ganhou respeito."
+  },
+  {
+   "quando": 1795994506900,
+   "quem": "@aloha.midia",
+   "tipo": "queda",
+   "texto": "@aloha.midia escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
+  },
+  {
+   "quando": 1795993066900,
+   "quem": "@aloha.midia",
+   "tipo": "vitoria",
+   "texto": "@aloha.midia acertaram de longe uma galinha fujona e ganharam uma pena da sorte."
+  },
+  {
    "quando": 1795990186900,
    "quem": "@aloha.midia",
    "tipo": "vitoria",
@@ -1554,24 +1572,6 @@
    "quem": "@kaio_a0",
    "tipo": "vitoria",
    "texto": "@kaio_a0 venceram uma galinha fujona e ganharam uma pena da sorte."
-  },
-  {
-   "quando": 1795938346900,
-   "quem": "@aloha.midia",
-   "tipo": "vitoria",
-   "texto": "@aloha.midia e os amigos acertaram de longe o Lobo Cinzento e ganharam um dente de lobo."
-  },
-  {
-   "quando": 1795935490900,
-   "quem": "@kaio_a0",
-   "tipo": "briga_vitoria",
-   "texto": "@kaio_a0 encarou um morador de outra vila na praça deles e venceu. Ganhou respeito."
-  },
-  {
-   "quando": 1795929730900,
-   "quem": "@kaio_a0",
-   "tipo": "vitoria",
-   "texto": "@kaio_a0 e os amigos venceram uma galinha fujona e ganharam uma pena da sorte."
   }
  ]
 }
