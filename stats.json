@@ -1,44 +1,41 @@
 {
- "geradoEm": "2026-11-29T14:51",
+ "geradoEm": "2026-11-29T15:51",
  "relogioVila": {
   "dia": 27,
-  "hora": 14
+  "hora": 15
  },
  "moradores": 52,
- "novosDoDia": [
-  "@aloha.midia",
-  "@kaio_a0"
- ],
+ "novosDoDia": [],
  "nivelMaisAlto": 56,
  "maisAltos": [
   {
    "nome": "@dudabsl_",
    "nivel": 56,
-   "xp": 155530,
+   "xp": 155780,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 56,
-   "xp": 155378,
+   "xp": 155628,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 56,
-   "xp": 155344,
+   "xp": 155594,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 56,
-   "xp": 155343,
+   "xp": 155593,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 56,
-   "xp": 155317,
+   "xp": 155567,
    "titulo": "Lenda"
   }
  ],
@@ -165,7 +162,8 @@
   "@felipz_xz",
   "@gta6gamersbr",
   "@manuellax7x",
-  "@itrapped_____"
+  "@itrapped_____",
+  "@aloha.midia"
  ],
  "porProfissao": {
   "bardo": 7,
@@ -613,11 +611,11 @@
   "@eu.brandao__": {
    "nome": "@eu.brandao__",
    "profissao": "cacador",
-   "nivel": 53,
-   "hp": 570,
-   "hpMax": 570,
-   "atq": 115,
-   "def": 61,
+   "nivel": 54,
+   "hp": 580,
+   "hpMax": 580,
+   "atq": 117,
+   "def": 62,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -726,7 +724,7 @@
    "nivel": 53,
    "hp": 570,
    "hpMax": 570,
-   "atq": 114,
+   "atq": 121,
    "def": 57,
    "bArma": 2,
    "bSec": 0,
@@ -735,8 +733,19 @@
    "longe": false,
    "guerreiro": false,
    "mana": null,
-   "achados": [],
-   "bonusAchado": {}
+   "achados": [
+    {
+     "dia": 27,
+     "zona": "prado",
+     "id": "cajado-do-orvalho-de-estanho",
+     "bonus": {
+      "atq": 7
+     }
+    }
+   ],
+   "bonusAchado": {
+    "atq": 7
+   }
   },
   "@ozi_calderon": {
    "nome": "@ozi_calderon",
@@ -1248,11 +1257,11 @@
   "@ea_millyyxz.1": {
    "nome": "@ea_millyyxz.1",
    "profissao": "fazendeiro",
-   "nivel": 23,
-   "hp": 270,
-   "hpMax": 270,
-   "atq": 55,
-   "def": 25,
+   "nivel": 24,
+   "hp": 280,
+   "hpMax": 280,
+   "atq": 57,
+   "def": 26,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -1284,11 +1293,11 @@
   "@gta6gamersbr": {
    "nome": "@gta6gamersbr",
    "profissao": "padeiro",
-   "nivel": 23,
-   "hp": 270,
-   "hpMax": 270,
-   "atq": 54,
-   "def": 31,
+   "nivel": 24,
+   "hp": 280,
+   "hpMax": 280,
+   "atq": 56,
+   "def": 32,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1313,11 +1322,11 @@
   "@manuellax7x": {
    "nome": "@manuellax7x",
    "profissao": "lenhador",
-   "nivel": 23,
-   "hp": 270,
-   "hpMax": 270,
-   "atq": 54,
-   "def": 25,
+   "nivel": 24,
+   "hp": 280,
+   "hpMax": 280,
+   "atq": 56,
+   "def": 26,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -1367,11 +1376,11 @@
   "@kaio_a0": {
    "nome": "@kaio_a0",
    "profissao": "padeiro",
-   "nivel": 11,
-   "hp": 150,
-   "hpMax": 150,
-   "atq": 30,
-   "def": 13,
+   "nivel": 12,
+   "hp": 160,
+   "hpMax": 160,
+   "atq": 32,
+   "def": 14,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -1384,6 +1393,12 @@
   }
  },
  "eventosUltimas24h": [
+  {
+   "quando": 1795977226900,
+   "quem": "@aloha.midia",
+   "tipo": "doma",
+   "texto": "@aloha.midia e os amigos cercaram um cavalo selvagem e domaram! Agora @aloha.midia anda montado."
+  },
   {
    "quando": 1795971490900,
    "quem": "@kaio_a0",
@@ -1557,12 +1572,6 @@
    "quem": "@aloha.midia",
    "tipo": "briga_derrota",
    "texto": "@aloha.midia foi encarar outra vila, perdeu a briga e voltou correndo para casa."
-  },
-  {
-   "quando": 1795898050900,
-   "quem": "@kaio_a0",
-   "tipo": "vitoria",
-   "texto": "@kaio_a0 venceram o Lobo Cinzento e ganharam um dente de lobo."
   }
  ]
 }
