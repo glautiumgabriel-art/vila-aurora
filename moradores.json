@@ -1,6 +1,6 @@
 {
  "versao": 3,
- "atualizadoEm": "2026-11-30T17:52",
+ "atualizadoEm": "2026-11-30T18:51",
  "observacao": "Seguidores reais do @vilaauroraoficial. Atualizado pelo robô de seguidores.",
  "moradores": [
   {
@@ -576,7 +576,7 @@
    "sexo": "f",
    "profissao": "explorador",
    "joinedAt": 1794059635612,
-   "faltas": 0
+   "faltas": 1
   },
   {
    "id": "ig-_rai.la.ne_",
@@ -670,31 +670,6 @@
      "raridade": "comum",
      "post": "DfdNjU1J2jS",
      "em": "2026-11-07T19:37"
-    }
-   ]
-  },
-  {
-   "id": "ig-luizin_hz0",
-   "nome": "@luizin_hz0",
-   "nomeCompleto": "",
-   "sexo": "m",
-   "profissao": "soldado",
-   "joinedAt": 1794076387675,
-   "faltas": 2,
-   "historicoProfissao": [
-    {
-     "de": "pescador",
-     "para": "soldado",
-     "em": "2026-11-07T15:34"
-    }
-   ],
-   "presentes": [
-    {
-     "item": "+150 XP",
-     "tipo": "xp",
-     "raridade": "raro",
-     "post": "DfaUH3uv1Ny",
-     "em": "2026-11-07T15:34"
     }
    ]
   },
