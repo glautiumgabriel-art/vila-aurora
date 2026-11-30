@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-30T09:52",
+ "geradoEm": "2026-11-30T10:52",
  "relogioVila": {
   "dia": 28,
-  "hora": 9
+  "hora": 10
  },
  "moradores": 51,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 57,
-   "xp": 160280,
+   "xp": 160530,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 57,
-   "xp": 160128,
+   "xp": 160378,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 57,
-   "xp": 160094,
+   "xp": 160344,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 57,
-   "xp": 160093,
+   "xp": 160343,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 57,
-   "xp": 160067,
+   "xp": 160317,
    "titulo": "Lenda"
   }
  ],
@@ -1227,11 +1227,11 @@
   "@ea_millyyxz.1": {
    "nome": "@ea_millyyxz.1",
    "profissao": "fazendeiro",
-   "nivel": 25,
-   "hp": 290,
-   "hpMax": 290,
-   "atq": 59,
-   "def": 27,
+   "nivel": 26,
+   "hp": 300,
+   "hpMax": 300,
+   "atq": 61,
+   "def": 28,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -1292,11 +1292,11 @@
   "@manuellax7x": {
    "nome": "@manuellax7x",
    "profissao": "lenhador",
-   "nivel": 25,
-   "hp": 290,
-   "hpMax": 290,
-   "atq": 58,
-   "def": 27,
+   "nivel": 26,
+   "hp": 300,
+   "hpMax": 300,
+   "atq": 60,
+   "def": 28,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -1506,24 +1506,6 @@
    "quem": "@kaio_a0",
    "tipo": "queda",
    "texto": "@kaio_a0 escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
-  },
-  {
-   "quando": 1795959970900,
-   "quem": "@kaio_a0",
-   "tipo": "vitoria",
-   "texto": "@kaio_a0 e os amigos venceram o Lobo Cinzento e ganharam um dente de lobo."
-  },
-  {
-   "quando": 1795959946900,
-   "quem": "@aloha.midia",
-   "tipo": "vitoria",
-   "texto": "@aloha.midia acertaram de longe o Lobo Cinzento e ganharam um dente de lobo."
-  },
-  {
-   "quando": 1795958506900,
-   "quem": "@aloha.midia",
-   "tipo": "vitoria",
-   "texto": "@aloha.midia e os amigos acertaram de longe um javali teimoso e ganharam uma presa de javali."
   }
  ]
 }
