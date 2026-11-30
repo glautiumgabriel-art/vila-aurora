@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizadoEm": "2026-11-29T22:44",
+ "atualizadoEm": "2026-11-30T13:20",
  "observacao": "Pedidos de profissão feitos nos comentários do @vilaauroraoficial. Gravado pelo robô de comentários; status: aplicado / aguarda_seguir / duvida / respondido.",
  "pedidos": [
   {
@@ -1687,16 +1687,23 @@
    "statusResposta": "retida_local"
   },
   {
-   "id": "api:18133580482880061",
-   "usuario": "",
-   "comentario": "@vilaauroraoficial ja segui",
-   "em": "2026-11-21",
+   "id": "api:17869797384678674",
+   "usuario": "@arthur594938",
+   "comentario": "😢😢😢",
+   "em": "2026-11-30T13:20",
    "tipo": "comentario",
-   "status": "revisao_identidade",
+   "status": "novo",
    "resposta": "",
-   "post": "https://www.instagram.com/reel/DfdNjU1J2jS/",
+   "presente": {
+    "item": "Pedra de Amolar",
+    "tipo": "ferramenta",
+    "raridade": "comum",
+    "post": "DgWJ8yFP8Uu",
+    "em": "2026-11-30T13:20"
+   },
+   "post": "https://www.instagram.com/reel/DgWJ8yFP8Uu/",
    "via": "api",
-   "statusResposta": "revisao_identidade"
+   "statusResposta": "retida_local"
   }
  ]
 }
