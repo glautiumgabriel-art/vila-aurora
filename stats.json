@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-30T11:52",
+ "geradoEm": "2026-11-30T12:52",
  "relogioVila": {
   "dia": 28,
-  "hora": 11
+  "hora": 12
  },
  "moradores": 51,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 57,
-   "xp": 160782,
+   "xp": 161031,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 57,
-   "xp": 160630,
+   "xp": 160879,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 57,
-   "xp": 160596,
+   "xp": 160845,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 57,
-   "xp": 160595,
+   "xp": 160844,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 57,
-   "xp": 160569,
+   "xp": 160818,
    "titulo": "Lenda"
   }
  ],
@@ -438,7 +438,7 @@
    "nivel": 56,
    "hp": 600,
    "hpMax": 600,
-   "atq": 120,
+   "atq": 122,
    "def": 66,
    "bArma": 2,
    "bSec": 0,
@@ -447,8 +447,19 @@
    "longe": false,
    "guerreiro": true,
    "mana": null,
-   "achados": [],
-   "bonusAchado": {}
+   "achados": [
+    {
+     "dia": 28,
+     "zona": "prado",
+     "id": "balde-do-bebedouro-novo",
+     "bonus": {
+      "atq": 2
+     }
+    }
+   ],
+   "bonusAchado": {
+    "atq": 2
+   }
   },
   "@thayl_ermatheus": {
    "nome": "@thayl_ermatheus",
@@ -573,11 +584,11 @@
   "@eu.brandao__": {
    "nome": "@eu.brandao__",
    "profissao": "cacador",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 117,
-   "def": 62,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 119,
+   "def": 63,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1050,11 +1061,11 @@
   "@eopedrinhonepai": {
    "nome": "@eopedrinhonepai",
    "profissao": "alquimista",
-   "nivel": 52,
-   "hp": 560,
-   "hpMax": 560,
-   "atq": 115,
-   "def": 43,
+   "nivel": 53,
+   "hp": 570,
+   "hpMax": 570,
+   "atq": 117,
+   "def": 44,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -1483,12 +1494,6 @@
    "quem": "@aloha.midia",
    "tipo": "derrota",
    "texto": "@aloha.midia encostou sozinho em um urso da floresta e levou a pior. Reiniciou no último ponto seguro e perdeu um nível."
-  },
-  {
-   "quando": 1795964266900,
-   "quem": "@aloha.midia",
-   "tipo": "briga_derrota",
-   "texto": "@aloha.midia foi encarar outra vila, perdeu a briga e voltou correndo para casa."
   }
  ]
 }
