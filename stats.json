@@ -1,77 +1,77 @@
 {
- "geradoEm": "2026-11-30T02:54",
+ "geradoEm": "2026-11-30T03:51",
  "relogioVila": {
   "dia": 28,
-  "hora": 2
+  "hora": 3
  },
- "moradores": 52,
+ "moradores": 51,
  "novosDoDia": [],
  "nivelMaisAlto": 57,
  "maisAltos": [
   {
    "nome": "@dudabsl_",
    "nivel": 57,
-   "xp": 158530,
+   "xp": 158780,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 57,
-   "xp": 158378,
+   "xp": 158628,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 57,
-   "xp": 158344,
+   "xp": 158594,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 57,
-   "xp": 158343,
+   "xp": 158593,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 57,
-   "xp": 158317,
+   "xp": 158567,
    "titulo": "Lenda"
   }
  ],
  "maioresAfinidades": [
   {
    "entre": [
-    "@_rai.la.ne_",
-    "@diegokallel"
+    "@_williamg10",
+    "@gods.samuka"
+   ],
+   "forca": 2
+  },
+  {
+   "entre": [
+    "@dudabsl_",
+    "@gbx.ws"
    ],
    "forca": 2
   },
   {
    "entre": [
     "@ea_millyyxz.1",
-    "@itrapped_____"
+    "@novelinha.biblia"
    ],
    "forca": 2
   },
   {
    "entre": [
-    "@ea_millyyxz.1",
-    "@leolindo6.7"
+    "@faixa_gu244",
+    "@luizin_hz0"
    ],
    "forca": 2
   },
   {
    "entre": [
     "@felipz_xz",
-    "@leolindo6.7"
-   ],
-   "forca": 2
-  },
-  {
-   "entre": [
-    "@itrapped_____",
-    "@jose_zzw07"
+    "@itrapped_____"
    ],
    "forca": 2
   }
@@ -79,42 +79,41 @@
  "maioresDesafetos": [
   {
    "entre": [
-    "@_rai.la.ne_",
-    "@dudabrisolaa_"
+    "@__niedison",
+    "@kaio_a0"
    ],
    "forca": 2
   },
   {
    "entre": [
-    "@dassow_djony",
-    "@isaac.jmy"
+    "@dr.glautiumgabriel",
+    "@nankhumwaemmanuel"
+   ],
+   "forca": 2
+  },
+  {
+   "entre": [
+    "@eopedrinhonepai",
+    "@joelma_alvarez"
    ],
    "forca": 2
   },
   {
    "entre": [
     "@felipz_xz",
-    "@menor.k01_de_itz"
+    "@joelma_alvarez"
    ],
    "forca": 2
   },
   {
    "entre": [
-    "@isaac.jmy",
-    "@livia.maria31"
-   ],
-   "forca": 2
-  },
-  {
-   "entre": [
-    "@luizin_hz0",
-    "@manuellax7x"
+    "@kalebdecote",
+    "@kauedomingues894"
    ],
    "forca": 2
   }
  ],
  "montados": [
-  "@adriana.g.santana",
   "@dudabrisolaa_",
   "@dudabsl_",
   "@glautiumgabriel",
@@ -166,8 +165,8 @@
   "@aloha.midia"
  ],
  "porProfissao": {
-  "bardo": 7,
   "cavaleiro": 7,
+  "bardo": 6,
   "fazendeiro": 6,
   "soldado": 5,
   "explorador": 4,
@@ -196,45 +195,51 @@
  },
  "quemMaisTrouxe": [],
  "moradoresPorConvite": 0,
- "fundadores": [
-  {
-   "nome": "@adriana.g.santana",
-   "vila": "Pinheiral"
-  }
- ],
+ "fundadores": [],
  "combate": {
-  "@adriana.g.santana": {
-   "nome": "@adriana.g.santana",
-   "profissao": "bardo",
-   "nivel": 57,
-   "hp": 610,
-   "hpMax": 610,
-   "atq": 123,
-   "def": 61,
-   "bArma": 2,
-   "bSec": 1,
-   "bEsc": 2,
-   "bCapa": 2,
-   "longe": false,
-   "guerreiro": false,
-   "mana": null,
-   "achados": [],
-   "bonusAchado": {}
-  },
   "@dudabrisolaa_": {
    "nome": "@dudabrisolaa_",
    "profissao": "cavaleiro",
    "nivel": 57,
    "hp": 610,
    "hpMax": 610,
-   "atq": 122,
-   "def": 69,
+   "atq": 126,
+   "def": 67,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
    "bCapa": 2,
    "longe": false,
    "guerreiro": true,
+   "mana": null,
+   "achados": [
+    {
+     "dia": 17,
+     "zona": "rio",
+     "id": "martelo-dos-sinos-de-chuva",
+     "bonus": {
+      "atq": 4
+     }
+    }
+   ],
+   "bonusAchado": {
+    "atq": 4
+   }
+  },
+  "@dudabsl_": {
+   "nome": "@dudabsl_",
+   "profissao": "curandeiro",
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 122,
+   "def": 61,
+   "bArma": 2,
+   "bSec": 0,
+   "bEsc": 0,
+   "bCapa": 2,
+   "longe": false,
+   "guerreiro": false,
    "mana": null,
    "achados": [
     {
@@ -249,24 +254,6 @@
    "bonusAchado": {
     "def": 2
    }
-  },
-  "@dudabsl_": {
-   "nome": "@dudabsl_",
-   "profissao": "curandeiro",
-   "nivel": 57,
-   "hp": 610,
-   "hpMax": 610,
-   "atq": 122,
-   "def": 59,
-   "bArma": 2,
-   "bSec": 0,
-   "bEsc": 0,
-   "bCapa": 2,
-   "longe": false,
-   "guerreiro": false,
-   "mana": null,
-   "achados": [],
-   "bonusAchado": {}
   },
   "@glautiumgabriel": {
    "nome": "@glautiumgabriel",
@@ -289,6 +276,24 @@
   "@iamvictoriamenezes": {
    "nome": "@iamvictoriamenezes",
    "profissao": "explorador",
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 122,
+   "def": 61,
+   "bArma": 2,
+   "bSec": 0,
+   "bEsc": 2,
+   "bCapa": 2,
+   "longe": false,
+   "guerreiro": false,
+   "mana": null,
+   "achados": [],
+   "bonusAchado": {}
+  },
+  "@laryssapsouza": {
+   "nome": "@laryssapsouza",
+   "profissao": "ferreiro",
    "nivel": 57,
    "hp": 610,
    "hpMax": 610,
@@ -315,17 +320,17 @@
     "atq": 2
    }
   },
-  "@laryssapsouza": {
-   "nome": "@laryssapsouza",
-   "profissao": "ferreiro",
+  "@_williamg10": {
+   "nome": "@_williamg10",
+   "profissao": "bardo",
    "nivel": 57,
    "hp": 610,
    "hpMax": 610,
    "atq": 124,
-   "def": 61,
+   "def": 59,
    "bArma": 2,
    "bSec": 0,
-   "bEsc": 2,
+   "bEsc": 0,
    "bCapa": 2,
    "longe": false,
    "guerreiro": false,
@@ -342,35 +347,6 @@
    ],
    "bonusAchado": {
     "atq": 2
-   }
-  },
-  "@_williamg10": {
-   "nome": "@_williamg10",
-   "profissao": "bardo",
-   "nivel": 57,
-   "hp": 610,
-   "hpMax": 610,
-   "atq": 126,
-   "def": 59,
-   "bArma": 2,
-   "bSec": 0,
-   "bEsc": 0,
-   "bCapa": 2,
-   "longe": false,
-   "guerreiro": false,
-   "mana": null,
-   "achados": [
-    {
-     "dia": 6,
-     "zona": "pomar",
-     "id": "caixa-de-separar-enxertos",
-     "bonus": {
-      "atq": 4
-     }
-    }
-   ],
-   "bonusAchado": {
-    "atq": 4
    }
   },
   "@dr.glautiumgabriel": {
@@ -395,13 +371,42 @@
    "nome": "@tataicintra",
    "profissao": "comerciante",
    "nivel": 56,
-   "hp": 602,
-   "hpMax": 602,
-   "atq": 120,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 124,
    "def": 58,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
+   "bCapa": 2,
+   "longe": false,
+   "guerreiro": false,
+   "mana": null,
+   "achados": [
+    {
+     "dia": 6,
+     "zona": "pomar",
+     "id": "caixa-de-separar-enxertos",
+     "bonus": {
+      "atq": 4
+     }
+    }
+   ],
+   "bonusAchado": {
+    "atq": 4
+   }
+  },
+  "@menor.k01_de_itz": {
+   "nome": "@menor.k01_de_itz",
+   "profissao": "explorador",
+   "nivel": 56,
+   "hp": 602,
+   "hpMax": 602,
+   "atq": 120,
+   "def": 60,
+   "bArma": 2,
+   "bSec": 0,
+   "bEsc": 2,
    "bCapa": 2,
    "longe": false,
    "guerreiro": false,
@@ -419,24 +424,6 @@
    "bonusAchado": {
     "hp": 2
    }
-  },
-  "@menor.k01_de_itz": {
-   "nome": "@menor.k01_de_itz",
-   "profissao": "explorador",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 120,
-   "def": 60,
-   "bArma": 2,
-   "bSec": 0,
-   "bEsc": 2,
-   "bCapa": 2,
-   "longe": false,
-   "guerreiro": false,
-   "mana": null,
-   "achados": [],
-   "bonusAchado": {}
   },
   "@isaac.jmy": {
    "nome": "@isaac.jmy",
@@ -528,7 +515,7 @@
    "hp": 600,
    "hpMax": 600,
    "atq": 120,
-   "def": 71,
+   "def": 60,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -536,19 +523,8 @@
    "longe": false,
    "guerreiro": false,
    "mana": null,
-   "achados": [
-    {
-     "dia": 9,
-     "zona": "castelo",
-     "id": "capacete-do-arauto-da-muralha",
-     "bonus": {
-      "def": 11
-     }
-    }
-   ],
-   "bonusAchado": {
-    "def": 11
-   }
+   "achados": [],
+   "bonusAchado": {}
   },
   "@sampaiojaiane": {
    "nome": "@sampaiojaiane",
@@ -566,6 +542,14 @@
    "guerreiro": false,
    "mana": null,
    "achados": [
+    {
+     "dia": 9,
+     "zona": "castelo",
+     "id": "capacete-do-arauto-da-muralha",
+     "bonus": {
+      "def": 11
+     }
+    },
     {
      "dia": 21,
      "zona": "floresta",
@@ -620,6 +604,35 @@
      "bonus": {
       "def": 4
      }
+    }
+   ],
+   "bonusAchado": {
+    "def": 4
+   }
+  },
+  "@danielaugustobiesso": {
+   "nome": "@danielaugustobiesso",
+   "profissao": "fazendeiro",
+   "nivel": 54,
+   "hp": 580,
+   "hpMax": 580,
+   "atq": 117,
+   "def": 60,
+   "bArma": 2,
+   "bSec": 1,
+   "bEsc": 0,
+   "bCapa": 2,
+   "longe": false,
+   "guerreiro": false,
+   "mana": null,
+   "achados": [
+    {
+     "dia": 4,
+     "zona": "vila",
+     "id": "caderno-de-contas-da-banca",
+     "bonus": {
+      "atq": 2
+     }
     },
     {
      "dia": 15,
@@ -640,35 +653,6 @@
    ],
    "bonusAchado": {
     "def": 4
-   }
-  },
-  "@danielaugustobiesso": {
-   "nome": "@danielaugustobiesso",
-   "profissao": "fazendeiro",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 119,
-   "def": 56,
-   "bArma": 2,
-   "bSec": 1,
-   "bEsc": 0,
-   "bCapa": 2,
-   "longe": false,
-   "guerreiro": false,
-   "mana": null,
-   "achados": [
-    {
-     "dia": 4,
-     "zona": "vila",
-     "id": "caderno-de-contas-da-banca",
-     "bonus": {
-      "atq": 2
-     }
-    }
-   ],
-   "bonusAchado": {
-    "atq": 2
    }
   },
   "@gods.samuka": {
@@ -739,11 +723,11 @@
   "@ozi_calderon": {
    "nome": "@ozi_calderon",
    "profissao": "bardo",
-   "nivel": 53,
-   "hp": 570,
-   "hpMax": 570,
-   "atq": 114,
-   "def": 57,
+   "nivel": 54,
+   "hp": 580,
+   "hpMax": 580,
+   "atq": 116,
+   "def": 58,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -761,13 +745,31 @@
    "hp": 580,
    "hpMax": 580,
    "atq": 116,
-   "def": 66,
+   "def": 64,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
    "bCapa": 2,
    "longe": false,
    "guerreiro": true,
+   "mana": null,
+   "achados": [],
+   "bonusAchado": {}
+  },
+  "@samuel_teles_01": {
+   "nome": "@samuel_teles_01",
+   "profissao": "ferreiro",
+   "nivel": 54,
+   "hp": 580,
+   "hpMax": 580,
+   "atq": 117,
+   "def": 60,
+   "bArma": 2,
+   "bSec": 1,
+   "bEsc": 2,
+   "bCapa": 2,
+   "longe": false,
+   "guerreiro": false,
    "mana": null,
    "achados": [
     {
@@ -791,20 +793,20 @@
     "def": 2
    }
   },
-  "@samuel_teles_01": {
-   "nome": "@samuel_teles_01",
-   "profissao": "ferreiro",
+  "@diegokallel": {
+   "nome": "@diegokallel",
+   "profissao": "soldado",
    "nivel": 54,
    "hp": 580,
    "hpMax": 580,
-   "atq": 124,
-   "def": 58,
+   "atq": 123,
+   "def": 64,
    "bArma": 2,
-   "bSec": 1,
+   "bSec": 0,
    "bEsc": 2,
    "bCapa": 2,
    "longe": false,
-   "guerreiro": false,
+   "guerreiro": true,
    "mana": null,
    "achados": [
     {
@@ -820,8 +822,8 @@
     "atq": 7
    }
   },
-  "@diegokallel": {
-   "nome": "@diegokallel",
+  "@dassow_djony": {
+   "nome": "@dassow_djony",
    "profissao": "soldado",
    "nivel": 53,
    "hp": 570,
@@ -837,35 +839,6 @@
    "mana": null,
    "achados": [],
    "bonusAchado": {}
-  },
-  "@dassow_djony": {
-   "nome": "@dassow_djony",
-   "profissao": "soldado",
-   "nivel": 53,
-   "hp": 570,
-   "hpMax": 570,
-   "atq": 116,
-   "def": 63,
-   "bArma": 2,
-   "bSec": 0,
-   "bEsc": 2,
-   "bCapa": 2,
-   "longe": false,
-   "guerreiro": true,
-   "mana": null,
-   "achados": [
-    {
-     "dia": 8,
-     "zona": "pomar",
-     "id": "sacola-de-colher-nozes",
-     "bonus": {
-      "atq": 2
-     }
-    }
-   ],
-   "bonusAchado": {
-    "atq": 2
-   }
   },
   "@moisesdomingosf": {
    "nome": "@moisesdomingosf",
@@ -883,6 +856,14 @@
    "guerreiro": false,
    "mana": null,
    "achados": [
+    {
+     "dia": 8,
+     "zona": "pomar",
+     "id": "sacola-de-colher-nozes",
+     "bonus": {
+      "atq": 2
+     }
+    },
     {
      "dia": 13,
      "zona": "prado",
@@ -920,11 +901,29 @@
    "nivel": 53,
    "hp": 570,
    "hpMax": 570,
-   "atq": 119,
+   "atq": 115,
    "def": 57,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
+   "bCapa": 2,
+   "longe": false,
+   "guerreiro": false,
+   "mana": null,
+   "achados": [],
+   "bonusAchado": {}
+  },
+  "@_rai.la.ne_": {
+   "nome": "@_rai.la.ne_",
+   "profissao": "fazendeiro",
+   "nivel": 53,
+   "hp": 570,
+   "hpMax": 570,
+   "atq": 119,
+   "def": 55,
+   "bArma": 2,
+   "bSec": 1,
+   "bEsc": 0,
    "bCapa": 2,
    "longe": false,
    "guerreiro": false,
@@ -950,24 +949,6 @@
    "bonusAchado": {
     "atq": 4
    }
-  },
-  "@_rai.la.ne_": {
-   "nome": "@_rai.la.ne_",
-   "profissao": "fazendeiro",
-   "nivel": 53,
-   "hp": 570,
-   "hpMax": 570,
-   "atq": 115,
-   "def": 55,
-   "bArma": 2,
-   "bSec": 1,
-   "bEsc": 0,
-   "bCapa": 2,
-   "longe": false,
-   "guerreiro": false,
-   "mana": null,
-   "achados": [],
-   "bonusAchado": {}
   },
   "@muryvieira_": {
    "nome": "@muryvieira_",
@@ -1065,13 +1046,31 @@
    "nivel": 52,
    "hp": 560,
    "hpMax": 560,
-   "atq": 115,
+   "atq": 113,
    "def": 56,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
    "bCapa": 2,
    "longe": false,
+   "guerreiro": false,
+   "mana": null,
+   "achados": [],
+   "bonusAchado": {}
+  },
+  "@eopedrinhonepai": {
+   "nome": "@eopedrinhonepai",
+   "profissao": "alquimista",
+   "nivel": 52,
+   "hp": 560,
+   "hpMax": 560,
+   "atq": 115,
+   "def": 43,
+   "bArma": 2,
+   "bSec": 1,
+   "bEsc": 0,
+   "bCapa": 2,
+   "longe": true,
    "guerreiro": false,
    "mana": null,
    "achados": [
@@ -1087,24 +1086,6 @@
    "bonusAchado": {
     "atq": 2
    }
-  },
-  "@eopedrinhonepai": {
-   "nome": "@eopedrinhonepai",
-   "profissao": "alquimista",
-   "nivel": 52,
-   "hp": 560,
-   "hpMax": 560,
-   "atq": 113,
-   "def": 43,
-   "bArma": 2,
-   "bSec": 1,
-   "bEsc": 0,
-   "bCapa": 2,
-   "longe": true,
-   "guerreiro": false,
-   "mana": null,
-   "achados": [],
-   "bonusAchado": {}
   },
   "@kaiobentopereira": {
    "nome": "@kaiobentopereira",
@@ -1228,11 +1209,11 @@
   "@novelinha.biblia": {
    "nome": "@novelinha.biblia",
    "profissao": "cavaleiro",
-   "nivel": 48,
-   "hp": 520,
-   "hpMax": 520,
-   "atq": 104,
-   "def": 57,
+   "nivel": 49,
+   "hp": 530,
+   "hpMax": 530,
+   "atq": 106,
+   "def": 58,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1264,11 +1245,11 @@
   "@felipz_xz": {
    "nome": "@felipz_xz",
    "profissao": "ferreiro",
-   "nivel": 24,
-   "hp": 280,
-   "hpMax": 280,
-   "atq": 57,
-   "def": 28,
+   "nivel": 25,
+   "hp": 290,
+   "hpMax": 290,
+   "atq": 59,
+   "def": 29,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1347,11 +1328,11 @@
   "@aloha.midia": {
    "nome": "@aloha.midia",
    "profissao": "cacador",
-   "nivel": 13,
-   "hp": 170,
-   "hpMax": 170,
-   "atq": 35,
-   "def": 17,
+   "nivel": 14,
+   "hp": 180,
+   "hpMax": 180,
+   "atq": 37,
+   "def": 18,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1365,11 +1346,11 @@
   "@kaio_a0": {
    "nome": "@kaio_a0",
    "profissao": "padeiro",
-   "nivel": 13,
-   "hp": 170,
-   "hpMax": 170,
-   "atq": 34,
-   "def": 15,
+   "nivel": 14,
+   "hp": 180,
+   "hpMax": 180,
+   "atq": 36,
+   "def": 16,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
