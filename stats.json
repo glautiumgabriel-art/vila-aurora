@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-30T13:52",
+ "geradoEm": "2026-11-30T14:52",
  "relogioVila": {
   "dia": 28,
-  "hora": 13
+  "hora": 14
  },
  "moradores": 51,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 57,
-   "xp": 161280,
+   "xp": 161530,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 57,
-   "xp": 161128,
+   "xp": 161378,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 57,
-   "xp": 161094,
+   "xp": 161344,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 57,
-   "xp": 161093,
+   "xp": 161343,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 57,
-   "xp": 161067,
+   "xp": 161317,
    "titulo": "Lenda"
   }
  ],
@@ -203,7 +203,7 @@
    "nivel": 57,
    "hp": 610,
    "hpMax": 610,
-   "atq": 122,
+   "atq": 126,
    "def": 67,
    "bArma": 2,
    "bSec": 0,
@@ -212,8 +212,19 @@
    "longe": false,
    "guerreiro": true,
    "mana": null,
-   "achados": [],
-   "bonusAchado": {}
+   "achados": [
+    {
+     "dia": 17,
+     "zona": "rio",
+     "id": "martelo-dos-sinos-de-chuva",
+     "bonus": {
+      "atq": 4
+     }
+    }
+   ],
+   "bonusAchado": {
+    "atq": 4
+   }
   },
   "@dudabsl_": {
    "nome": "@dudabsl_",
@@ -417,11 +428,11 @@
   "@isaac.jmy": {
    "nome": "@isaac.jmy",
    "profissao": "cavaleiro",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 120,
-   "def": 66,
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 122,
+   "def": 67,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -464,11 +475,11 @@
   "@thayl_ermatheus": {
    "nome": "@thayl_ermatheus",
    "profissao": "cavaleiro",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 120,
-   "def": 66,
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 122,
+   "def": 67,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1328,11 +1339,11 @@
   "@aloha.midia": {
    "nome": "@aloha.midia",
    "profissao": "cacador",
-   "nivel": 15,
-   "hp": 190,
-   "hpMax": 190,
-   "atq": 39,
-   "def": 19,
+   "nivel": 16,
+   "hp": 200,
+   "hpMax": 200,
+   "atq": 41,
+   "def": 20,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1346,11 +1357,11 @@
   "@kaio_a0": {
    "nome": "@kaio_a0",
    "profissao": "padeiro",
-   "nivel": 15,
-   "hp": 190,
-   "hpMax": 190,
-   "atq": 38,
-   "def": 17,
+   "nivel": 16,
+   "hp": 200,
+   "hpMax": 200,
+   "atq": 40,
+   "def": 18,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -1482,18 +1493,6 @@
    "quem": "@aloha.midia",
    "tipo": "doma",
    "texto": "@aloha.midia e os amigos cercaram um cavalo selvagem e domaram! Agora @aloha.midia anda montado."
-  },
-  {
-   "quando": 1795971490900,
-   "quem": "@kaio_a0",
-   "tipo": "briga_derrota",
-   "texto": "@kaio_a0 foi encarar outra vila, perdeu a briga e voltou correndo para casa."
-  },
-  {
-   "quando": 1795971466900,
-   "quem": "@aloha.midia",
-   "tipo": "derrota",
-   "texto": "@aloha.midia encostou sozinho em um urso da floresta e levou a pior. Reiniciou no último ponto seguro e perdeu um nível."
   }
  ]
 }
