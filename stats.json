@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-30T06:51",
+ "geradoEm": "2026-11-30T07:51",
  "relogioVila": {
   "dia": 28,
-  "hora": 6
+  "hora": 7
  },
  "moradores": 51,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 57,
-   "xp": 159530,
+   "xp": 159780,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 57,
-   "xp": 159378,
+   "xp": 159628,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 57,
-   "xp": 159344,
+   "xp": 159594,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 57,
-   "xp": 159343,
+   "xp": 159593,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 57,
-   "xp": 159317,
+   "xp": 159567,
    "titulo": "Lenda"
   }
  ],
@@ -352,11 +352,11 @@
   "@dr.glautiumgabriel": {
    "nome": "@dr.glautiumgabriel",
    "profissao": "cozinheiro",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 121,
-   "def": 58,
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 123,
+   "def": 59,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -399,11 +399,11 @@
   "@menor.k01_de_itz": {
    "nome": "@menor.k01_de_itz",
    "profissao": "explorador",
-   "nivel": 56,
-   "hp": 602,
-   "hpMax": 602,
-   "atq": 120,
-   "def": 60,
+   "nivel": 57,
+   "hp": 612,
+   "hpMax": 612,
+   "atq": 122,
+   "def": 61,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -989,11 +989,11 @@
   "@cf.ayshinha_": {
    "nome": "@cf.ayshinha_",
    "profissao": "cavaleiro",
-   "nivel": 52,
-   "hp": 560,
-   "hpMax": 560,
-   "atq": 112,
-   "def": 62,
+   "nivel": 53,
+   "hp": 570,
+   "hpMax": 570,
+   "atq": 114,
+   "def": 63,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
