@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-30T15:52",
+ "geradoEm": "2026-11-30T17:52",
  "relogioVila": {
   "dia": 28,
-  "hora": 15
+  "hora": 17
  },
  "moradores": 51,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 57,
-   "xp": 161780,
+   "xp": 162281,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 57,
-   "xp": 161628,
+   "xp": 162129,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 57,
-   "xp": 161594,
+   "xp": 162095,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 57,
-   "xp": 161593,
+   "xp": 162094,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 57,
-   "xp": 161567,
+   "xp": 162068,
    "titulo": "Lenda"
   }
  ],
@@ -187,7 +187,7 @@
  "vilas": 3,
  "ultimoMorador": {
   "nome": "@kaio_a0",
-  "nomeCompleto": "",
+  "nomeCompleto": "Тишина",
   "profissao": "padeiro",
   "sexo": "?",
   "chegouEm": "2026-11-28T14:52",
@@ -511,11 +511,11 @@
   "@gbx.ws": {
    "nome": "@gbx.ws",
    "profissao": "fazendeiro",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 120,
-   "def": 60,
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 122,
+   "def": 61,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -741,11 +741,11 @@
   "@salomaojr31": {
    "nome": "@salomaojr31",
    "profissao": "soldado",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 116,
-   "def": 64,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 118,
+   "def": 65,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1173,11 +1173,11 @@
   "@leolindo6.7": {
    "nome": "@leolindo6.7",
    "profissao": "explorador",
-   "nivel": 51,
-   "hp": 550,
-   "hpMax": 550,
-   "atq": 111,
-   "def": 55,
+   "nivel": 52,
+   "hp": 560,
+   "hpMax": 560,
+   "atq": 113,
+   "def": 56,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1191,10 +1191,10 @@
   "@nankhumwaemmanuel": {
    "nome": "@nankhumwaemmanuel",
    "profissao": "arqueiro",
-   "nivel": 50,
-   "hp": 540,
-   "hpMax": 540,
-   "atq": 108,
+   "nivel": 51,
+   "hp": 550,
+   "hpMax": 550,
+   "atq": 110,
    "def": 42,
    "bArma": 2,
    "bSec": 0,
@@ -1446,36 +1446,6 @@
    "quem": "@aloha.midia",
    "tipo": "briga_vitoria",
    "texto": "@aloha.midia encarou um morador de outra vila na praça deles e venceu. Ganhou respeito."
-  },
-  {
-   "quando": 1795984450900,
-   "quem": "@kaio_a0",
-   "tipo": "queda",
-   "texto": "@kaio_a0 escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
-  },
-  {
-   "quando": 1795982986900,
-   "quem": "@aloha.midia",
-   "tipo": "vitoria",
-   "texto": "@aloha.midia acertaram de longe uma galinha fujona e ganharam uma pena da sorte."
-  },
-  {
-   "quando": 1795980130900,
-   "quem": "@kaio_a0",
-   "tipo": "briga_vitoria",
-   "texto": "@kaio_a0 encarou um morador de outra vila na praça deles e venceu. Ganhou respeito."
-  },
-  {
-   "quando": 1795978690900,
-   "quem": "@kaio_a0",
-   "tipo": "queda",
-   "texto": "@kaio_a0 escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
-  },
-  {
-   "quando": 1795978666900,
-   "quem": "@aloha.midia",
-   "tipo": "briga_derrota",
-   "texto": "@aloha.midia foi encarar outra vila, perdeu a briga e voltou correndo para casa."
   }
  ]
 }
