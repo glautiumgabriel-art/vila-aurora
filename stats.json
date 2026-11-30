@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-30T01:52",
+ "geradoEm": "2026-11-30T02:54",
  "relogioVila": {
   "dia": 28,
-  "hora": 1
+  "hora": 2
  },
  "moradores": 52,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 57,
-   "xp": 158281,
+   "xp": 158530,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 57,
-   "xp": 158129,
+   "xp": 158378,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 57,
-   "xp": 158095,
+   "xp": 158344,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 57,
-   "xp": 158094,
+   "xp": 158343,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 57,
-   "xp": 158068,
+   "xp": 158317,
    "titulo": "Lenda"
   }
  ],
@@ -645,11 +645,11 @@
   "@danielaugustobiesso": {
    "nome": "@danielaugustobiesso",
    "profissao": "fazendeiro",
-   "nivel": 53,
-   "hp": 570,
-   "hpMax": 570,
-   "atq": 117,
-   "def": 55,
+   "nivel": 54,
+   "hp": 580,
+   "hpMax": 580,
+   "atq": 119,
+   "def": 56,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -954,11 +954,11 @@
   "@_rai.la.ne_": {
    "nome": "@_rai.la.ne_",
    "profissao": "fazendeiro",
-   "nivel": 52,
-   "hp": 560,
-   "hpMax": 560,
-   "atq": 113,
-   "def": 54,
+   "nivel": 53,
+   "hp": 570,
+   "hpMax": 570,
+   "atq": 115,
+   "def": 55,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -972,11 +972,11 @@
   "@muryvieira_": {
    "nome": "@muryvieira_",
    "profissao": "pastor",
-   "nivel": 52,
-   "hp": 560,
-   "hpMax": 560,
-   "atq": 112,
-   "def": 54,
+   "nivel": 53,
+   "hp": 570,
+   "hpMax": 570,
+   "atq": 114,
+   "def": 55,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -990,11 +990,11 @@
   "@kauedomingues894": {
    "nome": "@kauedomingues894",
    "profissao": "bardo",
-   "nivel": 52,
-   "hp": 560,
-   "hpMax": 560,
-   "atq": 113,
-   "def": 54,
+   "nivel": 53,
+   "hp": 570,
+   "hpMax": 570,
+   "atq": 115,
+   "def": 55,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -1366,7 +1366,7 @@
    "nome": "@kaio_a0",
    "profissao": "padeiro",
    "nivel": 13,
-   "hp": 136,
+   "hp": 170,
    "hpMax": 170,
    "atq": 34,
    "def": 15,
