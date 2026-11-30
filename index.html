@@ -286,13 +286,20 @@ if (/[?&](?:cinema=1|abertura=1|segredo=1|cam=[^&]+)/.test(location.search))
   </div>
 
   <aside class="side">
+    <section id="identidadeVila" aria-label="Meu personagem">
+      <button id="ondeEstou" type="button" aria-controls="meuBox">📍 Onde estou</button>
+      <div id="identidadeEscolhida" hidden>
+        <span id="meuArroba" aria-live="polite"></span>
+        <button id="esquecerPersonagem" class="ghost" type="button">Não sou eu</button>
+      </div>
+    </section>
     <section class="box busca-box recolhida" id="buscaBox">
       <button id="abreBusca" type="button" aria-expanded="false" aria-controls="campoBusca">🔍 Ache seu personagem</button>
       <div class="busca-ideia">💬 Comente no Instagram o que seu personagem deve fazer ou uma ideia: as melhores viram realidade aqui.</div>
       <div id="campoBusca" hidden>
       <h2>Procurar meu personagem</h2>
-      <div class="busca-dica">Digite seu @ e veja seu personagem 👇</div>
-      <input id="busca" type="search" placeholder="@seu_instagram" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <div id="dicaMeuPersonagem" class="busca-dica" hidden>Digite seu @ e veja seu personagem</div>
+      <input id="busca" type="search" aria-label="Seu arroba do Instagram" placeholder="@seu_instagram" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
       <div class="results" id="resultados"></div>
       </div>
     </section>
@@ -308,6 +315,7 @@ if (/[?&](?:cinema=1|abertura=1|segredo=1|cam=[^&]+)/.test(location.search))
         <button type="button" class="ghost" id="presentearMorador">Presentear</button>
         <button type="button" class="ghost" id="tarefaMorador">Dar tarefa curta</button>
       </div>
+      <button id="esteSouEu" class="ghost" type="button" hidden>Este sou eu</button>
       <div id="retornoAcao" role="status"></div>
       <div class="equip" id="selEquip"></div>
       <div>
@@ -2316,6 +2324,30 @@ function reconstroiCasas(){ caminhos.limparCasas(); const lista=todos(); for(let
   }
   cabRot.forEach(s=>scene.remove(s)); cabRot.clear(); }
 function rotuloCabana(m,i){ let s=cabRot.get(m.id); if(!s){ const c=casaDe(i); s=rotulo(m.nome,c.x,3.9,c.z,3.4); if(m.discreto){ s.visible=false; s.userData.prioridade=-9; } cabRot.set(m.id,s); } return s; }
+const destaqueMeu=new THREE.Group(); destaqueMeu.name="meu-personagem";
+destaqueMeu.visible=false;
+scene.add(destaqueMeu);
+let aroMeu, rotuloMeu;
+
+function atualizaDestaqueMeu(posicao){
+  const visivel=!!posicao && !document.body.classList.contains("cinema");
+  destaqueMeu.visible=visivel;
+  if(!visivel) return;
+  if(!aroMeu){
+    aroMeu=new THREE.Mesh(new THREE.RingGeometry(0.96,1.24,40),
+      new THREE.MeshBasicMaterial({color:0xffd24a,fog:false,toneMapped:false}));
+    aroMeu.rotation.x=-Math.PI/2;
+    destaqueMeu.add(aroMeu);
+    rotuloMeu=rotuloEm(destaqueMeu,"▼ VOCÊ",0,0,0,5.7,"#ffd24a");
+    rotuloMeu.userData.prioridade=30;
+    rotuloMeu.renderOrder=6;
+  }
+  const {x,y,z,altura}=posicao;
+  destaqueMeu.position.set(x,y,z);
+  aroMeu.position.y=0.045;
+  aroMeu.scale.setScalar(THREE.MathUtils.clamp(orb.r/28,1,2));
+  rotuloMeu.position.y=altura;
+}
 const marcador=cone(0.45,0.9,M.fogo2,0,0,0); marcador.rotation.x=Math.PI; marcador.visible=false; marcador.castShadow=false;
 const CAVEIRAS=[]; (function(){ const c=document.createElement("canvas"); c.width=64; c.height=64; const g=c.getContext("2d"); g.font="700 46px Nunito, sans-serif"; g.textAlign="center"; g.textBaseline="middle"; g.fillStyle="#fff"; g.fillText("\u2620",32,34); const t=new THREE.CanvasTexture(c); for(let k=0;k<12;k++){ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false})); sp.scale.set(0.8,0.8,1); sp.visible=false; scene.add(sp); CAVEIRAS.push(sp); } })();
 const CORACOES=[]; (function(){ const c=document.createElement("canvas"); c.width=64; c.height=64; const g=c.getContext("2d"); g.font="700 52px Nunito, sans-serif"; g.textAlign="center"; g.textBaseline="middle"; g.fillStyle="#ff5c8a"; g.fillText("\u2665",32,34); const t=new THREE.CanvasTexture(c);
@@ -2518,7 +2550,7 @@ function renderPanorama(now){
       PASSAROS,FUMACAS,CORACOES,CAVEIRAS,AQUA.map(a=>a.g),PETS.map(p=>p.g),INVG.mons.map(m=>m.g)]){
     for(const o of grupo)ocultar(o);
   }
-  for(const o of [marcador,realce,DRAGAO,sombraDragao,NEVE,CHUVA,VAGALUMES,BAU_OBJ.g])ocultar(o);
+  for(const o of [marcador,destaqueMeu,realce,DRAGAO,sombraDragao,NEVE,CHUVA,VAGALUMES,BAU_OBJ.g])ocultar(o);
   for(const e of luzesLista||[])ocultar(e.l);
   const sombras=renderer.shadowMap.enabled;
   renderer.shadowMap.enabled=false;
@@ -2575,7 +2607,12 @@ function anima(){
   const agoraItens=agoraMundo(), bauAtual=bauDoDia(w.dia);
   const relogioItens=revisaoAchados+":"+w.dia+":"+(bauAtual&&agoraItens>=bauAtual.achado?bauAtual.quem.id:"");
   posSel=null; let selDentro=null; let arvoreBalanca=null; let nomesMostrados=0;
+  let bonecoMeu=null, dentroMeu=null;
   lista.forEach((m,i)=>{ if(!visiveis.has(m.id)) return; rotuloCabana(m,i); const b=garanteBoneco(m); const e=estado(m,i,w); const u=b.userData; atualizaAchadoNaMao(m,u.mao,agoraItens,relogioItens); aplicaMao(u,e); const sel=m.id===selecionado;
+    if(m.id===meuId){
+      if(e.dentro) dentroMeu=e;
+      else bonecoMeu=b;
+    }
     if(candidatos&&e.social) candidatos.push({id:m.id,b});
     const c0=casaDe(i); const perto=(orb.r<36 && (e.x-orb.target.x)**2+(e.z-orb.target.z)**2<340 && nomesMostrados<(MOBILE?8:14)) || sel; u.nome.visible=perto&&!e.dentro&&!m.discreto; if(u.nome.visible) nomesMostrados++; const rc=cabRot.get(m.id); if(rc) rc.visible=!m.discreto&&orb.r<24 && (c0.x-orb.target.x)**2+(c0.z-orb.target.z)**2<400;
     u.vis.visible=!!e.visita&&!e.dentro; if(u.vis.visible) u.vis.position.y=2.95+Math.sin(tsec*5)*0.1;
@@ -2628,6 +2665,14 @@ function anima(){
   for(let k=nc;k<CORACOES.length;k++) CORACOES[k].visible=false; for(let k=nk;k<CAVEIRAS.length;k++) CAVEIRAS[k].visible=false;
   if(selDentro){ marcador.visible=false; } else if(posSel){ if(seguindo)vistaMundo=false; marcador.visible=true; marcador.position.set(posSel.x,posSel.y+Math.sin(tsec*4)*0.15,posSel.z); marcador.rotation.y=tsec*2; if(seguindo){ orb.alvo.set(posSel.x,1,posSel.z); } }
   else if(!selDentro) marcador.visible=false;
+  const posMeu=bonecoMeu?.visible
+    ? {x:bonecoMeu.position.x,y:bonecoMeu.position.y,z:bonecoMeu.position.z,altura:3.5}
+    : dentroMeu && {x:dentroMeu.x,y:0,z:dentroMeu.z,altura:6.8};
+  atualizaDestaqueMeu(posMeu);
+  if(seguindo&&selecionado===meuId&&bonecoMeu?.visible){
+    orb.alvo.set(posMeu.x,posMeu.y+1.1,posMeu.z);
+    marcador.visible=false;
+  }
   const vilaoAtivo = hash("vil"+Math.floor(w.t))%5===0 && w.hora>=6 && w.hora<=22; goblin.visible=vilaoAtivo;
   if(vilaoAtivo)passeio.passo(goblin,vila(0),"goblin",dtBichos);
   if(selecaoManualAte&&now>=selecaoManualAte) soltarSelecao();
@@ -2719,6 +2764,7 @@ function atualizaCard(forca){
   const lista=todos(); const i=lista.findIndex(m=>m.id===selecionado); const box=$("meuBox");
   if(i<0){ box.hidden=true; atualizaHistoria(null); return; } box.hidden=false;
   const m=lista[i], w=mundo(), e=estado(m,i,w), p=PROF[m.profissao]||PROF.bardo, x=xpDe(m), eq=equipamentoDe(m);
+  $("esteSouEu").hidden=!podeSerEu(m)||meuId===m.id;
   $("selNome").textContent=m.nome; $("selProf").textContent=(premiosDe(m).recrutador&&!m.npc?"🤝 "+rotRecrutador(m)+" · ":"")+(m.fundadorVila?"👑 "+generoTxt(m,"Fundador","Fundadora")+" de "+(m.vilaFundada||vilaDe(i).nome)+" · ":"")+(m.lado==="vilao"?"😈 "+(m.papelVilao||generoTxt(m,"Vilão","Vilã"))+" · ":"")+tituloDe(m,x)+" "+nomeProf(m)+(m.npc?" · NPC da Vila Aurora":"")+(m.exemplo?" · exemplo":"");
   const local=acoesLocais.get(m.id)?.[0];
   const acao=local&&local.ate>Date.now()?ACOES_LOCAIS[local.tipo].acao:e.acao;
@@ -2754,30 +2800,158 @@ function atualizaCard(forca){
 (function(){ const d=$("dica"); if(!d) return; if(MOBILE) d.textContent="Arraste para girar · pinça para aproximar · toque num morador ou prédio"; const some=()=>{ d.style.transition="opacity .6s"; d.style.opacity="0"; setTimeout(()=>{ d.hidden=true; },700); }; setTimeout(some,5000); canvas.addEventListener("pointerdown",some,{once:true}); })();
 $("lugarFechar").addEventListener("click",()=>{ $("lugarBox").hidden=true; if(realce) realce.visible=false; irParaVila(VILA_ATUAL); $("lugarBox").hidden=true; });
 $("btnSeguir").addEventListener("click",()=>{ seguindo=true; fixarSelecao(); zoomSeLonge(26); });
-function botaoMorador(m){ const b=document.createElement("button"); b.type="button"; const p=PROF[m.profissao]||PROF.bardo; const x=xpDe(m); b.innerHTML="<span></span> <span>· "+nomeProf(m)+" · nv "+x.nivel+(m.npc?" · NPC":"")+"</span>"; b.lastChild.append(" · "+vila(m.vi).nome); b.firstChild.textContent=m.nome; b.firstChild.style.color="inherit"; b.addEventListener("click",()=>selecionar(m.id,true)); return b; }
+function botaoMorador(m, aoEscolher=()=>selecionar(m.id,true)){ const b=document.createElement("button"); b.type="button"; const p=PROF[m.profissao]||PROF.bardo; const x=xpDe(m); b.innerHTML="<span></span> <span>· "+nomeProf(m)+" · nv "+x.nivel+(m.npc?" · NPC":"")+"</span>"; b.lastChild.append(" · "+vila(m.vi).nome); b.firstChild.textContent=m.nome; b.firstChild.style.color="inherit"; b.addEventListener("click",aoEscolher); return b; }
 let assinaturaLista="";
 function renderLista(){ const moradores=todos().filter(m=>!m.npc).slice(-40);
  const proxima=todos().length+"|"+moradores.map(m=>[m.id,m.nome,nomeProf(m),xpDe(m).nivel,m.vi,m.discreto].join("~")).join("|");
  if(proxima===assinaturaLista) return; assinaturaLista=proxima; const r=$("listaMoradores"); r.innerHTML=""; const l=todos().filter(m=>!m.npc); const ld=l.slice(-40).reverse(); ld.filter(m=>!m.discreto).concat(ld.filter(m=>m.discreto)).forEach(m=>r.appendChild(botaoMorador(m))); $("listaNota").textContent=(l.length>40?"Mostrando os 40 mais recentes de "+l.length+". ":"")+"Cada @ que segue a página vira um morador, sozinho. Cada seguidor vira um personagem, e os comentários mudam o jogo."; }
+const normA=t=>String(t||"").trim().toLowerCase().replace(/^@/,"");
+const chaveMeu="vila.meuPersonagem", chaveDica="vila.dicaMeuPersonagem";
+const euDaURL=normA(new URLSearchParams(location.search).get("eu"));
+const podeSerEu=m=>!!m&&!m.npc&&!m.discreto;
+let meuId=null, idLembrado=null;
+try{ idLembrado=localStorage.getItem(chaveMeu); }catch(e){}
+
+function abreBusca(aberta){
+  $("campoBusca").hidden=!aberta;
+  $("buscaBox").classList.toggle("recolhida",!aberta);
+  $("abreBusca").setAttribute("aria-expanded",String(aberta));
+  $("abreBusca").textContent=aberta?"✕ Fechar busca":"🔍 Ache seu personagem";
+  if(aberta){
+    $("busca").dispatchEvent(new Event("input"));
+    $("busca").focus({preventScroll:true});
+  }else{
+    $("busca").blur();
+    $("dicaMeuPersonagem").hidden=true;
+  }
+}
+
+function mostraIdentidade(m){
+  meuId=m?.id??null;
+  $("identidadeEscolhida").hidden=!m;
+  $("meuArroba").textContent=m?.nome??"";
+  if(m) $("dicaMeuPersonagem").hidden=true;
+  destaqueMeu.visible=false;
+}
+
+function guardaIdentidade(m, peloLink=false){
+  mostraIdentidade(m);
+  idLembrado=meuId;
+  try{
+    if(m) localStorage.setItem(chaveMeu,m.id);
+    else localStorage.removeItem(chaveMeu);
+  }catch(e){}
+  if(!peloLink){
+    const url=new URL(location.href);
+    if(url.searchParams.has("eu")){
+      url.searchParams.delete("eu");
+      history.replaceState(history.state,"",url);
+    }
+  }
+}
+
+function cameraMeuPersonagem(m){
+  INTRO=null;
+  camFixa=false;
+  vistaMundo=false;
+  destinoMundo="";
+  camera.far=1200;
+  camera.updateProjectionMatrix();
+  $("lugarBox").hidden=true;
+  selecionar(m.id,true);
+  const boneco=bonecos.get(m.id);
+  Object.assign(orb,{r:11,phi:1.06,rAlvo:null,phiAlvo:null});
+  if(boneco?.visible) orb.theta=boneco.rotation.y;
+  ultimoCulling=-Infinity;
+}
+
+function escolheNaBusca(m){
+  if(!podeSerEu(m)) return;
+  guardaIdentidade(m);
+  $("busca").value=m.nome;
+  abreBusca(false);
+  cameraMeuPersonagem(m);
+  if(MOBILE) $("mapBox").scrollIntoView({block:"start"});
+}
+
+function iniciaIdentidade(){
+  if(MODO_CINEMA||MODO_ABERTURA||MODO_SEGREDO||PARAM_CAM) return false;
+  const lista=todos().filter(podeSerEu);
+  const link=euDaURL && lista.find(m=>normA(m.nome)===euDaURL);
+  if(link){
+    guardaIdentidade(link,true);
+    abreBusca(false);
+    cameraMeuPersonagem(link);
+    if(MOBILE) requestAnimationFrame(()=>$("mapBox").scrollIntoView({block:"start"}));
+    return true;
+  }
+  const salvo=lista.find(m=>String(m.id)===idLembrado);
+  if(salvo){
+    mostraIdentidade(salvo);
+    if(!location.hash&&!VILA_URL) cameraMeuPersonagem(salvo);
+    return false;
+  }
+  let viuDica=false;
+  try{
+    viuDica=localStorage.getItem(chaveDica)==="1";
+    if(!viuDica) localStorage.setItem(chaveDica,"1");
+  }catch(e){}
+  if(!viuDica){
+    $("dicaMeuPersonagem").hidden=false;
+    abreBusca(true);
+  }
+  return false;
+}
+
+function resultadosBusca(){
+  const termo=normA($("busca").value);
+  return todos().filter(m=>podeSerEu(m)&&normA(m.nome).includes(termo)).sort(
+    (a,b)=>Number(normA(b.nome)===termo)-Number(normA(a.nome)===termo)
+  ).slice(0,8);
+}
+
 $("busca").addEventListener("input",()=>{
-  const q=$("busca").value.trim().toLowerCase().replace(/^@/,""); const r=$("resultados"); r.innerHTML="";
-  (q?todos():[...todos()].sort((a,b)=>Number(!!a.npc)-Number(!!b.npc))).filter(m=>m.nome.toLowerCase().replace(/^@/,"").includes(q)).slice(0,8).forEach(m=>{ const b=botaoMorador(m); b.addEventListener("click",()=>{ r.innerHTML=""; $("busca").value=m.nome; abreBusca(false); if(MOBILE) $("meuBox").scrollIntoView({block:"start"}); }); r.appendChild(b); });
-  if(!r.children.length){ r.innerHTML='<span class="small">Ainda não é morador? Siga <b>@vilaauroraoficial</b> e em até 1 hora você nasce aqui</span>'; }
+  const r=$("resultados");
+  const termo=normA($("busca").value);
+  r.replaceChildren();
+  if(!termo) return;
+  for(const m of resultadosBusca()) r.appendChild(botaoMorador(m,()=>escolheNaBusca(m)));
+  if(!r.children.length) r.innerHTML='<span class="small">Ainda não é morador? Siga <b>@vilaauroraoficial</b> e em até 1 hora você nasce aqui.</span>';
 });
-function abreBusca(aberta){ $("campoBusca").hidden=!aberta; $("buscaBox").classList.toggle("recolhida",!aberta); $("abreBusca").setAttribute("aria-expanded",String(aberta)); $("abreBusca").textContent=aberta?"✕ Fechar busca":"🔍 Ache seu personagem"; if(aberta){ $("busca").dispatchEvent(new Event("input")); $("busca").focus({preventScroll:true}); } else $("busca").blur(); }
+$("busca").addEventListener("keydown",e=>{
+  if(e.key!=="Enter") return;
+  e.preventDefault();
+  const termo=normA($("busca").value);
+  if(!termo) return;
+  const opcoes=resultadosBusca();
+  const exato=opcoes.find(m=>normA(m.nome)===termo);
+  if(exato||opcoes.length===1) escolheNaBusca(exato||opcoes[0]);
+});
 $("abreBusca").addEventListener("click",()=>abreBusca($("campoBusca").hidden));
 $("buscaBox").addEventListener("keydown",e=>{ if(e.key==="Escape"){ abreBusca(false); $("abreBusca").focus({preventScroll:true}); } });
-const normA=t=>String(t||"").trim().toLowerCase().replace(/^@/,"");
-function irDeFrente(id){ GIRA=false; selecionar(id,true); setTimeout(()=>{ const li=todos(); const ii=li.findIndex(m=>m.id===id); const dentro=ii>=0&&estado(li[ii],ii,mundo()).dentro; const b=bonecos.get(id); if(b&&!camFixa&&!dentro){ orb.theta=b.rotation.y; orb.rAlvo=9; orb.phiAlvo=1.12; } },60); }
-$("busca").addEventListener("input",()=>{ $("buscaBox").classList.remove("destaque"); });
+$("ondeEstou").addEventListener("click",()=>{
+  const m=todos().find(p=>p.id===meuId&&podeSerEu(p));
+  if(m){
+    cameraMeuPersonagem(m);
+    if(MOBILE) $("mapBox").scrollIntoView({block:"start"});
+  }else{
+    abreBusca(true);
+    $("busca").scrollIntoView({block:"nearest"});
+  }
+});
+$("esteSouEu").addEventListener("click",()=>{
+  const m=todos().find(p=>p.id===selecionado&&podeSerEu(p));
+  if(m) escolheNaBusca(m);
+});
+$("esquecerPersonagem").addEventListener("click",()=>{
+  guardaIdentidade(null);
+  $("busca").value="";
+  atualizaCard();
+  abreBusca(true);
+  $("busca").scrollIntoView({block:"nearest"});
+});
 $("selVila").addEventListener("change",e=>{ if(e.target.value==="visao-geral"||e.target.value.startsWith("regiao-")){irAoMundo(e.target.value);return;}
   if(e.target.value==="sombria"){ vistaMundo=false; destinoMundo=""; seguindo=false; travaEm({x:SOMBRIA.x,z:SOMBRIA.z},26,0.85); cartaoSombria(); return; } irParaVila(+e.target.value); });
-$("busca").addEventListener("keydown",ev=>{ if(ev.key!=="Enter") return; ev.preventDefault(); const q=normA($("busca").value); const r=$("resultados"); if(!q) return;
-  const L=todos(); const m=L.find(x=>normA(x.nome)===q)||L.filter(x=>!x.npc).find(x=>normA(x.nome).includes(q));
-  if(!m){ r.innerHTML='<span class="small">Ainda não é morador? Siga <b>@vilaauroraoficial</b> e em até 1 hora você nasce aqui</span>'; return; }
-  r.innerHTML=""; $("busca").value=m.nome; $("busca").blur(); $("buscaBox").classList.add("compacta"); abreBusca(false); irDeFrente(m.id); });
-$("busca").addEventListener("focus",()=>$("buscaBox").classList.remove("compacta"));
-$("resultados").addEventListener("click",ev=>{ const bt=ev.target.closest("button"); if(!bt) return; const q=normA($("busca").value); const L=todos(); const m=L.find(x=>normA(x.nome)===q); if(m){ abreBusca(false); irDeFrente(m.id); } });
 $("btnCinema").addEventListener("click",()=>{ document.body.classList.toggle("cinema"); if(document.body.classList.contains("cinema")) orb.rAlvo=18; $("btnCinema").textContent=document.body.classList.contains("cinema")?"Sair do cinema":"Modo cinema"; setTimeout(redimensiona,50); ultimaTroca=0; });
 function renderCronica(){
   const w=mundo(); const c=cronica(w); const ul=$("cronica"); ul.innerHTML="";
@@ -2836,7 +3010,7 @@ function iniciar(){
   let desenhando=false;
   function primeiroDesenho(){ if(!desenhando){desenhando=true;anima();} }
   const esperaCadastro=setTimeout(primeiroDesenho,180);
- if(VILA_URL) setTimeout(()=>{ if(performance.now()<selecaoManualAte)return; for(let i=0;i<nVilas();i++) if(vila(i).nome.toLowerCase()===VILA_URL||vila(i).nome.toLowerCase().replace(/\s+/g,"-")===VILA_URL) irParaVila(i); },2500); try{ const semModo=!(MODO_CINEMA||MODO_ABERTURA||MODO_SEGREDO||PARAM_CAM); /* 28/11: a busca fica fora do mapa também no celular (tela-maior.css) */  }catch(e){} if(MODO_CINEMA){ document.body.classList.add("cinema","abertura"); $("meuBox").hidden=true; setTimeout(redimensiona,100); } if(MODO_ABERTURA) setTimeout(iniciaAbertura,800); if(MODO_SEGREDO){ document.body.classList.add("cinema","abertura","segredo"); seguindo=false; setTimeout(redimensiona,100); } Promise.all([carregarCatalogo().catch(console.warn),carregaMoradores()]).finally(()=>{clearTimeout(esperaCadastro);primeiroDesenho();}).then(()=>{ renderCronica(); atualizaCard(true); const h=decodeURIComponent(location.hash||"").replace(/^#/,"").replace(/^@/,"").toLowerCase(); if(h){ const m=todos().find(x=>x.nome.toLowerCase().replace(/^@/,"")===h); if(m){ selecionar(m.id,true); } } }).then(()=>{ if(MODO_SEGREDO){ selecionado=null; seguindo=false; $("meuBox").hidden=true; } setTimeout(aplicaCamURL,250); }); setInterval(()=>{if(!document.hidden){renderCronica(); renderLista(); atualizaCard();}},5000); setInterval(()=>{ const h=mundo().hora; if(h>=21&&h<23) carregaDecisoes(); },120000); setInterval(carregaMoradores,10*60000); }
+ if(VILA_URL) setTimeout(()=>{ if(performance.now()<selecaoManualAte)return; for(let i=0;i<nVilas();i++) if(vila(i).nome.toLowerCase()===VILA_URL||vila(i).nome.toLowerCase().replace(/\s+/g,"-")===VILA_URL) irParaVila(i); },2500); if(MODO_CINEMA){ document.body.classList.add("cinema","abertura"); $("meuBox").hidden=true; setTimeout(redimensiona,100); } if(MODO_ABERTURA) setTimeout(iniciaAbertura,800); if(MODO_SEGREDO){ document.body.classList.add("cinema","abertura","segredo"); seguindo=false; setTimeout(redimensiona,100); } Promise.all([carregarCatalogo().catch(console.warn),carregaMoradores()]).finally(()=>{clearTimeout(esperaCadastro);primeiroDesenho();}).then(()=>{ renderCronica(); atualizaCard(true); if(iniciaIdentidade()) return; const h=decodeURIComponent(location.hash||"").replace(/^#/,"").replace(/^@/,"").toLowerCase(); if(h){ const m=todos().find(x=>x.nome.toLowerCase().replace(/^@/,"")===h); if(m){ selecionar(m.id,true); } } }).then(()=>{ if(MODO_SEGREDO){ selecionado=null; seguindo=false; $("meuBox").hidden=true; } setTimeout(aplicaCamURL,250); }); setInterval(()=>{if(!document.hidden){renderCronica(); renderLista(); atualizaCard();}},5000); setInterval(()=>{ const h=mundo().hora; if(h>=21&&h<23) carregaDecisoes(); },120000); setInterval(carregaMoradores,10*60000); }
 $("resumoVila").addEventListener("click",()=>{
   const aberto=document.querySelector("header.top").classList.toggle("expandido");
   $("resumoVila").setAttribute("aria-expanded", String(aberto));
@@ -2886,7 +3060,7 @@ window.vilaDiretor=criarDiretor({scene,camera,renderer,paisagem,canvas,sol,hemi,
       const lista=todos().filter(m=>!m.discreto);const profs=tipo==="festa"?["bardo","mago","fazendeiro"]:tipo==="visita"?["explorador","padeiro"]:["lenhador","construtor"];
       const usados=new Set();return profs.map(pr=>{const m=lista.find(m=>m.profissao===pr&&!usados.has(m.id))||lista.find(m=>!usados.has(m.id));if(!m)return null;usados.add(m.id);return garanteBoneco(m);});
     },
-    ocultar:()=>[BAU_OBJ.g,...PETS.map(e=>e.g),lutaNoMapa.particulas,...bonecos.values(),...REALEZA,...GUARDAS_REAIS,...BICHOS,...ovelhas,...PESCA_POOL.map(p=>p.g),...AQUA.map(a=>a.g),...CORACOES,...CAVEIRAS,marcador,realce,goblin,DRAGAO,sombraDragao,NEVE,CHUVA],
+    ocultar:()=>[BAU_OBJ.g,...PETS.map(e=>e.g),lutaNoMapa.particulas,...bonecos.values(),...REALEZA,...GUARDAS_REAIS,...BICHOS,...ovelhas,...PESCA_POOL.map(p=>p.g),...AQUA.map(a=>a.g),...CORACOES,...CAVEIRAS,marcador,destaqueMeu,realce,goblin,DRAGAO,sombraDragao,NEVE,CHUVA],
     ambiente(t){animaPassaros(t);animaFumaca(t);},
     redimensionar:redimensiona,pararMusica:()=>audio.pause(),voltarMusica:tocaMusica});
 iniciar();

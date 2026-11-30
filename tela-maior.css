@@ -10,3 +10,10 @@
   .side .busca-box .busca-ideia{display:none}
   .side .busca-box .results{max-height:32svh;overflow:auto;overscroll-behavior:contain}
 }
+
+#identidadeVila{display:grid;gap:6px}
+#ondeEstou{border-color:var(--accent);color:var(--accent);min-height:44px}
+#identidadeEscolhida{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#meuArroba{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#esquecerPersonagem{flex-shrink:0;min-height:44px}
+#esteSouEu{align-self:start;min-height:44px;color:var(--accent)}
