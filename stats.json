@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-30T18:52",
+ "geradoEm": "2026-11-30T20:54",
  "relogioVila": {
   "dia": 28,
-  "hora": 18
+  "hora": 20
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 58,
-   "xp": 162531,
+   "xp": 163037,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
-   "nivel": 57,
-   "xp": 162378,
+   "nivel": 58,
+   "xp": 162885,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
-   "nivel": 57,
-   "xp": 162345,
+   "nivel": 58,
+   "xp": 162851,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
-   "nivel": 57,
-   "xp": 162344,
+   "nivel": 58,
+   "xp": 162850,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
-   "nivel": 57,
-   "xp": 162318,
+   "nivel": 58,
+   "xp": 162824,
    "titulo": "Lenda"
   }
  ],
@@ -199,11 +199,11 @@
   "@dudabrisolaa_": {
    "nome": "@dudabrisolaa_",
    "profissao": "cavaleiro",
-   "nivel": 57,
-   "hp": 610,
-   "hpMax": 610,
-   "atq": 122,
-   "def": 67,
+   "nivel": 58,
+   "hp": 620,
+   "hpMax": 620,
+   "atq": 128,
+   "def": 68,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -211,8 +211,19 @@
    "longe": false,
    "guerreiro": true,
    "mana": null,
-   "achados": [],
-   "bonusAchado": {}
+   "achados": [
+    {
+     "dia": 17,
+     "zona": "rio",
+     "id": "martelo-dos-sinos-de-chuva",
+     "bonus": {
+      "atq": 4
+     }
+    }
+   ],
+   "bonusAchado": {
+    "atq": 4
+   }
   },
   "@dudabsl_": {
    "nome": "@dudabsl_",
@@ -246,11 +257,11 @@
   "@glautiumgabriel": {
    "nome": "@glautiumgabriel",
    "profissao": "mineiro",
-   "nivel": 57,
-   "hp": 610,
-   "hpMax": 610,
-   "atq": 123,
-   "def": 59,
+   "nivel": 58,
+   "hp": 620,
+   "hpMax": 620,
+   "atq": 125,
+   "def": 60,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -264,11 +275,11 @@
   "@iamvictoriamenezes": {
    "nome": "@iamvictoriamenezes",
    "profissao": "explorador",
-   "nivel": 57,
-   "hp": 610,
-   "hpMax": 610,
-   "atq": 122,
-   "def": 61,
+   "nivel": 58,
+   "hp": 620,
+   "hpMax": 620,
+   "atq": 124,
+   "def": 62,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -311,11 +322,11 @@
   "@_williamg10": {
    "nome": "@_williamg10",
    "profissao": "bardo",
-   "nivel": 57,
-   "hp": 610,
-   "hpMax": 610,
-   "atq": 124,
-   "def": 59,
+   "nivel": 58,
+   "hp": 620,
+   "hpMax": 620,
+   "atq": 126,
+   "def": 60,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -481,11 +492,11 @@
   "@joelma_alvarez": {
    "nome": "@joelma_alvarez",
    "profissao": "soldado",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 124,
-   "def": 66,
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 126,
+   "def": 67,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -528,11 +539,11 @@
   "@sampaiojaiane": {
    "nome": "@sampaiojaiane",
    "profissao": "fazendeiro",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 120,
-   "def": 62,
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 122,
+   "def": 63,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -657,11 +668,11 @@
   "@gods.samuka": {
    "nome": "@gods.samuka",
    "profissao": "padeiro",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 117,
-   "def": 58,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 119,
+   "def": 59,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -853,11 +864,11 @@
   "@moisesdomingosf": {
    "nome": "@moisesdomingosf",
    "profissao": "pescador",
-   "nivel": 53,
-   "hp": 570,
-   "hpMax": 570,
-   "atq": 115,
-   "def": 57,
+   "nivel": 54,
+   "hp": 580,
+   "hpMax": 580,
+   "atq": 117,
+   "def": 58,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -900,11 +911,11 @@
   "@adriana.lopesl": {
    "nome": "@adriana.lopesl",
    "profissao": "explorador",
-   "nivel": 53,
-   "hp": 570,
-   "hpMax": 570,
-   "atq": 119,
-   "def": 57,
+   "nivel": 54,
+   "hp": 580,
+   "hpMax": 580,
+   "atq": 121,
+   "def": 58,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1139,11 +1150,11 @@
   "@arthur594938": {
    "nome": "@arthur594938",
    "profissao": "cavaleiro",
-   "nivel": 51,
-   "hp": 550,
-   "hpMax": 550,
-   "atq": 110,
-   "def": 61,
+   "nivel": 52,
+   "hp": 560,
+   "hpMax": 560,
+   "atq": 112,
+   "def": 62,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1211,11 +1222,11 @@
   "@ea_millyyxz.1": {
    "nome": "@ea_millyyxz.1",
    "profissao": "fazendeiro",
-   "nivel": 26,
-   "hp": 300,
-   "hpMax": 300,
-   "atq": 61,
-   "def": 28,
+   "nivel": 27,
+   "hp": 310,
+   "hpMax": 310,
+   "atq": 63,
+   "def": 29,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -1276,11 +1287,11 @@
   "@manuellax7x": {
    "nome": "@manuellax7x",
    "profissao": "lenhador",
-   "nivel": 26,
-   "hp": 300,
-   "hpMax": 300,
-   "atq": 60,
-   "def": 28,
+   "nivel": 27,
+   "hp": 310,
+   "hpMax": 310,
+   "atq": 62,
+   "def": 29,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -1312,11 +1323,11 @@
   "@aloha.midia": {
    "nome": "@aloha.midia",
    "profissao": "cacador",
-   "nivel": 16,
-   "hp": 200,
-   "hpMax": 200,
-   "atq": 41,
-   "def": 20,
+   "nivel": 17,
+   "hp": 210,
+   "hpMax": 210,
+   "atq": 43,
+   "def": 21,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1394,30 +1405,6 @@
    "quem": "@aloha.midia",
    "tipo": "vitoria",
    "texto": "@aloha.midia e os amigos acertaram de longe o Lobo Cinzento e ganharam um dente de lobo."
-  },
-  {
-   "quando": 1795994530900,
-   "quem": "@kaio_a0",
-   "tipo": "briga_vitoria",
-   "texto": "@kaio_a0 encarou um morador de outra vila na praça deles e venceu. Ganhou respeito."
-  },
-  {
-   "quando": 1795994506900,
-   "quem": "@aloha.midia",
-   "tipo": "queda",
-   "texto": "@aloha.midia escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
-  },
-  {
-   "quando": 1795993066900,
-   "quem": "@aloha.midia",
-   "tipo": "vitoria",
-   "texto": "@aloha.midia acertaram de longe uma galinha fujona e ganharam uma pena da sorte."
-  },
-  {
-   "quando": 1795990186900,
-   "quem": "@aloha.midia",
-   "tipo": "vitoria",
-   "texto": "@aloha.midia e os amigos acertaram de longe uma galinha fujona e ganharam uma pena da sorte."
   }
  ]
 }
