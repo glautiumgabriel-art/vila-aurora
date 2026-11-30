@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizadoEm": "2026-11-29T13:18",
+ "atualizadoEm": "2026-11-29T22:44",
  "observacao": "Pedidos de profissão feitos nos comentários do @vilaauroraoficial. Gravado pelo robô de comentários; status: aplicado / aguarda_seguir / duvida / respondido.",
  "pedidos": [
   {
@@ -1685,6 +1685,18 @@
    "post": "https://www.instagram.com/reel/DgSiliDh8vl/",
    "via": "api",
    "statusResposta": "retida_local"
+  },
+  {
+   "id": "api:18133580482880061",
+   "usuario": "",
+   "comentario": "@vilaauroraoficial ja segui",
+   "em": "2026-11-21",
+   "tipo": "comentario",
+   "status": "revisao_identidade",
+   "resposta": "",
+   "post": "https://www.instagram.com/reel/DfdNjU1J2jS/",
+   "via": "api",
+   "statusResposta": "revisao_identidade"
   }
  ]
 }
