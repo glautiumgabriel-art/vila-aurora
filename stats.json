@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-30T04:51",
+ "geradoEm": "2026-11-30T05:51",
  "relogioVila": {
   "dia": 28,
-  "hora": 4
+  "hora": 5
  },
  "moradores": 51,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 57,
-   "xp": 159030,
+   "xp": 159280,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 57,
-   "xp": 158878,
+   "xp": 159128,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 57,
-   "xp": 158844,
+   "xp": 159094,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 57,
-   "xp": 158843,
+   "xp": 159093,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 57,
-   "xp": 158817,
+   "xp": 159067,
    "titulo": "Lenda"
   }
  ],
@@ -694,11 +694,11 @@
   "@livia.maria31": {
    "nome": "@livia.maria31",
    "profissao": "comerciante",
-   "nivel": 53,
-   "hp": 570,
-   "hpMax": 570,
-   "atq": 121,
-   "def": 57,
+   "nivel": 54,
+   "hp": 580,
+   "hpMax": 580,
+   "atq": 123,
+   "def": 58,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
