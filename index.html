@@ -2044,7 +2044,7 @@ function moldeAchado(dado){
       if(!dimensao) throw new Error("Modelo vazio: "+arquivo);
       forma.position.copy(centro.negate()); forma.position.y+=tam.y*.22;
       const mao=new THREE.Group();
-      mao.add(forma); mao.scale.setScalar(1.15*dado.visual.escala/dimensao);
+      mao.add(forma); mao.scale.setScalar(1.15*Math.min(dado.visual.escala,1.12)/dimensao); // teto: item na mão fica em ~1/3 da altura do boneco (sacos, baldes e caixotes vinham com escala 2,3 a 4)
       mao.userData={achado:dado.id,arquivo};
       return mao;
     }));
@@ -2095,7 +2095,7 @@ function boneco(m){ const p=PROF[m.profissao]||PROF.bardo; const r=rnd("look:"+m
   const vis=cone(0.22,0.4,mat(0xff4040),0,2.95,0,g,5); vis.rotation.x=Math.PI; vis.castShadow=false; vis.visible=false;
   g.userData={provisorio,pernaE,pernaD,bracoE,bracoD,nome,magia,vis,cavalo:null,fase:r()*6,nivel:x.nivel,mixer,play,modelo,kv:KAYKIT.estado.versao,mao:{prin:gPrin,luta:gLuta,esc:gEsc,sec:gSec,ultimo:"",slotD,slotE,achado:null,pedido:null}}; play("Idle"); mixer.update(r()*2); return g; }
 const bonecos=new Map();
-if(window.__V) Object.assign(window.__V,{bonecos,todos,estado,mundo,ocupado,vila,nVilas,
+if(window.__V) Object.assign(window.__V,{moldeAchado,bonecos,todos,estado,mundo,ocupado,vila,nVilas,
   avancaMinutos(minutos){ relogioBase+=minutos*60000; todosCacheT=-Infinity; }});
 // ninguém atravessa ninguém: pares a menos de 0,62 m são afastados ao longo da linha entre eles (2 passadas)
 const encontrosAtivos=[], paresDoBloco=new Set();
