@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-12-01T06:51",
+ "geradoEm": "2026-12-01T07:51",
  "relogioVila": {
   "dia": 29,
-  "hora": 6
+  "hora": 7
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 58,
-   "xp": 165530,
+   "xp": 165780,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 58,
-   "xp": 165378,
+   "xp": 165628,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 58,
-   "xp": 165344,
+   "xp": 165594,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 58,
-   "xp": 165343,
+   "xp": 165593,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 58,
-   "xp": 165317,
+   "xp": 165567,
    "titulo": "Lenda"
   }
  ],
@@ -369,11 +369,11 @@
   "@tataicintra": {
    "nome": "@tataicintra",
    "profissao": "comerciante",
-   "nivel": 57,
-   "hp": 610,
-   "hpMax": 610,
-   "atq": 126,
-   "def": 59,
+   "nivel": 58,
+   "hp": 620,
+   "hpMax": 620,
+   "atq": 128,
+   "def": 60,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -1222,11 +1222,11 @@
   "@ea_millyyxz.1": {
    "nome": "@ea_millyyxz.1",
    "profissao": "fazendeiro",
-   "nivel": 27,
-   "hp": 310,
-   "hpMax": 310,
-   "atq": 63,
-   "def": 29,
+   "nivel": 28,
+   "hp": 320,
+   "hpMax": 320,
+   "atq": 65,
+   "def": 30,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -1258,11 +1258,11 @@
   "@gta6gamersbr": {
    "nome": "@gta6gamersbr",
    "profissao": "padeiro",
-   "nivel": 27,
-   "hp": 310,
-   "hpMax": 310,
-   "atq": 62,
-   "def": 35,
+   "nivel": 28,
+   "hp": 320,
+   "hpMax": 320,
+   "atq": 64,
+   "def": 36,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1287,11 +1287,11 @@
   "@manuellax7x": {
    "nome": "@manuellax7x",
    "profissao": "lenhador",
-   "nivel": 27,
-   "hp": 310,
-   "hpMax": 310,
-   "atq": 62,
-   "def": 29,
+   "nivel": 28,
+   "hp": 320,
+   "hpMax": 320,
+   "atq": 64,
+   "def": 30,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
