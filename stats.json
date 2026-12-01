@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-12-01T13:52",
+ "geradoEm": "2026-12-01T14:51",
  "relogioVila": {
   "dia": 29,
-  "hora": 13
+  "hora": 14
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 58,
-   "xp": 167280,
+   "xp": 167530,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 58,
-   "xp": 167128,
+   "xp": 167378,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 58,
-   "xp": 167094,
+   "xp": 167344,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 58,
-   "xp": 167093,
+   "xp": 167343,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 58,
-   "xp": 167067,
+   "xp": 167317,
    "titulo": "Lenda"
   }
  ],
@@ -445,11 +445,11 @@
   "@gabrielcamuzzatonegretti": {
    "nome": "@gabrielcamuzzatonegretti",
    "profissao": "cavaleiro",
-   "nivel": 57,
-   "hp": 610,
-   "hpMax": 610,
-   "atq": 124,
-   "def": 67,
+   "nivel": 58,
+   "hp": 620,
+   "hpMax": 620,
+   "atq": 126,
+   "def": 68,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -762,11 +762,11 @@
   "@salomaojr31": {
    "nome": "@salomaojr31",
    "profissao": "soldado",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 118,
-   "def": 67,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 120,
+   "def": 68,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
