@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-11-30T23:52",
+ "geradoEm": "2026-12-01T01:52",
  "relogioVila": {
-  "dia": 28,
-  "hora": 23
+  "dia": 29,
+  "hora": 1
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 58,
-   "xp": 163780,
+   "xp": 164280,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 58,
-   "xp": 163628,
+   "xp": 164128,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 58,
-   "xp": 163594,
+   "xp": 164094,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 58,
-   "xp": 163593,
+   "xp": 164093,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 58,
-   "xp": 163567,
+   "xp": 164067,
    "titulo": "Lenda"
   }
  ],
@@ -202,7 +202,7 @@
    "nivel": 58,
    "hp": 620,
    "hpMax": 620,
-   "atq": 124,
+   "atq": 128,
    "def": 68,
    "bArma": 2,
    "bSec": 0,
@@ -211,8 +211,19 @@
    "longe": false,
    "guerreiro": true,
    "mana": null,
-   "achados": [],
-   "bonusAchado": {}
+   "achados": [
+    {
+     "dia": 17,
+     "zona": "rio",
+     "id": "martelo-dos-sinos-de-chuva",
+     "bonus": {
+      "atq": 4
+     }
+    }
+   ],
+   "bonusAchado": {
+    "atq": 4
+   }
   },
   "@dudabsl_": {
    "nome": "@dudabsl_",
@@ -620,11 +631,11 @@
   "@danielaugustobiesso": {
    "nome": "@danielaugustobiesso",
    "profissao": "fazendeiro",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 117,
-   "def": 60,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 119,
+   "def": 61,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -675,11 +686,11 @@
   "@kalebdecote": {
    "nome": "@kalebdecote",
    "profissao": "bardo",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 117,
-   "def": 58,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 119,
+   "def": 59,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -722,11 +733,11 @@
   "@ozi_calderon": {
    "nome": "@ozi_calderon",
    "profissao": "bardo",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 116,
-   "def": 58,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 118,
+   "def": 59,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -806,11 +817,11 @@
   "@diegokallel": {
    "nome": "@diegokallel",
    "profissao": "soldado",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 116,
-   "def": 64,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 118,
+   "def": 65,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1346,24 +1357,5 @@
    "bonusAchado": {}
   }
  },
- "eventosUltimas24h": [
-  {
-   "quando": 1796013250900,
-   "quem": "@kaio_a0",
-   "tipo": "briga_derrota",
-   "texto": "@kaio_a0 foi encarar outra vila, perdeu a briga e voltou correndo para casa."
-  },
-  {
-   "quando": 1796011810900,
-   "quem": "@kaio_a0",
-   "tipo": "vitoria",
-   "texto": "@kaio_a0 e os amigos venceram o Lobo Cinzento e ganharam um dente de lobo."
-  },
-  {
-   "quando": 1796008906900,
-   "quem": "@aloha.midia",
-   "tipo": "queda",
-   "texto": "@aloha.midia escorregou na ponte e caiu no rio. Reiniciou no último ponto seguro e perdeu um nível."
-  }
- ]
+ "eventosUltimas24h": []
 }
