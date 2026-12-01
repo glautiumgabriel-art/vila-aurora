@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-01T13:02",
+ "geradoEm": "2026-12-01T13:52",
  "relogioVila": {
   "dia": 29,
   "hora": 13
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 58,
-   "xp": 167074,
+   "xp": 167280,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 58,
-   "xp": 166921,
+   "xp": 167128,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 58,
-   "xp": 166888,
+   "xp": 167094,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 58,
-   "xp": 166887,
+   "xp": 167093,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 58,
-   "xp": 166861,
+   "xp": 167067,
    "titulo": "Lenda"
   }
  ],
@@ -474,11 +474,11 @@
   "@thayl_ermatheus": {
    "nome": "@thayl_ermatheus",
    "profissao": "cavaleiro",
-   "nivel": 57,
-   "hp": 610,
-   "hpMax": 610,
-   "atq": 122,
-   "def": 67,
+   "nivel": 58,
+   "hp": 620,
+   "hpMax": 620,
+   "atq": 124,
+   "def": 68,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1179,11 +1179,11 @@
   "@leolindo6.7": {
    "nome": "@leolindo6.7",
    "profissao": "explorador",
-   "nivel": 52,
-   "hp": 560,
-   "hpMax": 560,
-   "atq": 113,
-   "def": 56,
+   "nivel": 53,
+   "hp": 570,
+   "hpMax": 570,
+   "atq": 115,
+   "def": 57,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
