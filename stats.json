@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-12-01T14:51",
+ "geradoEm": "2026-12-01T15:51",
  "relogioVila": {
   "dia": 29,
-  "hora": 14
+  "hora": 15
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 58,
-   "xp": 167530,
+   "xp": 167780,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 58,
-   "xp": 167378,
+   "xp": 167628,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 58,
-   "xp": 167344,
+   "xp": 167594,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 58,
-   "xp": 167343,
+   "xp": 167593,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 58,
-   "xp": 167317,
+   "xp": 167567,
    "titulo": "Lenda"
   }
  ],
@@ -521,11 +521,11 @@
   "@gbx.ws": {
    "nome": "@gbx.ws",
    "profissao": "fazendeiro",
-   "nivel": 57,
-   "hp": 610,
-   "hpMax": 610,
-   "atq": 122,
-   "def": 61,
+   "nivel": 58,
+   "hp": 620,
+   "hpMax": 620,
+   "atq": 124,
+   "def": 62,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -846,11 +846,11 @@
   "@dassow_djony": {
    "nome": "@dassow_djony",
    "profissao": "soldado",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 118,
-   "def": 64,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 120,
+   "def": 65,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1143,11 +1143,11 @@
   "@jose_zzw07": {
    "nome": "@jose_zzw07",
    "profissao": "pastor",
-   "nivel": 52,
-   "hp": 560,
-   "hpMax": 560,
-   "atq": 112,
-   "def": 54,
+   "nivel": 53,
+   "hp": 570,
+   "hpMax": 570,
+   "atq": 114,
+   "def": 55,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
