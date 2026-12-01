@@ -844,7 +844,26 @@
    "sexo": "?",
    "profissao": "padeiro",
    "joinedAt": 1795583191772,
-   "faltas": 0
+   "faltas": 0,
+   "presentes": [
+    {
+     "item": "Poção de Cura",
+     "tipo": "poção",
+     "raridade": "comum",
+     "post": "DgYcCD4RhHV",
+     "em": "2026-12-01T07:18"
+    },
+    {
+     "item": "+1 Respeito",
+     "tipo": "respeito",
+     "raridade": "comum",
+     "post": "DgXsDMMhc9A",
+     "em": "2026-12-01T07:18"
+    }
+   ],
+   "titulos": [
+    "Voz da Vila"
+   ]
   },
   {
    "id": "ig-manuellax7x",

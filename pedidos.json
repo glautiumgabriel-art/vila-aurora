@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "atualizadoEm": "2026-11-30T13:20",
+ "atualizadoEm": "2026-12-01T07:18",
  "observacao": "Pedidos de profissão feitos nos comentários do @vilaauroraoficial. Gravado pelo robô de comentários; status: aplicado / aguarda_seguir / duvida / respondido.",
  "pedidos": [
   {
@@ -1702,6 +1702,92 @@
     "em": "2026-11-30T13:20"
    },
    "post": "https://www.instagram.com/reel/DgWJ8yFP8Uu/",
+   "via": "api",
+   "statusResposta": "retida_local"
+  },
+  {
+   "id": "api:18134704489759438",
+   "usuario": "@ihfcjequie",
+   "comentario": "Que trabalho criativo e diferente, parabéns pela iniciativa! Ficou lindo.",
+   "em": "2026-12-01T07:18",
+   "tipo": "comentario",
+   "status": "novo",
+   "resposta": "",
+   "post": "https://www.instagram.com/reel/DgYcCD4RhHV/",
+   "via": "api",
+   "statusResposta": "retida_local"
+  },
+  {
+   "id": "api:17973603879198830",
+   "usuario": "@gta6gamersbr",
+   "comentario": "Mano, o clima desse jogo participativo é outro nível, lembrou até o modo história de GTA com escolhas que mudam tudo. Vai ter tipo side quest também?",
+   "em": "2026-12-01T07:18",
+   "tipo": "comentario",
+   "status": "novo",
+   "resposta": "",
+   "presente": {
+    "item": "Poção de Cura",
+    "tipo": "poção",
+    "raridade": "comum",
+    "post": "DgYcCD4RhHV",
+    "em": "2026-12-01T07:18"
+   },
+   "post": "https://www.instagram.com/reel/DgYcCD4RhHV/",
+   "via": "api",
+   "statusResposta": "retida_local"
+  },
+  {
+   "id": "api:18031139717735487",
+   "usuario": "@gta6gamersbr",
+   "comentario": "Mano, esse Baú da Pena de Grifo tá com cara de loot lendário! Jogo participativo assim já me deu vontade de farmar o dia 25 inteiro, nem o GTA tem uma vibe dessas.",
+   "em": "2026-12-01T07:18",
+   "tipo": "comentario",
+   "status": "novo",
+   "resposta": "",
+   "presente": {
+    "item": "+1 Respeito",
+    "tipo": "respeito",
+    "raridade": "comum",
+    "post": "DgXsDMMhc9A",
+    "em": "2026-12-01T07:18"
+   },
+   "post": "https://www.instagram.com/reel/DgXsDMMhc9A/",
+   "via": "api",
+   "statusResposta": "retida_local"
+  },
+  {
+   "id": "api:17917349103488505",
+   "usuario": "@corridadestickers",
+   "comentario": "Já estou torcendo pra quem for abrir esse baú primeiro, vai ser uma corrida das boas! Quem chegar na pena de grifo leva o título de campeão do dia 25!",
+   "em": "2026-12-01T07:18",
+   "tipo": "comentario",
+   "status": "novo",
+   "resposta": "",
+   "post": "https://www.instagram.com/reel/DgXsDMMhc9A/",
+   "via": "api",
+   "statusResposta": "retida_local"
+  },
+  {
+   "id": "api:18183852643428957",
+   "usuario": "@nasuafrente.lab",
+   "comentario": "Fiquei impressionado com o acabamento desse Baú da Pena de Grifo! Como vocês construíram esse episódio, foi tudo montado na mão ou tem algum processo técnico por trás?",
+   "em": "2026-12-01T07:18",
+   "tipo": "comentario",
+   "status": "novo",
+   "resposta": "",
+   "post": "https://www.instagram.com/reel/DgXsDMMhc9A/",
+   "via": "api",
+   "statusResposta": "retida_local"
+  },
+  {
+   "id": "api:18417504403094986",
+   "usuario": "@ihfcjequie",
+   "comentario": "Que episódio bacana, parabéns pela criatividade! Deu gosto de assistir.",
+   "em": "2026-12-01T07:18",
+   "tipo": "comentario",
+   "status": "novo",
+   "resposta": "",
+   "post": "https://www.instagram.com/reel/DgXsDMMhc9A/",
    "via": "api",
    "statusResposta": "retida_local"
   }
