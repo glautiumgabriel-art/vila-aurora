@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-12-01T10:52",
+ "geradoEm": "2026-12-01T11:52",
  "relogioVila": {
   "dia": 29,
-  "hora": 10
+  "hora": 11
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 58,
-   "xp": 166531,
+   "xp": 166780,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 58,
-   "xp": 166379,
+   "xp": 166628,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 58,
-   "xp": 166345,
+   "xp": 166594,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 58,
-   "xp": 166344,
+   "xp": 166593,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 58,
-   "xp": 166318,
+   "xp": 166567,
    "titulo": "Lenda"
   }
  ],
@@ -202,7 +202,7 @@
    "nivel": 58,
    "hp": 620,
    "hpMax": 620,
-   "atq": 128,
+   "atq": 124,
    "def": 68,
    "bArma": 2,
    "bSec": 0,
@@ -211,19 +211,8 @@
    "longe": false,
    "guerreiro": true,
    "mana": null,
-   "achados": [
-    {
-     "dia": 17,
-     "zona": "rio",
-     "id": "martelo-dos-sinos-de-chuva",
-     "bonus": {
-      "atq": 4
-     }
-    }
-   ],
-   "bonusAchado": {
-    "atq": 4
-   }
+   "achados": [],
+   "bonusAchado": {}
   },
   "@dudabsl_": {
    "nome": "@dudabsl_",
