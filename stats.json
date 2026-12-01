@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-12-01T11:52",
+ "geradoEm": "2026-12-01T13:02",
  "relogioVila": {
   "dia": 29,
-  "hora": 11
+  "hora": 13
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 58,
-   "xp": 166780,
+   "xp": 167074,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 58,
-   "xp": 166628,
+   "xp": 166921,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 58,
-   "xp": 166594,
+   "xp": 166888,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 58,
-   "xp": 166593,
+   "xp": 166887,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 58,
-   "xp": 166567,
+   "xp": 166861,
    "titulo": "Lenda"
   }
  ],
@@ -202,7 +202,7 @@
    "nivel": 58,
    "hp": 620,
    "hpMax": 620,
-   "atq": 124,
+   "atq": 128,
    "def": 68,
    "bArma": 2,
    "bSec": 0,
@@ -211,8 +211,19 @@
    "longe": false,
    "guerreiro": true,
    "mana": null,
-   "achados": [],
-   "bonusAchado": {}
+   "achados": [
+    {
+     "dia": 17,
+     "zona": "rio",
+     "id": "martelo-dos-sinos-de-chuva",
+     "bonus": {
+      "atq": 4
+     }
+    }
+   ],
+   "bonusAchado": {
+    "atq": 4
+   }
   },
   "@dudabsl_": {
    "nome": "@dudabsl_",
@@ -416,11 +427,11 @@
   "@isaac.jmy": {
    "nome": "@isaac.jmy",
    "profissao": "cavaleiro",
-   "nivel": 57,
-   "hp": 610,
-   "hpMax": 610,
-   "atq": 122,
-   "def": 67,
+   "nivel": 58,
+   "hp": 620,
+   "hpMax": 620,
+   "atq": 124,
+   "def": 68,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1020,11 +1031,11 @@
   "@rafael.strauch": {
    "nome": "@rafael.strauch",
    "profissao": "fazendeiro",
-   "nivel": 53,
-   "hp": 570,
-   "hpMax": 570,
-   "atq": 115,
-   "def": 57,
+   "nivel": 54,
+   "hp": 580,
+   "hpMax": 580,
+   "atq": 117,
+   "def": 58,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1186,11 +1197,11 @@
   "@nankhumwaemmanuel": {
    "nome": "@nankhumwaemmanuel",
    "profissao": "arqueiro",
-   "nivel": 51,
-   "hp": 550,
-   "hpMax": 550,
-   "atq": 110,
-   "def": 42,
+   "nivel": 52,
+   "hp": 560,
+   "hpMax": 560,
+   "atq": 112,
+   "def": 43,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -1305,11 +1316,11 @@
   "@itrapped_____": {
    "nome": "@itrapped_____",
    "profissao": "padeiro",
-   "nivel": 24,
-   "hp": 280,
-   "hpMax": 280,
-   "atq": 57,
-   "def": 26,
+   "nivel": 25,
+   "hp": 290,
+   "hpMax": 290,
+   "atq": 59,
+   "def": 27,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
