@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-12-01T09:52",
+ "geradoEm": "2026-12-01T10:52",
  "relogioVila": {
   "dia": 29,
-  "hora": 9
+  "hora": 10
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 58,
-   "xp": 166280,
+   "xp": 166531,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 58,
-   "xp": 166128,
+   "xp": 166379,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 58,
-   "xp": 166094,
+   "xp": 166345,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 58,
-   "xp": 166093,
+   "xp": 166344,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 58,
-   "xp": 166067,
+   "xp": 166318,
    "titulo": "Lenda"
   }
  ],
@@ -594,11 +594,11 @@
   "@eu.brandao__": {
    "nome": "@eu.brandao__",
    "profissao": "cacador",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 121,
-   "def": 59,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 123,
+   "def": 60,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -671,7 +671,7 @@
    "nivel": 55,
    "hp": 590,
    "hpMax": 590,
-   "atq": 119,
+   "atq": 121,
    "def": 59,
    "bArma": 2,
    "bSec": 1,
@@ -680,8 +680,19 @@
    "longe": false,
    "guerreiro": false,
    "mana": null,
-   "achados": [],
-   "bonusAchado": {}
+   "achados": [
+    {
+     "dia": 29,
+     "zona": "estrada",
+     "id": "martelo-da-roda-manca",
+     "bonus": {
+      "atq": 2
+     }
+    }
+   ],
+   "bonusAchado": {
+    "atq": 2
+   }
   },
   "@kalebdecote": {
    "nome": "@kalebdecote",
@@ -1240,11 +1251,11 @@
   "@felipz_xz": {
    "nome": "@felipz_xz",
    "profissao": "ferreiro",
-   "nivel": 27,
-   "hp": 310,
-   "hpMax": 310,
-   "atq": 63,
-   "def": 31,
+   "nivel": 28,
+   "hp": 320,
+   "hpMax": 320,
+   "atq": 65,
+   "def": 32,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1323,11 +1334,11 @@
   "@aloha.midia": {
    "nome": "@aloha.midia",
    "profissao": "cacador",
-   "nivel": 18,
-   "hp": 220,
-   "hpMax": 220,
-   "atq": 45,
-   "def": 22,
+   "nivel": 19,
+   "hp": 230,
+   "hpMax": 230,
+   "atq": 47,
+   "def": 23,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1341,11 +1352,11 @@
   "@kaio_a0": {
    "nome": "@kaio_a0",
    "profissao": "padeiro",
-   "nivel": 18,
-   "hp": 220,
-   "hpMax": 220,
-   "atq": 44,
-   "def": 20,
+   "nivel": 19,
+   "hp": 230,
+   "hpMax": 230,
+   "atq": 46,
+   "def": 21,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
