@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-12-01T22:51",
+ "geradoEm": "2026-12-01T23:52",
  "relogioVila": {
   "dia": 29,
-  "hora": 22
+  "hora": 23
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 59,
-   "xp": 169530,
+   "xp": 169780,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 59,
-   "xp": 169378,
+   "xp": 169628,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 59,
-   "xp": 169344,
+   "xp": 169594,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 59,
-   "xp": 169343,
+   "xp": 169593,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 59,
-   "xp": 169317,
+   "xp": 169567,
    "titulo": "Lenda"
   }
  ],
@@ -697,11 +697,11 @@
   "@kalebdecote": {
    "nome": "@kalebdecote",
    "profissao": "bardo",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 119,
-   "def": 59,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 121,
+   "def": 60,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -828,11 +828,11 @@
   "@diegokallel": {
    "nome": "@diegokallel",
    "profissao": "soldado",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 118,
-   "def": 65,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 120,
+   "def": 66,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
