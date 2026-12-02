@@ -1,0 +1,33 @@
+name: T400 Diretor - prova de artefato
+on:
+  push:
+    branches: [openbot/t400-diretor-artifact-20261202]
+    paths: ['.github/workflows/t400-diretor-artefato.yml']
+permissions:
+  contents: read
+jobs:
+  diretor:
+    if: github.ref == 'refs/heads/openbot/t400-diretor-artifact-20261202'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Preparar o teste com o Chrome do runner
+        run: |
+          google-chrome --version
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          command -v ffmpeg ffprobe
+          python3 -m venv "$RUNNER_TEMP/diretor-venv"
+          "$RUNNER_TEMP/diretor-venv/bin/pip" install 'playwright==1.60.0'
+      - name: Gravar e verificar 2 segundos em 1080 por 1920 a 60 fps
+        run: '"$RUNNER_TEMP/diretor-venv/bin/python" .github/vila/provar_diretor.py --saida "$RUNNER_TEMP/vila-artifact/diretor-60fps.mp4"'
+      - name: Reter gravação validada do Diretor
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: vila-diretor-60fps
+          path: ${{ runner.temp }}/vila-artifact/diretor-60fps.mp4
+          if-no-files-found: error
+          retention-days: 7

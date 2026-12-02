@@ -2,6 +2,7 @@
 from fractions import Fraction
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import argparse
 import json
 from pathlib import Path
 import re
@@ -31,7 +32,7 @@ def capture(game, output):
     source = (ROOT / "diretor.js").read_text(encoding="utf-8")
     begin = source.index("  async function gravar(s)")
     end = source.index("  function sair()", begin)
-    recording = source[begin:end].replace("frameRate:60", "frameRate:30").replace("duracao*60", "2*30")
+    recording = source[begin:end].replace("duracao*60", "2*60")
     recording = recording.replace('["avc","vp9"]', '["avc"]')
     recording = re.sub(r"^.*const ac=await m\.getFirstEncodableAudioCodec.*\n", "", recording, flags=re.MULTILINE)
     recording = recording.replace("if(!vc||!ac)", "if(!vc)")
@@ -42,9 +43,8 @@ def capture(game, output):
       const config=await track.getDecoderConfig();
       for await(const packet of new m.EncodedPacketSink(track).packets())await som.add(packet,{decoderConfig:config});
       som.close();input.dispose();""")
-    recording = recording.replace("i/60,1/60", "i/30,1/30").replace("desenhar(i/60)", "desenhar(i/30)")
-    if not all(fragment in recording for fragment in ("video.add(i/30,1/30)", "frameRate:30", "EncodedPacketSink")):
-        raise RuntimeError("O gravador mudou. Revise o teste de 30 fps.")
+    if not all(fragment in recording for fragment in ("video.add(i/60,1/60)", "frameRate:60", "EncodedPacketSink")):
+        raise RuntimeError("O gravador mudou. Revise o teste de 60 fps.")
     (game / "diretor-ensaio.js").write_text(source[:begin] + recording + source[end:], encoding="utf-8")
 
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietServer, directory=game)) as server:
@@ -105,18 +105,24 @@ def verify(output):
     size = (video["width"], video["height"])
     duration = float(info["format"]["duration"])
     codecs = (video["codec_name"], audio["codec_name"])
-    if (size != (1080, 1920) or rate != 30 or len(checksums) != 60 or len(set(checksums)) < 30
+    if (size != (1080, 1920) or rate != 60 or len(checksums) != 120 or len(set(checksums)) < 60
             or not 1.99 <= duration <= 2.10 or codecs != ("h264", "aac")):
         raise RuntimeError(f"Exportação divergente: {size}, {rate} fps, {len(checksums)} quadros, {duration:.3f} s")
-    print(f"MP4 decodificado: 1080×1920, {rate} fps, 60 quadros ({len(set(checksums))} distintos), "
+    print(f"MP4 decodificado: 1080×1920, {rate} fps, 120 quadros ({len(set(checksums))} distintos), "
           f"{duration:.3f} s, vídeo {video['codec_name']}, áudio {audio['codec_name']}.")
-    print("O MP4 fica na pasta temporária do runner.")
+
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--saida', type=Path, required=True)
+    args = parser.parse_args()
+    output = args.saida.resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if output.exists():
+        raise FileExistsError(output)
     with tempfile.TemporaryDirectory(prefix="vila-diretor-") as directory:
         game = Path(directory) / "jogo"
         shutil.copytree(ROOT, game, ignore=shutil.ignore_patterns(".git", ".github"))
-        output = Path(directory) / "diretor-30fps.mp4"
         capture(game, output)
         verify(output)
