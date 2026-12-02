@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-12-01T20:52",
+ "geradoEm": "2026-12-01T21:51",
  "relogioVila": {
   "dia": 29,
-  "hora": 20
+  "hora": 21
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 59,
-   "xp": 169030,
+   "xp": 169280,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 59,
-   "xp": 168878,
+   "xp": 169128,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 59,
-   "xp": 168844,
+   "xp": 169094,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 59,
-   "xp": 168843,
+   "xp": 169093,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 59,
-   "xp": 168817,
+   "xp": 169067,
    "titulo": "Lenda"
   }
  ],
@@ -631,11 +631,11 @@
   "@danielaugustobiesso": {
    "nome": "@danielaugustobiesso",
    "profissao": "fazendeiro",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 119,
-   "def": 61,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 121,
+   "def": 62,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -1251,11 +1251,11 @@
   "@felipz_xz": {
    "nome": "@felipz_xz",
    "profissao": "ferreiro",
-   "nivel": 28,
-   "hp": 320,
-   "hpMax": 320,
-   "atq": 65,
-   "def": 32,
+   "nivel": 29,
+   "hp": 330,
+   "hpMax": 330,
+   "atq": 67,
+   "def": 33,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
