@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-12-02T11:54",
+ "geradoEm": "2026-12-02T13:53",
  "relogioVila": {
   "dia": 30,
-  "hora": 11
+  "hora": 13
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 59,
-   "xp": 172781,
+   "xp": 173284,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 59,
-   "xp": 172629,
+   "xp": 173132,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 59,
-   "xp": 172595,
+   "xp": 173098,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 59,
-   "xp": 172594,
+   "xp": 173097,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 59,
-   "xp": 172568,
+   "xp": 173071,
    "titulo": "Lenda"
   }
  ],
@@ -202,7 +202,7 @@
    "nivel": 59,
    "hp": 630,
    "hpMax": 630,
-   "atq": 126,
+   "atq": 130,
    "def": 69,
    "bArma": 2,
    "bSec": 0,
@@ -211,8 +211,19 @@
    "longe": false,
    "guerreiro": true,
    "mana": null,
-   "achados": [],
-   "bonusAchado": {}
+   "achados": [
+    {
+     "dia": 17,
+     "zona": "rio",
+     "id": "martelo-dos-sinos-de-chuva",
+     "bonus": {
+      "atq": 4
+     }
+    }
+   ],
+   "bonusAchado": {
+    "atq": 4
+   }
   },
   "@dudabsl_": {
    "nome": "@dudabsl_",
@@ -434,11 +445,11 @@
   "@gabrielcamuzzatonegretti": {
    "nome": "@gabrielcamuzzatonegretti",
    "profissao": "cavaleiro",
-   "nivel": 58,
-   "hp": 620,
-   "hpMax": 620,
-   "atq": 126,
-   "def": 68,
+   "nivel": 59,
+   "hp": 630,
+   "hpMax": 630,
+   "atq": 128,
+   "def": 69,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -463,11 +474,11 @@
   "@thayl_ermatheus": {
    "nome": "@thayl_ermatheus",
    "profissao": "cavaleiro",
-   "nivel": 58,
-   "hp": 620,
-   "hpMax": 620,
-   "atq": 124,
-   "def": 68,
+   "nivel": 59,
+   "hp": 630,
+   "hpMax": 630,
+   "atq": 126,
+   "def": 69,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -751,11 +762,11 @@
   "@salomaojr31": {
    "nome": "@salomaojr31",
    "profissao": "soldado",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 120,
-   "def": 68,
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 122,
+   "def": 69,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -835,11 +846,11 @@
   "@dassow_djony": {
    "nome": "@dassow_djony",
    "profissao": "soldado",
-   "nivel": 55,
-   "hp": 590,
-   "hpMax": 590,
-   "atq": 120,
-   "def": 65,
+   "nivel": 56,
+   "hp": 600,
+   "hpMax": 600,
+   "atq": 122,
+   "def": 66,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1132,11 +1143,11 @@
   "@jose_zzw07": {
    "nome": "@jose_zzw07",
    "profissao": "pastor",
-   "nivel": 53,
-   "hp": 570,
-   "hpMax": 570,
-   "atq": 114,
-   "def": 55,
+   "nivel": 54,
+   "hp": 580,
+   "hpMax": 580,
+   "atq": 116,
+   "def": 56,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
@@ -1150,11 +1161,11 @@
   "@arthur594938": {
    "nome": "@arthur594938",
    "profissao": "cavaleiro",
-   "nivel": 53,
-   "hp": 570,
-   "hpMax": 570,
-   "atq": 114,
-   "def": 63,
+   "nivel": 54,
+   "hp": 580,
+   "hpMax": 580,
+   "atq": 116,
+   "def": 64,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
