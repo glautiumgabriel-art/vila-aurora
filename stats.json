@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-12-02T06:51",
+ "geradoEm": "2026-12-02T07:52",
  "relogioVila": {
   "dia": 30,
-  "hora": 6
+  "hora": 7
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 59,
-   "xp": 171530,
+   "xp": 171780,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 59,
-   "xp": 171378,
+   "xp": 171628,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 59,
-   "xp": 171344,
+   "xp": 171594,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 59,
-   "xp": 171343,
+   "xp": 171593,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 59,
-   "xp": 171317,
+   "xp": 171567,
    "titulo": "Lenda"
   }
  ],
@@ -1067,11 +1067,11 @@
   "@eopedrinhonepai": {
    "nome": "@eopedrinhonepai",
    "profissao": "alquimista",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 119,
-   "def": 45,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 121,
+   "def": 46,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
