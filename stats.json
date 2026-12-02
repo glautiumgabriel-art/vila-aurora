@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-12-02T08:52",
+ "geradoEm": "2026-12-02T09:52",
  "relogioVila": {
   "dia": 30,
-  "hora": 8
+  "hora": 9
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 59,
-   "xp": 172030,
+   "xp": 172281,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 59,
-   "xp": 171878,
+   "xp": 172129,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 59,
-   "xp": 171844,
+   "xp": 172095,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 59,
-   "xp": 171843,
+   "xp": 172094,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 59,
-   "xp": 171817,
+   "xp": 172068,
    "titulo": "Lenda"
   }
  ],
@@ -1197,11 +1197,11 @@
   "@nankhumwaemmanuel": {
    "nome": "@nankhumwaemmanuel",
    "profissao": "arqueiro",
-   "nivel": 52,
-   "hp": 560,
-   "hpMax": 560,
-   "atq": 112,
-   "def": 43,
+   "nivel": 53,
+   "hp": 570,
+   "hpMax": 570,
+   "atq": 114,
+   "def": 44,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
