@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-12-02T07:52",
+ "geradoEm": "2026-12-02T08:52",
  "relogioVila": {
   "dia": 30,
-  "hora": 7
+  "hora": 8
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 59,
-   "xp": 171780,
+   "xp": 172030,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 59,
-   "xp": 171628,
+   "xp": 171878,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 59,
-   "xp": 171594,
+   "xp": 171844,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 59,
-   "xp": 171593,
+   "xp": 171843,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 59,
-   "xp": 171567,
+   "xp": 171817,
    "titulo": "Lenda"
   }
  ],
@@ -594,11 +594,11 @@
   "@eu.brandao__": {
    "nome": "@eu.brandao__",
    "profissao": "cacador",
-   "nivel": 56,
-   "hp": 600,
-   "hpMax": 600,
-   "atq": 123,
-   "def": 60,
+   "nivel": 57,
+   "hp": 610,
+   "hpMax": 610,
+   "atq": 125,
+   "def": 61,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1251,11 +1251,11 @@
   "@felipz_xz": {
    "nome": "@felipz_xz",
    "profissao": "ferreiro",
-   "nivel": 29,
-   "hp": 330,
-   "hpMax": 330,
-   "atq": 67,
-   "def": 33,
+   "nivel": 30,
+   "hp": 340,
+   "hpMax": 340,
+   "atq": 69,
+   "def": 34,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1316,11 +1316,11 @@
   "@itrapped_____": {
    "nome": "@itrapped_____",
    "profissao": "padeiro",
-   "nivel": 26,
-   "hp": 300,
-   "hpMax": 300,
-   "atq": 61,
-   "def": 28,
+   "nivel": 27,
+   "hp": 310,
+   "hpMax": 310,
+   "atq": 63,
+   "def": 29,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
