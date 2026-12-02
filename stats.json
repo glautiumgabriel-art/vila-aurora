@@ -1,8 +1,8 @@
 {
- "geradoEm": "2026-12-02T00:51",
+ "geradoEm": "2026-12-02T04:52",
  "relogioVila": {
   "dia": 30,
-  "hora": 0
+  "hora": 4
  },
  "moradores": 50,
  "novosDoDia": [],
@@ -11,31 +11,31 @@
   {
    "nome": "@dudabsl_",
    "nivel": 59,
-   "xp": 170030,
+   "xp": 171030,
    "titulo": "Lenda"
   },
   {
    "nome": "@iamvictoriamenezes",
    "nivel": 59,
-   "xp": 169878,
+   "xp": 170878,
    "titulo": "Lenda"
   },
   {
    "nome": "@dudabrisolaa_",
    "nivel": 59,
-   "xp": 169844,
+   "xp": 170845,
    "titulo": "Lenda"
   },
   {
    "nome": "@_williamg10",
    "nivel": 59,
-   "xp": 169843,
+   "xp": 170843,
    "titulo": "Lenda"
   },
   {
    "nome": "@glautiumgabriel",
    "nivel": 59,
-   "xp": 169817,
+   "xp": 170817,
    "titulo": "Lenda"
   }
  ],
@@ -202,7 +202,7 @@
    "nivel": 59,
    "hp": 630,
    "hpMax": 630,
-   "atq": 130,
+   "atq": 126,
    "def": 69,
    "bArma": 2,
    "bSec": 0,
@@ -211,19 +211,8 @@
    "longe": false,
    "guerreiro": true,
    "mana": null,
-   "achados": [
-    {
-     "dia": 17,
-     "zona": "rio",
-     "id": "martelo-dos-sinos-de-chuva",
-     "bonus": {
-      "atq": 4
-     }
-    }
-   ],
-   "bonusAchado": {
-    "atq": 4
-   }
+   "achados": [],
+   "bonusAchado": {}
   },
   "@dudabsl_": {
    "nome": "@dudabsl_",
@@ -1013,11 +1002,11 @@
   "@cf.ayshinha_": {
    "nome": "@cf.ayshinha_",
    "profissao": "cavaleiro",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 116,
-   "def": 64,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 118,
+   "def": 65,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 2,
@@ -1049,11 +1038,11 @@
   "@__niedison": {
    "nome": "@__niedison",
    "profissao": "bardo",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 117,
-   "def": 58,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 119,
+   "def": 59,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1096,11 +1085,11 @@
   "@kaiobentopereira": {
    "nome": "@kaiobentopereira",
    "profissao": "pescador",
-   "nivel": 54,
-   "hp": 580,
-   "hpMax": 580,
-   "atq": 117,
-   "def": 56,
+   "nivel": 55,
+   "hp": 590,
+   "hpMax": 590,
+   "atq": 119,
+   "def": 57,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -1114,11 +1103,11 @@
   "@faixa_gu244": {
    "nome": "@faixa_gu244",
    "profissao": "bardo",
-   "nivel": 53,
-   "hp": 570,
-   "hpMax": 570,
-   "atq": 122,
-   "def": 55,
+   "nivel": 54,
+   "hp": 580,
+   "hpMax": 580,
+   "atq": 124,
+   "def": 56,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 0,
@@ -1334,11 +1323,11 @@
   "@aloha.midia": {
    "nome": "@aloha.midia",
    "profissao": "cacador",
-   "nivel": 20,
-   "hp": 240,
-   "hpMax": 240,
-   "atq": 49,
-   "def": 24,
+   "nivel": 21,
+   "hp": 250,
+   "hpMax": 250,
+   "atq": 51,
+   "def": 25,
    "bArma": 2,
    "bSec": 1,
    "bEsc": 2,
@@ -1352,11 +1341,11 @@
   "@kaio_a0": {
    "nome": "@kaio_a0",
    "profissao": "padeiro",
-   "nivel": 20,
-   "hp": 240,
-   "hpMax": 240,
-   "atq": 48,
-   "def": 22,
+   "nivel": 21,
+   "hp": 250,
+   "hpMax": 250,
+   "atq": 50,
+   "def": 23,
    "bArma": 2,
    "bSec": 0,
    "bEsc": 0,
